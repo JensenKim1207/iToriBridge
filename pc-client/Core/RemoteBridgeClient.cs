@@ -291,7 +291,9 @@ public sealed class RemoteBridgeClient : IDisposable
                     _hevc,
                     allowed,
                     _lastFrameAt,
-                    null);
+                    null,
+                    IsUsb: false,
+                    IsConnected: _state is PhoneState.Streaming or PhoneState.Preview);
             }
         }
 

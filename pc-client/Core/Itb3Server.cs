@@ -240,6 +240,24 @@ public sealed class ClientSink : IFrameSink
     public const int MaxQueuedFrames = 512;          // hard cap, above the 360-frame GOP cache
     public const int LiveBacklogFrames = 48;         // frames older than LiveBacklogMs count against this
     public const int LiveBacklogMs = 2000;
+    private int _maxQueuedFrames = MaxQueuedFrames;
+    private int _liveBacklogFrames = LiveBacklogFrames;
+    private int _liveBacklogMs = LiveBacklogMs;
+    public int EffectiveMaxQueuedFrames { get { lock (_lock) return _maxQueuedFrames; } }
+    public int EffectiveLiveBacklogFrames { get { lock (_lock) return _liveBacklogFrames; } }
+    public int EffectiveLiveBacklogMs { get { lock (_lock) return _liveBacklogMs; } }
+
+    /// <summary>v2.1.2: Applies per-phone performance mode queue policy live without dropping the viewer.</summary>
+    public void ApplyProfile(PhonePerfProfile profile)
+    {
+        if (profile == null) return;
+        lock (_lock)
+        {
+            _maxQueuedFrames = Math.Max(64, profile.ViewerMaxQueuedFrames);
+            _liveBacklogFrames = Math.Max(4, profile.ViewerLiveBacklogFrames);
+            _liveBacklogMs = Math.Max(100, profile.ViewerLiveBacklogMs);
+        }
+    }
     /// <summary>While waiting for an IDR, re-ask for a resync this often (Resync itself is rate-limited to 8 s).</summary>
     public const int WaitSyncRetryMs = 2000;
     /// <summary>Clock in ms; replaceable for tests.</summary>
@@ -263,7 +281,7 @@ public sealed class ClientSink : IFrameSink
     {
         int n = 0;
         foreach (var x in _q)
-            if (x.Type == Itb3.HevcAccessUnit && now - x.At > LiveBacklogMs) n++;
+            if (x.Type == Itb3.HevcAccessUnit && now - x.At > _liveBacklogMs) n++;
         return n;
     }
 
@@ -287,8 +305,8 @@ public sealed class ClientSink : IFrameSink
                     return;
                 }
                 _waitSync = false;
-                bool tooBig = _queuedHevcBytes + payload.Length > MaxQueuedBytes || _queuedHevc + 1 > MaxQueuedFrames;
-                bool tooOld = _queuedHevc + 1 > LiveBacklogFrames && OldHevcFrames(now) >= LiveBacklogFrames;
+                bool tooBig = _queuedHevcBytes + payload.Length > MaxQueuedBytes || _queuedHevc + 1 > _maxQueuedFrames;
+                bool tooOld = _queuedHevc + 1 > _liveBacklogFrames && OldHevcFrames(now) >= _liveBacklogFrames;
                 if (tooBig || tooOld)
                 {
                     // Too far behind: drop every queued HEVC frame, keep the rest, resume at an IDR.

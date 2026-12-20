@@ -106,6 +106,42 @@ public sealed class MultiSyncController
     /// - When sync is ON and sourceId is checked: all checked devices present in <paramref name="availableIds"/>.
     /// - When sync is ON and sourceId is NOT checked: only [sourceId] (allows fixing one unchecked phone without turning off sync).
     /// </summary>
+
+    /// <summary>
+    /// v2.1.2: Resolves batch-apply targets when changing a per-phone dropdown (Performance Mode or Transport Mode).
+    /// - If 2+ available phones are checked (☑ Sync / Select All) AND sourceId is one of them: returns all checked available phones.
+    /// - Otherwise (0 or 1 checked, or sourceId is unchecked): returns [sourceId] only.
+    /// </summary>
+    public IReadOnlyList<string> ResolveBatchTargets(string sourceId, IEnumerable<string> availableIds)
+    {
+        if (string.IsNullOrWhiteSpace(sourceId)) return Array.Empty<string>();
+        var avail = availableIds.Where(id => !string.IsNullOrWhiteSpace(id)).Distinct(StringComparer.Ordinal).ToList();
+        lock (_lock)
+        {
+            var checkedAvail = avail.Where(id => _checked.Contains(id)).ToList();
+            if (checkedAvail.Count >= 2 && _checked.Contains(sourceId))
+                return checkedAvail;
+            return new[] { sourceId };
+        }
+    }
+
+    /// <summary>
+    /// v2.1.2: Resolves batch screen-rotation targets when clicking the bottom rotation button.
+    /// - If 2+ available phones are checked (☑ Sync / Select All): returns all checked available phones (regardless of SyncControl toggle).
+    /// - Otherwise (0 or 1 checked): returns [selectedId] (if non-empty).
+    /// </summary>
+    public IReadOnlyList<string> ResolveBatchRotationTargets(string? selectedId, IEnumerable<string> availableIds)
+    {
+        var avail = availableIds.Where(id => !string.IsNullOrWhiteSpace(id)).Distinct(StringComparer.Ordinal).ToList();
+        lock (_lock)
+        {
+            var checkedAvail = avail.Where(id => _checked.Contains(id)).ToList();
+            if (checkedAvail.Count >= 2)
+                return checkedAvail;
+            return string.IsNullOrWhiteSpace(selectedId) ? Array.Empty<string>() : new[] { selectedId! };
+        }
+    }
+
     public IReadOnlyList<string> ResolveTargets(string sourceId, IEnumerable<string> availableIds)
     {
         if (string.IsNullOrWhiteSpace(sourceId)) return Array.Empty<string>();

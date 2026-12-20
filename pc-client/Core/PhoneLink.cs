@@ -16,6 +16,13 @@ internal sealed class PhoneLink
     public PhoneState State { get; private set; } = PhoneState.Searching;
     private string _detail = Loc.T("DetailSearching");
     private string _address = "";
+    private RemoteTarget? _activeTarget;
+    private PhonePerfProfile _profile = PhonePerfProfile.Performance;
+    private int _transportSwitch;
+    public bool IsConnected => State is PhoneState.Streaming or PhoneState.Preview;
+    public bool HasActiveSession { get { lock (_state) return _live != null && _activeTarget != null; } }
+    public bool ActiveIsUsb { get { lock (_state) return _activeTarget?.Usb ?? false; } }
+    public string ActiveEndpoint { get { lock (_state) return _activeTarget?.Display ?? ""; } }
     /// <summary>The live session once its input services are ready (null otherwise).</summary>
     public EngineSession? Control { get; private set; }
 
@@ -62,7 +69,37 @@ internal sealed class PhoneLink
     public PhoneLink(TapSessionManager m, PairedPhone p)
     {
         _m = m; _p = p; Id = p.WireId; _address = p.LastAddress ?? "";
-        if (HevcPreviewNative.EnsureLoaded()) _preview = new HevcPreviewWorker(Id, () => _m.RaisePreviewVideo(Id));
+        _profile = PhonePerfProfile.For(_m.GetPhonePrefs(Id).Mode);
+        if (HevcPreviewNative.EnsureLoaded())
+        {
+            _preview = new HevcPreviewWorker(Id, () => _m.RaisePreviewVideo(Id));
+            _preview.SetProfile(_profile);
+        }
+    }
+
+    public void ApplyPerfMode(PhonePerfMode mode)
+    {
+        var profile = PhonePerfProfile.For(mode);
+        List<ClientSink> sinks;
+        lock (_state)
+        {
+            _profile = profile;
+            sinks = _sinks.OfType<ClientSink>().ToList();
+        }
+        _preview?.SetProfile(profile);
+        foreach (var s in sinks) s.ApplyProfile(profile);
+        StatsNote("perfMode=" + mode);
+        _m.Raise();
+    }
+
+    public void SwitchTransport(string reason)
+    {
+        if (Interlocked.CompareExchange(ref _transportSwitch, 1, 0) != 0) return;
+        EngineSession? s;
+        lock (_state) s = _live;
+        if (s == null) { Interlocked.Exchange(ref _transportSwitch, 0); return; }
+        StatsNote("transport-switch: " + reason);
+        _ = Task.Run(() => { try { s.Cancel(); } catch { } });
     }
 
     public bool CopyPreviewFrame(Action<byte[], int, int, int> copy) => _preview?.CopyLatest(copy) ?? false;
@@ -109,8 +146,14 @@ internal sealed class PhoneLink
 
     public PhoneInfo Info(int index)
     {
+        var prefs = _m.GetPhonePrefs(Id);
         lock (_state)
-            return new PhoneInfo(Id, index, _p.Name, _p.Model, State, _detail, _address, _w, _h, Itb3.OrientationName(_orientation), _hevc, true, _lastFrameAt, _p.OsVersion);
+        {
+            bool connected = State is PhoneState.Streaming or PhoneState.Preview;
+            bool isUsb = _activeTarget?.Usb ?? (_m.Target(Id)?.Usb ?? false);
+            return new PhoneInfo(Id, index, _p.Name, _p.Model, State, _detail, _address, _w, _h, Itb3.OrientationName(_orientation), _hevc, true, _lastFrameAt, _p.OsVersion,
+                IsUsb: isUsb, IsConnected: connected, TransportPref: prefs.Transport, PerfMode: prefs.Mode);
+        }
     }
 
     public Itb3.StatusMessage StatusMessage(string? forceState = null, string? message = null)
@@ -140,6 +183,7 @@ internal sealed class PhoneLink
         bool needResync = false;
         lock (_state)
         {
+            if (sink is ClientSink cs) cs.ApplyProfile(_profile);
             ReplayLocked(sink, includeStill: true);
             _sinks.Add(sink);
             if (_hevc)
@@ -190,17 +234,25 @@ internal sealed class PhoneLink
     // ---------------- live control ----------------
     private async Task ConnectLoopAsync(CancellationToken ct)
     {
-        int backoff = 2000;
+        int backoff = _profile.ReconnectInitialBackoffMs;
         while (!ct.IsCancellationRequested)
         {
             var t = _m.Target(Id);
             if (t == null)
             {
-                Set(PhoneState.Searching, Loc.T("DetailSearchingHint"));
-                if (!await Delay(2000, ct)) return;
+                lock (_state) _activeTarget = null;
+                var pref = _m.GetPhonePrefs(Id).Transport;
+                string waitMsg = pref switch
+                {
+                    PhoneTransportPref.UsbOnly => Loc.T("DetailWaitingUsb"),
+                    PhoneTransportPref.WifiOnly => Loc.T("DetailWaitingWifi"),
+                    _ => Loc.T("DetailSearchingHint"),
+                };
+                Set(PhoneState.Searching, waitMsg);
+                if (!await Delay(1500, ct)) return;
                 continue;
             }
-            lock (_state) _address = t.Display;
+            lock (_state) { _address = t.Display; _activeTarget = t; }
             if (!TapEngineNative.Has(RequiredLiveControl))
             {
                 Set(PhoneState.Preview, Loc.T("DetailPreviewOnly"));
@@ -220,30 +272,37 @@ internal sealed class PhoneLink
             {
                 lock (_state) _live = null;
                 s?.Dispose();
+                lock (_state) _activeTarget = null;
                 Set(PhoneState.Failed, Loc.F("DetailConnectFailed", ex.Message));
                 if (!await Delay(backoff, ct)) return;
-                backoff = Math.Min(backoff * 2, 30000);
+                backoff = Math.Min(backoff * 2, _profile.ReconnectMaxBackoffMs);
                 continue;
             }
             string? result;
             using (ct.Register(() => Task.Run(() => s.Cancel())))
                 result = await s.Ended.Task.ConfigureAwait(false);
-            lock (_state) { Control = null; _live = null; _hevc = false; _gop.Clear(); _gopBytes = 0; _gopValid = false; }
+            lock (_state) { Control = null; _live = null; _activeTarget = null; _hevc = false; _gop.Clear(); _gopBytes = 0; _gopValid = false; }
             _preview?.NotifyDiscontinuity();
             await Task.Run(() => s.Dispose());
             if (ct.IsCancellationRequested) return;
+            if (Interlocked.Exchange(ref _transportSwitch, 0) == 1)
+            {
+                Set(PhoneState.Connecting, Loc.T("DetailSwitchingTransport"));
+                backoff = _profile.ReconnectInitialBackoffMs;
+                continue;
+            }
             if (Interlocked.Exchange(ref _resyncing, 0) == 1)
             {
                 // intentional restart for a fresh IDR: reconnect at once, keep viewers' last picture
                 Set(PhoneState.Connecting, Loc.T("DetailReceivingFrame"));
-                backoff = 2000;
+                backoff = _profile.ReconnectInitialBackoffMs;
                 continue;
             }
-            if (reached.Value) backoff = 2000;
+            if (reached.Value) backoff = _profile.ReconnectInitialBackoffMs;
             Set(_still != null && State == PhoneState.Preview ? PhoneState.Preview : PhoneState.Failed,
                 Loc.F("DetailReconnecting", EngineException.Friendly(result)));
             if (!await Delay(backoff, ct)) return;
-            backoff = Math.Min(backoff * 2, 30000);
+            backoff = Math.Min(backoff * 2, _profile.ReconnectMaxBackoffMs);
         }
     }
 
@@ -254,10 +313,11 @@ internal sealed class PhoneLink
     {
         var now = Environment.TickCount64;
         long since = now - Interlocked.Read(ref _lastResyncAt);
-        if (since < ResyncMinIntervalMs)
+        int minResyncMs = _profile.ResyncMinIntervalMs;
+        if (since < minResyncMs)
         {
             // Rate-limited. A viewer waiting for an IDR must not be forgotten: retry once the window ends.
-            if (!deferred && IsViewerResync(reason)) DeferResync(ResyncMinIntervalMs - since);
+            if (!deferred && IsViewerResync(reason)) DeferResync(minResyncMs - since);
             return;
         }
         if (Interlocked.CompareExchange(ref _resyncing, 1, 0) != 0) return;
@@ -445,7 +505,7 @@ internal sealed class PhoneLink
         }
         if (!hevc && HasSinks)
         {
-            var jpg = CompactJpeg(png);
+            var jpg = CompactJpeg(png, _profile.JpegMaxWidth, _profile.JpegQuality);
             lock (_state) if (ReferenceEquals(_still, png)) _stillJpeg = jpg;
             Broadcast(Itb3.StillFrame, jpg ?? png, false);
         }
@@ -478,7 +538,8 @@ internal sealed class PhoneLink
             if (ct.IsCancellationRequested) return;
             if (png != null) { fails = 0; }
             else fails++;
-            int wait = png != null ? Math.Max(100, _m.PreviewIntervalMs - (int)(Environment.TickCount64 - started)) : Math.Min(1000 << Math.Min(fails, 4), 10000);
+            int intervalMs = _profile.ScreenshotIntervalMs;
+            int wait = png != null ? Math.Max(100, intervalMs - (int)(Environment.TickCount64 - started)) : Math.Min(1000 << Math.Min(fails, 4), 10000);
             await WaitKickAsync(wait, ct);
         }
     }
@@ -513,16 +574,16 @@ internal sealed class PhoneLink
     }
 
     /// <summary>PNG fallback for viewers: ~720 px wide JPEG q60 (tens of KB instead of ~2.3 MB).</summary>
-    internal static byte[]? CompactJpeg(byte[] png)
+    internal static byte[]? CompactJpeg(byte[] png, int maxWidth = 720, int quality = 60)
     {
         try
         {
             using var ms = new System.IO.MemoryStream(png);
             var dec = System.Windows.Media.Imaging.BitmapDecoder.Create(ms, System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat, System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
             System.Windows.Media.Imaging.BitmapSource src = dec.Frames[0];
-            double scale = Math.Min(1.0, 720.0 / Math.Max(1, Math.Min(src.PixelWidth, src.PixelHeight)));
+            double scale = Math.Min(1.0, (double)Math.Max(320, maxWidth) / Math.Max(1, Math.Min(src.PixelWidth, src.PixelHeight)));
             if (scale < 1.0) src = new System.Windows.Media.Imaging.TransformedBitmap(src, new System.Windows.Media.ScaleTransform(scale, scale));
-            var enc = new System.Windows.Media.Imaging.JpegBitmapEncoder { QualityLevel = 60 };
+            var enc = new System.Windows.Media.Imaging.JpegBitmapEncoder { QualityLevel = Math.Clamp(quality, 30, 95) };
             enc.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(src));
             using var o = new System.IO.MemoryStream();
             enc.Save(o);

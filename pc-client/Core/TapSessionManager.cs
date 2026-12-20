@@ -8,7 +8,8 @@ public enum PhoneState { Offline, Searching, Connecting, Streaming, Preview, Ove
 
 /// <summary>UI / API snapshot of one paired sub-iPhone.</summary>
 public sealed record PhoneInfo(string Id, int Index, string Name, string Model, PhoneState State, string Detail, string Address,
-    int Width, int Height, string Orientation, bool Hevc, bool Allowed, DateTime? LastFrameAt, string? OsVersion);
+    int Width, int Height, string Orientation, bool Hevc, bool Allowed, DateTime? LastFrameAt, string? OsVersion,
+    bool IsUsb = false, bool IsConnected = false, PhoneTransportPref TransportPref = PhoneTransportPref.AutoUsbFirst, PhonePerfMode PerfMode = PhonePerfMode.Performance);
 
 /// <summary>Receives frames for one device. Post must never block (it runs on the engine's media thread).</summary>
 public interface IFrameSink
@@ -30,6 +31,9 @@ public sealed class TapSessionManager : IDisposable
     private CancellationTokenSource? _cts;
     private int _maxDevices = 1;
     private Dictionary<string, RemoteTarget> _found = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, PhoneDevicePrefs> _prefs = new(StringComparer.Ordinal);
+    private readonly SemaphoreSlim _supervisorWake = new(0, 1);
+    private volatile bool _forceDiscovery;
     private DateTime _lastDiscovery = DateTime.MinValue;
 
     public event Action? Changed;
@@ -92,6 +96,62 @@ public sealed class TapSessionManager : IDisposable
         if (notify != null) foreach (var l in notify) l.NotifyPreviewChanged();
     }
 
+    // ================= v2.1.2 per-phone preferences =================
+    public void LoadPhonePreferences(IDictionary<string, PhoneDevicePrefs>? prefs)
+    {
+        List<(PhoneLink Link, PhonePerfMode Mode)> apply = new();
+        lock (_lock)
+        {
+            _prefs.Clear();
+            if (prefs != null)
+            {
+                foreach (var (k, v) in prefs)
+                    if (!string.IsNullOrEmpty(k) && v != null) _prefs[k] = v.Clone();
+            }
+            foreach (var (id, l) in _links)
+                apply.Add((l, _prefs.TryGetValue(id, out var p) ? p.Mode : PhonePerfMode.Performance));
+        }
+        foreach (var (l, mode) in apply) l.ApplyPerfMode(mode);
+        Raise();
+    }
+
+    public PhoneDevicePrefs GetPhonePrefs(string id)
+    {
+        lock (_lock)
+            return _prefs.TryGetValue(id, out var p) ? p.Clone() : new PhoneDevicePrefs();
+    }
+
+    public void SetPhoneTransportPref(string id, PhoneTransportPref pref)
+    {
+        PhoneLink? switchLink = null;
+        lock (_lock)
+        {
+            if (!_prefs.TryGetValue(id, out var p)) _prefs[id] = p = new PhoneDevicePrefs();
+            p.Transport = pref;
+            if (_found.TryGetValue(id, out var cur) && !TransportSelection.MatchesPreference(cur.Usb, pref))
+                _found.Remove(id);
+            if (_links.TryGetValue(id, out var l) && l.HasActiveSession && !TransportSelection.MatchesPreference(l.ActiveIsUsb, pref))
+                switchLink = l;
+        }
+        _forceDiscovery = true;
+        try { _supervisorWake.Release(); } catch (SemaphoreFullException) { }
+        switchLink?.SwitchTransport("transport preference changed to " + pref);
+        Raise();
+    }
+
+    public void SetPhonePerfMode(string id, PhonePerfMode mode)
+    {
+        PhoneLink? link;
+        lock (_lock)
+        {
+            if (!_prefs.TryGetValue(id, out var p)) _prefs[id] = p = new PhoneDevicePrefs();
+            p.Mode = mode;
+            _links.TryGetValue(id, out link);
+        }
+        link?.ApplyPerfMode(mode);
+        Raise();
+    }
+
     // ================= devices =================
     public List<PairedPhone> PairedPhones() { lock (_lock) return _store.Phones.Where(p => p.Committed).OrderBy(p => p.PairedAt).ToList(); }
 
@@ -114,8 +174,9 @@ public sealed class TapSessionManager : IDisposable
             bool allowed = i < _maxDevices;
             PhoneLink? l;
             lock (_lock) _links.TryGetValue(p.WireId, out l);
-            if (!allowed) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.OverLimit, Loc.T("StateOverLimit"), p.LastAddress ?? "", 0, 0, "unknown", false, false, null, p.OsVersion)); continue; }
-            if (l == null || !Running) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.Offline, Running ? Loc.T("StateWaiting") : Loc.T("BridgeStopped"), p.LastAddress ?? "", 0, 0, "unknown", false, true, null, p.OsVersion)); continue; }
+            var pref = GetPhonePrefs(p.WireId);
+            if (!allowed) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.OverLimit, Loc.T("StateOverLimit"), p.LastAddress ?? "", 0, 0, "unknown", false, false, null, p.OsVersion, false, false, pref.Transport, pref.Mode)); continue; }
+            if (l == null || !Running) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.Offline, Running ? Loc.T("StateWaiting") : Loc.T("BridgeStopped"), p.LastAddress ?? "", 0, 0, "unknown", false, true, null, p.OsVersion, false, false, pref.Transport, pref.Mode)); continue; }
             o.Add(l.Info(i + 1));
         }
         return o;
@@ -198,12 +259,21 @@ public sealed class TapSessionManager : IDisposable
             {
                 var phones = PairedPhones();
                 var allowed = phones.Take(_maxDevices).ToList();
-                // Discover every 4 s while something is not connected, every 15 s otherwise.
-                bool anyDown;
-                lock (_lock) anyDown = allowed.Any(p => !_links.TryGetValue(p.WireId, out var l) || l.State is not (PhoneState.Streaming or PhoneState.Preview));
-                var since = DateTime.UtcNow - _lastDiscovery;
-                if (allowed.Count > 0 && since > TimeSpan.FromSeconds(anyDown ? 4 : 15))
+                // Discover every 4 s while something is not connected, 6 s if a Wi-Fi phone wants AutoUsbFirst (fast Wi-Fi -> USB upgrade), 15 s otherwise.
+                bool anyDown, anyWifiAuto;
+                lock (_lock)
                 {
+                    anyDown = allowed.Any(p => !_links.TryGetValue(p.WireId, out var l) || l.State is not (PhoneState.Streaming or PhoneState.Preview));
+                    anyWifiAuto = allowed.Any(p =>
+                        (!_prefs.TryGetValue(p.WireId, out var pr) || pr.Transport == PhoneTransportPref.AutoUsbFirst)
+                        && _links.TryGetValue(p.WireId, out var l) && l.IsConnected && !l.ActiveIsUsb);
+                }
+                var since = DateTime.UtcNow - _lastDiscovery;
+                int intervalSec = anyDown ? 4 : (anyWifiAuto ? 6 : 15);
+                bool forced = _forceDiscovery;
+                if (allowed.Count > 0 && (forced || since > TimeSpan.FromSeconds(intervalSec)))
+                {
+                    _forceDiscovery = false;
                     await DiscoverAsync(allowed, ct);
                     _lastDiscovery = DateTime.UtcNow;
                 }
@@ -218,7 +288,7 @@ public sealed class TapSessionManager : IDisposable
             }
             catch (OperationCanceledException) { return; }
             catch { }
-            try { await Task.Delay(1000, ct); } catch { return; }
+            try { await _supervisorWake.WaitAsync(1000, ct); } catch { return; }
         }
     }
 
@@ -233,8 +303,9 @@ public sealed class TapSessionManager : IDisposable
         {
             var irk = p.IrkBytes;
             if (irk.Length != 16) continue;
-            // USB first, then Wi-Fi.
-            foreach (var s in services.OrderByDescending(x => x.AppleUsb))
+            var pref = GetPhonePrefs(p.WireId).Transport;
+            var candidates = new List<(MdnsService Svc, List<byte[]> Tags, byte[] Want, IPAddress Addr)>();
+            foreach (var s in services)
             {
                 var tags = AuthTag.Decode(s.AuthTags);
                 var want = AuthTag.Compute(irk, s.Identifier);
@@ -243,26 +314,51 @@ public sealed class TapSessionManager : IDisposable
                            ?? s.Addresses.FirstOrDefault(a => a.IsIPv6LinkLocal && a.ScopeId != 0)
                            ?? s.Addresses.FirstOrDefault();
                 if (addr == null) continue;
-                byte Txt(string k, byte d) => s.Txt != null && s.Txt.TryGetValue(k, out var v) && byte.TryParse(v, out var b) ? b : d;
-                var t = new RemoteTarget(s.Identifier, addr, s.Port, tags, Txt("ver", 26), Txt("minVer", 8), Txt("flags", 0), s.AppleUsb, s.InterfaceName);
-                found[p.WireId] = t;
-                lock (_lock)
-                {
-                    var rec = _store.Phones.FirstOrDefault(x => x.WireId == p.WireId);
-                    if (rec != null && (rec.LastServiceIdentifier != s.Identifier || rec.LastAddress != t.Display))
-                    { rec.LastServiceIdentifier = s.Identifier; rec.AuthTag = Convert.ToBase64String(want); rec.LastAddress = t.Display; dirty = true; }
-                }
-                break;
+                candidates.Add((s, tags, want, addr));
+            }
+            var chosen = TransportSelection.SelectCandidate(candidates, c => c.Svc.AppleUsb, pref);
+            if (chosen.Svc == null) continue;
+            var svc = chosen.Svc;
+            byte Txt(string k, byte d) => svc.Txt != null && svc.Txt.TryGetValue(k, out var v) && byte.TryParse(v, out var b) ? b : d;
+            var t = new RemoteTarget(svc.Identifier, chosen.Addr, svc.Port, chosen.Tags, Txt("ver", 26), Txt("minVer", 8), Txt("flags", 0), svc.AppleUsb, svc.InterfaceName);
+            found[p.WireId] = t;
+            lock (_lock)
+            {
+                var rec = _store.Phones.FirstOrDefault(x => x.WireId == p.WireId);
+                if (rec != null && (rec.LastServiceIdentifier != svc.Identifier || rec.LastAddress != t.Display))
+                { rec.LastServiceIdentifier = svc.Identifier; rec.AuthTag = Convert.ToBase64String(chosen.Want); rec.LastAddress = t.Display; dirty = true; }
             }
         }
+        List<(PhoneLink Link, string Reason)> toSwitch = new();
         lock (_lock)
         {
-            // Keep the last endpoint of a phone that is connected but was missed in this round (one lost packet).
+            // Keep the last endpoint of a phone that is connected and still matches its transport pref (one lost mDNS packet).
             foreach (var (k, v) in _found)
-                if (!found.ContainsKey(k) && _links.TryGetValue(k, out var l) && l.State is PhoneState.Streaming or PhoneState.Preview) found[k] = v;
+            {
+                var pref = _prefs.TryGetValue(k, out var pr) ? pr.Transport : PhoneTransportPref.AutoUsbFirst;
+                if (!found.ContainsKey(k) && TransportSelection.MatchesPreference(v.Usb, pref)
+                    && _links.TryGetValue(k, out var l) && l.State is PhoneState.Streaming or PhoneState.Preview)
+                    found[k] = v;
+            }
             _found = found;
             if (dirty) PairingStore.Save(_store);
+
+            // Check if any active PhoneLink should switch transport (e.g. Wi-Fi -> USB auto-upgrade or manual switch).
+            foreach (var (id, link) in _links)
+            {
+                if (!link.HasActiveSession) continue;
+                var pref = _prefs.TryGetValue(id, out var pr) ? pr.Transport : PhoneTransportPref.AutoUsbFirst;
+                bool hasNext = found.TryGetValue(id, out var nextTarget);
+                if (TransportSelection.ShouldSwitch(
+                    link.ActiveIsUsb, link.ActiveEndpoint,
+                    hasNext, nextTarget?.Usb ?? false, nextTarget?.Display ?? "",
+                    pref))
+                {
+                    toSwitch.Add((link, hasNext ? "switch to " + (nextTarget!.Usb ? "USB" : "Wi-Fi") : "transport preference " + pref));
+                }
+            }
         }
+        foreach (var (link, reason) in toSwitch) link.SwitchTransport(reason);
     }
 
     // ================= ITB3 / UI entry points =================

@@ -130,6 +130,19 @@ internal sealed class HevcPreviewWorker : IDisposable
     private bool _needsSync = true;
     private bool _resetRequested;
     private bool _disposed;
+    private volatile int _maxDim = DefaultMaxDim;
+    private volatile int _minFrameIntervalMs;
+    private volatile int _maxQueueFrames = MaxQueueFrames;
+    private long _lastUiNotifyAt;
+
+    /// <summary>v2.1.2: Applies per-phone performance mode live (decode scale, queue cap, and UI frame pacing).</summary>
+    public void SetProfile(PhonePerfProfile profile)
+    {
+        if (profile == null) return;
+        _maxDim = Math.Clamp(profile.PreviewMaxDim, 320, DefaultMaxDim);
+        _minFrameIntervalMs = Math.Max(0, profile.PreviewMinFrameIntervalMs);
+        _maxQueueFrames = Math.Clamp(profile.PreviewMaxQueueFrames, 4, MaxQueueFrames);
+    }
 
     // Double-buffered BGRA pixel buffers: worker writes to _backBuf, then swaps with _frontBuf under _outLock.
     private byte[] _backBuf = new byte[DefaultMaxDim * DefaultMaxDim * 4];
@@ -222,7 +235,7 @@ internal sealed class HevcPreviewWorker : IDisposable
                 return;
             }
 
-            if (_queue.Count >= MaxQueueFrames)
+            if (_queue.Count >= _maxQueueFrames)
             {
                 // Decoder fell behind; drop backlog and wait for next IDR.
                 _queue.Clear();
@@ -284,7 +297,7 @@ internal sealed class HevcPreviewWorker : IDisposable
                 if (doReset) HevcPreviewNative.Reset(ctx);
 
                 sw.Restart();
-                int r = HevcPreviewNative.Decode(ctx, item.Data, DefaultMaxDim, _backBuf, out int w, out int h, out int stride);
+                int r = HevcPreviewNative.Decode(ctx, item.Data, _maxDim, _backBuf, out int w, out int h, out int stride);
                 sw.Stop();
 
                 if (r == 1 && w > 0 && h > 0)
@@ -302,7 +315,13 @@ internal sealed class HevcPreviewWorker : IDisposable
                         _decodedFrames++;
                         _decodeMsTotal += sw.Elapsed.TotalMilliseconds;
                     }
-                    try { _onFrameReady(); } catch { }
+                    int minMs = _minFrameIntervalMs;
+                    long nowMs = Environment.TickCount64;
+                    if (minMs <= 0 || nowMs - _lastUiNotifyAt >= minMs)
+                    {
+                        _lastUiNotifyAt = nowMs;
+                        try { _onFrameReady(); } catch { }
+                    }
                 }
             }
         }

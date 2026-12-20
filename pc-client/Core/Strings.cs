@@ -308,5 +308,45 @@ public static class Strings
         ["G6B"] = new[] { "Install the iToriBridge app on the main iPhone, sign in with the same account, and scan the QR code or enter the address shown on the Connect tab.", "메인 아이폰에 iToriBridge 앱을 설치하고 같은 계정으로 로그인한 뒤, 연결 탭의 QR을 스캔하거나 주소를 입력하세요.", "メインiPhoneにiToriBridgeアプリを入れ同じアカウントでログインし、接続タブのQRをスキャンするかアドレスを入力します。", "在主 iPhone 上安装 iToriBridge App 并登录同一账户，然后扫描连接页的二维码或输入地址。", "在主 iPhone 上安裝 iToriBridge App 並登入同一帳戶，然後掃描連線頁的 QR 碼或輸入位址。" },
         ["G7T"] = new[] { "Connecting from outside (Tailscale)", "외부에서 접속하기 (Tailscale)", "外出先からの接続（Tailscale）", "从外部连接（Tailscale）", "從外部連線（Tailscale）" },
         ["G7B"] = new[] { "Install Tailscale on this PC and on the main iPhone and sign in to the same Tailscale account. Turn it on when you are outside; the PC address automatically switches to 100.x.x.x.", "이 PC와 메인 아이폰에 Tailscale을 설치하고 같은 Tailscale 계정으로 로그인하세요. 밖에 있을 때 켜면 PC 주소가 자동으로 100.x.x.x로 바뀝니다.", "このPCとメインiPhoneにTailscaleを入れ同じアカウントでログインしてください。外出時にオンにするとPCアドレスが自動で100.x.x.xに切り替わります。", "在这台电脑和主 iPhone 上安装 Tailscale 并登录同一 Tailscale 账户。外出时打开它，电脑地址会自动切换为 100.x.x.x。", "在這台電腦和主 iPhone 上安裝 Tailscale 並登入同一 Tailscale 帳戶。外出時開啟它，電腦位址會自動切換為 100.x.x.x。" },
+
+        // Network adapter labels & SelfCheck / SubPhoneLocator messages (v2.1.2 fix: zero missing keys)
+        ["AdapterEthernet"] = new[] { "Ethernet", "유선 LAN", "有線LAN", "以太网", "有線網路" },
+        ["AdapterWifi"] = new[] { "Wi-Fi", "와이파이", "Wi-Fi", "Wi-Fi", "Wi-Fi" },
+        ["AdapterTailscale"] = new[] { "Tailscale", "Tailscale", "Tailscale", "Tailscale", "Tailscale" },
+        ["AdapterOther"] = new[] { "Network", "기타 네트워크", "その他ネットワーク", "其他网络", "其他網路" },
+        ["ErrNoSubPhone"] = new[] { "Sub-iPhone not found. Keep it unlocked on USB or the same Wi-Fi.", "서브 아이폰을 찾지 못했습니다. 잠금을 풀고 USB 또는 같은 와이파이에 연결하세요.", "サブiPhoneが見つかりません。ロック解除してUSBまたは同じWi-Fiに接続してください。", "未找到副 iPhone。请保持解锁并连接 USB 或同一 Wi-Fi。", "找不到副 iPhone。請保持解鎖並連接 USB 或同一 Wi-Fi。" },
+        ["CheckBind"] = new[] { "Listening address: {0} ({1})", "수신 주소: {0} ({1})", "待受アドレス: {0} ({1})", "监听地址：{0}（{1}）", "監聽位址：{0}（{1}）" },
+        ["CheckBindNone"] = new[] { "No usable network address found", "사용 가능한 네트워크 주소가 없습니다", "利用可能なネットワークアドレスが見つかりません", "未找到可用的网络地址", "找不到可用的網路位址" },
+        ["CheckUsbOk"] = new[] { "USB {0} ({1}) answered ({2} ms)", "USB {0} ({1}) 응답 ({2}ms)", "USB {0} ({1}) が応答 ({2}ms)", "USB {0}（{1}）已响应（{2} 毫秒）", "USB {0}（{1}）已回應（{2} 毫秒）" },
+        ["CheckUsbBad"] = new[] { "USB {0} did not answer", "USB {0} 응답 없음", "USB {0} が応答しません", "USB {0} 无响应", "USB {0} 無回應" },
+        ["CheckWifiOk"] = new[] { "Wi-Fi {0} answered ({1} ms)", "와이파이 {0} 응답 ({1}ms)", "Wi-Fi {0} が応答 ({1}ms)", "Wi-Fi {0} 已响应（{1} 毫秒）", "Wi-Fi {0} 已回應（{1} 毫秒）" },
+        ["CheckWifiBad"] = new[] { "Wi-Fi {0} did not answer", "와이파이 {0} 응답 없음", "Wi-Fi {0} が応答しません", "Wi-Fi {0} 无响应", "Wi-Fi {0} 無回應" },
+        ["SubCandidates"] = new[] { "{0} sub-iPhones detected on network", "네트워크에서 서브 아이폰 {0}대 감지됨", "ネットワーク上でサブiPhoneを{0}台検出", "在网络中检测到 {0} 台副 iPhone", "在網路中偵測到 {0} 台副 iPhone" },
+        ["CheckUsbNoRoute"] = new[] { "USB {0} detected, but Apple USB network is not ready", "USB {0} 감지됨 (Apple USB 네트워크 준비 안 됨)", "USB {0} を検出しましたが、Apple USBネットワークが未準備です", "检测到 USB {0}，但 Apple USB 网络尚未就绪", "偵測到 USB {0}，但 Apple USB 網路尚未就緒" },
+        ["CheckNotFound"] = new[] { "Sub-iPhone not found on USB or Wi-Fi", "USB/와이파이에서 서브 아이폰을 찾지 못함", "USBまたはWi-FiでサブiPhoneが見つかりません", "未在 USB 或 Wi-Fi 中找到副 iPhone", "未在 USB 或 Wi-Fi 中找到副 iPhone" },
+
+        // v2.1.2: Per-phone USB/Wi-Fi badge, transport preference & performance mode
+        ["BadgeUsb"] = new[] { "USB", "USB", "USB", "USB", "USB" },
+        ["BadgeWifi"] = new[] { "Wi-Fi", "Wi-Fi", "Wi-Fi", "Wi-Fi", "Wi-Fi" },
+        ["TransportAuto"] = new[] { "Auto (USB first)", "자동 (USB 우선)", "自動 (USB優先)", "自动 (USB优先)", "自動 (USB優先)" },
+        ["TransportUsbOnly"] = new[] { "USB only", "USB 전용", "USB専用", "仅 USB", "僅 USB" },
+        ["TransportWifiOnly"] = new[] { "Wi-Fi only", "Wi-Fi 전용", "Wi-Fi専用", "仅 Wi-Fi", "僅 Wi-Fi" },
+        ["ModePerformance"] = new[] { "Performance", "성능 (화질)", "画質優先", "性能 (画质)", "效能 (畫質)" },
+        ["ModeSpeed"] = new[] { "Speed", "속도 (반응)", "速度優先", "速度 (响应)", "速度 (反應)" },
+        ["ModeStability"] = new[] { "Stability", "안정성 (다대)", "安定 (複数台)", "稳定 (多台)", "穩定 (多台)" },
+        ["TransportTip"] = new[] { "Connection transport for this iPhone (USB / Wi-Fi)", "이 아이폰의 연결 방식 선택 (USB / Wi-Fi)", "このiPhoneの接続方式を選択 (USB / Wi-Fi)", "选择此 iPhone 的连接方式（USB / Wi-Fi）", "選擇此 iPhone 的連線方式（USB / Wi-Fi）" },
+        ["ModeTip"] = new[] { "Performance: max quality · Speed: lowest latency · Stability: multi-phone reliability", "성능: 최고 화질 · 속도: 터치 반응 최우선 · 안정성: 다대 동시 연결 끊김 방지", "画質優先: 高画質 · 速度優先: 低遅延 · 安定: 複数台接続の安定性重視", "性能：最高画质 · 速度：最低延迟 · 稳定：多台同时连接防断流", "效能：最高畫質 · 速度：最低延遲 · 穩定：多台同時連線防斷流" },
+        ["DetailWaitingUsb"] = new[] { "Waiting for USB connection...", "USB 연결 대기 중...", "USB接続を待機中...", "等待 USB 连接...", "等待 USB 連線..." },
+        ["DetailWaitingWifi"] = new[] { "Waiting for Wi-Fi connection...", "Wi-Fi 연결 대기 중...", "Wi-Fi接続を待機中...", "等待 Wi-Fi 连接...", "等待 Wi-Fi 連線..." },
+        ["DetailSwitchingTransport"] = new[] { "Switching connection...", "연결 방식 전환 중...", "接続方式を切替中...", "正在切换连接方式...", "正在切換連線方式..." },
+
+        // v2.1.2: Pop-out individual phone window
+        ["PopoutButtonTip"] = new[] { "Pop out to standalone window (double-click header)", "독립 창으로 띄우기 (상단 더블클릭)", "独立ウィンドウで表示（上部ダブルクリック）", "弹出独立窗口（双击标题栏）", "彈出獨立視窗（雙擊標題列）" },
+        ["PopoutMenu"] = new[] { "Pop out to window", "독립 창으로 띄우기", "独立ウィンドウで開く", "弹出独立窗口", "彈出獨立視窗" },
+        ["PopoutPlaceholder"] = new[] { "<Shown in pop-out window>", "<팝업 표시 중>", "<ポップアウト表示中>", "<弹出窗口显示中>", "<彈出視窗顯示中>" },
+        ["PopoutFocus"] = new[] { "Bring to Front", "창 앞으로", "前面へ表示", "置顶显示", "移至最前" },
+        ["PopoutReturn"] = new[] { "Return to Board", "보드로 복귀", "ボードへ戻す", "返回主面板", "返回主面板" },
+        ["PopoutFullscreen"] = new[] { "Fullscreen (F11)", "전체화면 (F11)", "全画面 (F11)", "全屏 (F11)", "全螢幕 (F11)" },
+        ["PopoutExitFullscreen"] = new[] { "Exit Fullscreen (Esc)", "전체화면 종료 (Esc)", "全画面終了 (Esc)", "退出全屏 (Esc)", "結束全螢幕 (Esc)" },
     };
 }

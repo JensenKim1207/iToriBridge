@@ -33,27 +33,59 @@ public sealed class AppSettings
     public int PreviewIntervalMs { get; set; } = 900;
     /// <summary>v2.1.1: GitHub release tag skipped by user in auto-update popup.</summary>
     public string? SkippedUpdateVersion { get; set; }
+    /// <summary>v2.1.2: Per-phone transport & performance mode preferences keyed by PairedPhone.WireId (stored in settings.json; pairings.bin untouched).</summary>
+    public Dictionary<string, PhoneDevicePrefs> PhonePrefs { get; set; } = new(StringComparer.Ordinal);
+
+    public PhoneDevicePrefs GetPhonePrefs(string wireId)
+    {
+        if (string.IsNullOrEmpty(wireId)) return new PhoneDevicePrefs();
+        PhonePrefs ??= new Dictionary<string, PhoneDevicePrefs>(StringComparer.Ordinal);
+        return PhonePrefs.TryGetValue(wireId, out var p) && p != null ? p.Clone() : new PhoneDevicePrefs();
+    }
+
+    public PhoneDevicePrefs SetPhonePrefs(string wireId, PhoneTransportPref? transport = null, PhonePerfMode? mode = null)
+    {
+        PhonePrefs ??= new Dictionary<string, PhoneDevicePrefs>(StringComparer.Ordinal);
+        if (!PhonePrefs.TryGetValue(wireId, out var p) || p == null)
+        {
+            p = new PhoneDevicePrefs();
+            PhonePrefs[wireId] = p;
+        }
+        if (transport.HasValue) p.Transport = transport.Value;
+        if (mode.HasValue) p.Mode = mode.Value;
+        return p.Clone();
+    }
 
     public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "iToriBridge");
     private static string FilePath => Path.Combine(Folder, "settings.json");
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
 
-    public static AppSettings Load()
+    public static AppSettings Load() => LoadFrom(FilePath);
+
+    public static AppSettings LoadFrom(string path)
     {
         try
         {
-            if (File.Exists(FilePath)) return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new AppSettings();
+            if (File.Exists(path))
+            {
+                var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path)) ?? new AppSettings();
+                loaded.PhonePrefs ??= new Dictionary<string, PhoneDevicePrefs>(StringComparer.Ordinal);
+                return loaded;
+            }
         }
         catch { /* a broken file falls back to defaults */ }
         return new AppSettings();
     }
 
-    public void Save()
+    public void Save() => SaveTo(FilePath);
+
+    public void SaveTo(string path)
     {
-        Directory.CreateDirectory(Folder);
-        var tmp = FilePath + ".tmp";
+        var dir = Path.GetDirectoryName(path);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        var tmp = path + ".tmp";
         File.WriteAllText(tmp, JsonSerializer.Serialize(this, Json));
-        File.Move(tmp, FilePath, true);
+        File.Move(tmp, path, true);
     }
 }
 
@@ -61,7 +93,7 @@ public static class BridgeDefaults
 {
     public const int Port = 49152;
     public const int MaxConnections = 32;
-    public const string AppVersion = "2.1.1";
+    public const string AppVersion = "2.1.2";
     /// <summary>Production iToriBridge server (Vercel, deployed 2026-12-17).</summary>
     public const string ServerUrl = "https://itoribridge.vercel.app";
 }
