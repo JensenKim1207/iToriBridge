@@ -13,6 +13,12 @@
   <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><img src="https://img.shields.io/badge/%EC%9C%88%EB%8F%84%EC%9A%B0%20PC%EC%9A%A9%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20%28.exe%29%20--%20%ED%81%B4%EB%A6%AD%20%ED%95%9C%20%EB%B2%88-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="윈도우 PC용 iToriBridge-v2.1.0.exe 바로 다운로드 (클릭 한 번)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><b>⬇️ iToriBridge-v2.1.0.exe 바로 다운로드 (윈도우 PC용, 약 67MB) — 여기를 누르세요</b></a><br>
+  <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a></sub>
+</p>
+
 > [!IMPORTANT]
 > ### 🔓 100% 오픈소스 클라이언트 (직접 확인·직접 빌드)
 > 윈도우 **EXE**와 아이폰 **IPA**의 전체 소스코드를 MIT 라이선스로 공개합니다. 모든 코드를 직접 읽어 **악성코드·스파이웨어·숨은 정보 수집이 없는지** 확인하거나, 직접 빌드할 수 있습니다.
@@ -48,8 +54,8 @@
 
 | 구분 | 무엇을 하나요? | 설치할 것 | Tailscale |
 | --- | --- | --- | --- |
-| **메인: 윈도우 PC 폰보드** | PC에서 서브 아이폰 실시간 모니터링, 개별 제어, **동시 제어**, **다른 PC에서 원격 제어** | PC에 **`iToriBridge-v2.1.0.exe`** | **필요 없음** (다른 PC가 외부에 있을 때만 필요) |
-| **선택 기능 1: 아이폰 ↔ 아이폰** | 같은 와이파이에서 **메인 아이폰**으로 서브 아이폰 제어 | 메인 아이폰에 **`iToriBridge-v2.0.0.ipa`** | **필요 없음** |
+| **메인: 윈도우 PC 폰보드** | PC에서 서브 아이폰 실시간 모니터링, 개별 제어, **동시 제어**, **다른 PC에서 원격 제어** | PC에 **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** | **필요 없음** (다른 PC가 외부에 있을 때만 필요) |
+| **선택 기능 1: 아이폰 ↔ 아이폰** | 같은 와이파이에서 **메인 아이폰**으로 서브 아이폰 제어 | 메인 아이폰에 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa)** | **필요 없음** |
 | **선택 기능 2: 외부 아이폰 ↔ 내부 아이폰** | 밖(LTE / 5G, 다른 와이파이)에서 **메인 아이폰**으로 집·사무실 서브 아이폰 제어 | 메인 아이폰에 **`.ipa`** + PC와 메인 아이폰에 **Tailscale** | **필요** |
 
 - **PC에서만 쓴다면 EXE 하나면 충분합니다.** `.ipa`나 Tailscale은 설치하지 않아도 됩니다.
@@ -87,7 +93,7 @@
   <img src="docs/images/03-quick-setup-developer-mode.png" alt="3단계 설치와 개발자 모드 순서 안내" width="100%">
 </p>
 
-1. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 **`iToriBridge-v2.1.0.exe`** 를 내려받습니다.
+1. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** 를 내려받습니다.
 2. 두 번 클릭해서 실행합니다. 설치 과정은 없습니다. (Windows 10 / 11, 64비트)
 3. iToriBridge 계정으로 **로그인**하거나 **간편가입**합니다.
 
@@ -214,7 +220,7 @@ PC 단축키는 아이폰의 같은 기능인 `Command` 단축키로 전달됩�
 서브 아이폰이 연결된 **메인 PC**가 켜져 있고 iToriBridge가 실행 중이면, **다른 PC**에서도 같은 계정으로 로그인해 서브 아이폰을 보고 조작할 수 있습니다.
 
 1. **메인 PC**(서브 아이폰이 연결된 PC)를 켜 두고 iToriBridge를 실행한 채 로그인합니다. 최소화하거나 트레이에 두어도 됩니다.
-2. **다른 PC**에 `iToriBridge-v2.1.0.exe` 를 내려받아 실행합니다.
+2. **다른 PC**에 [`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe) 를 내려받아 실행합니다.
 3. 메인 PC와 **같은 iToriBridge 계정**으로 로그인합니다.
 4. 메인 PC에 연결된 서브 아이폰이 자동으로 나타납니다. IP 주소를 직접 입력할 필요가 없습니다.
 5. 다른 PC에서도 마우스·키보드로 조작하고, 동시 제어도 쓸 수 있습니다.
@@ -229,14 +235,14 @@ PC 단축키는 아이폰의 같은 기능인 `Command` 단축키로 전달됩�
 **메인 아이폰**으로 서브 아이폰을 보고 조작하고 싶을 때만 쓰면 됩니다. PC 폰보드만 쓴다면 필요 없습니다.
 
 > **알아 두세요**
-> - `iToriBridge-v2.0.0.ipa` 는 **서명되지 않은 앱**이라 App Store에서 바로 설치되지 않습니다. **Feather, AltStore, SideStore** 같은 사이드로드 앱으로 설치해야 합니다.
+> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa) 는 **서명되지 않은 앱**이라 App Store에서 바로 설치되지 않습니다. **Feather, AltStore, SideStore** 같은 사이드로드 앱으로 설치해야 합니다.
 > - 이 `.ipa` 는 **iOS 27.0 이상** 아이폰에만 설치됩니다. iOS 26 이하에서는 설치되지 않습니다.
 > - 메인 PC는 켜져 있고 iToriBridge가 실행 중이어야 합니다.
 
 ### 8.1 .ipa 설치하기 (사이드로드)
 
 1. **메인 아이폰**에 사이드로드 앱(예: **Feather**, **AltStore**, **SideStore**)을 설치합니다.
-2. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 `iToriBridge-v2.0.0.ipa` 를 메인 아이폰으로 내려받습니다(Safari 또는 파일 앱).
+2. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa) 를 메인 아이폰으로 내려받습니다(Safari 또는 파일 앱).
 3. 사이드로드 앱에서 `.ipa` 파일을 열고 **설치**를 누릅니다. 사이드로드 앱마다 화면은 조금씩 다르며, 해당 앱의 안내에 따라 서명·설치를 진행하세요.
 4. 설치한 앱이 열리지 않으면, 사이드로드 앱 안내에 따라 **개발자 신뢰** 설정을 확인하세요.
 5. iToriBridge를 처음 열 때 **로컬 네트워크** 사용을 물으면 **허용**합니다.
