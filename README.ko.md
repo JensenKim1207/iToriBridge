@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><img src="https://img.shields.io/badge/%EC%9C%88%EB%8F%84%EC%9A%B0%20PC%EC%9A%A9%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20%28.exe%29%20--%20%ED%81%B4%EB%A6%AD%20%ED%95%9C%20%EB%B2%88-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="윈도우 PC용 iToriBridge-v2.1.0.exe 바로 다운로드 (클릭 한 번)" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><b>⬇️ iToriBridge-v2.1.0.exe 바로 다운로드 (윈도우 PC용, 약 67MB) — 여기를 누르세요</b></a><br>
-  <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a></sub>
+  <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a> &nbsp;·&nbsp; 선택(외부 접속용): <a href="https://tailscale.com/download">Tailscale 다운로드</a></sub>
 </p>
 
 > [!IMPORTANT]
@@ -56,7 +56,7 @@
 | --- | --- | --- | --- |
 | **메인: 윈도우 PC 폰보드** | PC에서 서브 아이폰 실시간 모니터링, 개별 제어, **동시 제어**, **다른 PC에서 원격 제어** | PC에 **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** | **필요 없음** (다른 PC가 외부에 있을 때만 필요) |
 | **선택 기능 1: 아이폰 ↔ 아이폰** | 같은 와이파이에서 **메인 아이폰**으로 서브 아이폰 제어 | 메인 아이폰에 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa)** | **필요 없음** |
-| **선택 기능 2: 외부 아이폰 ↔ 내부 아이폰** | 밖(LTE / 5G, 다른 와이파이)에서 **메인 아이폰**으로 집·사무실 서브 아이폰 제어 | 메인 아이폰에 **`.ipa`** + PC와 메인 아이폰에 **Tailscale** | **필요** |
+| **선택 기능 2: 외부 아이폰 ↔ 내부 아이폰** | 밖(LTE / 5G, 다른 와이파이)에서 **메인 아이폰**으로 집·사무실 서브 아이폰 제어 | 메인 아이폰에 **`.ipa`** + PC와 메인 아이폰에 **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **필요** |
 
 - **PC에서만 쓴다면 EXE 하나면 충분합니다.** `.ipa`나 Tailscale은 설치하지 않아도 됩니다.
 - 선택 기능은 **필요한 사람만** 골라서 쓰면 됩니다.
@@ -226,7 +226,7 @@ PC 단축키는 아이폰의 같은 기능인 `Command` 단축키로 전달됩�
 5. 다른 PC에서도 마우스·키보드로 조작하고, 동시 제어도 쓸 수 있습니다.
 
 - 다른 PC가 메인 PC와 **같은 네트워크**(같은 집·사무실)에 있으면 Tailscale 없이 쓸 수 있습니다.
-- 다른 PC가 **밖**(다른 네트워크)에 있으면, 메인 PC와 다른 PC **둘 다**에 **Tailscale**을 설치하고 같은 Tailscale 계정으로 로그인하세요.
+- 다른 PC가 **밖**(다른 네트워크)에 있으면, 메인 PC와 다른 PC **둘 다**에 **Tailscale**을 설치하고 같은 Tailscale 계정으로 로그인하세요. (<https://tailscale.com/download>)
 
 ---
 

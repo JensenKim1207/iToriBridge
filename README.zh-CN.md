@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20Windows%20%E7%94%B5%E8%84%91%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%94%AE%E4%B8%8B%E8%BD%BD-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一键直接下载 Windows 电脑版 iToriBridge-v2.1.0.exe" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><b>⬇️ 直接下载 iToriBridge-v2.1.0.exe（Windows 电脑版，约 67MB）— 点击这里</b></a><br>
-  <sub>可选：主 iPhone 应用 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部文件：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a></sub>
+  <sub>可选：主 iPhone 应用 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部文件：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a> &nbsp;·&nbsp; 可选（外部连接用）：<a href="https://tailscale.com/download">下载 Tailscale</a></sub>
 </p>
 
 > [!IMPORTANT]
@@ -56,7 +56,7 @@
 | --- | --- | --- | --- |
 | **主功能：Windows 电脑手机看板** | 在电脑上实时监控副 iPhone、单独控制、**同步控制**、**从另一台电脑远程控制** | 电脑上安装 **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** | **不需要**（另一台电脑在外部网络时才需要） |
 | **可选附加功能 1：iPhone ↔ iPhone** | 在同一 Wi-Fi 下用**主 iPhone** 控制副 iPhone | 主 iPhone 安装 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa)** | **不需要** |
-| **可选附加功能 2：外部 iPhone ↔ 家中/办公室 iPhone** | 在外面（LTE / 5G、其他 Wi-Fi）用**主 iPhone** 控制家中或办公室的副 iPhone | 主 iPhone 安装 **`.ipa`** + 电脑和主 iPhone 安装 **Tailscale** | **需要** |
+| **可选附加功能 2：外部 iPhone ↔ 家中/办公室 iPhone** | 在外面（LTE / 5G、其他 Wi-Fi）用**主 iPhone** 控制家中或办公室的副 iPhone | 主 iPhone 安装 **`.ipa`** + 电脑和主 iPhone 安装 **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **需要** |
 
 - **只在电脑上使用时，一个 EXE 就够了。** 不必安装 `.ipa` 或 Tailscale。
 - 附加功能是**可选的**，需要时再选择使用。
@@ -226,7 +226,7 @@
 5. 在另一台电脑上也可以用鼠标和键盘控制，并使用同步控制。
 
 - 如果另一台电脑与主电脑在**同一网络**（同一家庭或办公室），不需要 Tailscale。
-- 如果另一台电脑在**外面**（其他网络），请在主电脑和另一台电脑**两台都**安装 **Tailscale**，并用同一 Tailscale 账户登录。
+- 如果另一台电脑在**外面**（其他网络），请在主电脑和另一台电脑**两台都**安装 **Tailscale**，并用同一 Tailscale 账户登录。 (<https://tailscale.com/download>)
 
 ---
 

@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><img src="https://img.shields.io/badge/Windows%20PC%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%20%28.exe%29%20--%20%E3%83%AF%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Windows PC版 iToriBridge-v2.1.0.exe を直接ダウンロード (ワンクリック)" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><b>⬇️ iToriBridge-v2.1.0.exe を直接ダウンロード（Windows PC版、約67MB）— ここをクリック</b></a><br>
-  <sub>オプション：メインiPhone用アプリ <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; すべてのファイル：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a></sub>
+  <sub>オプション：メインiPhone用アプリ <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; すべてのファイル：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a> &nbsp;·&nbsp; オプション（外部接続用）：<a href="https://tailscale.com/download">Tailscale ダウンロード</a></sub>
 </p>
 
 > [!IMPORTANT]
@@ -56,7 +56,7 @@
 | --- | --- | --- | --- |
 | **メイン：Windows PC フォンボード** | PC でサブ iPhone をリアルタイム監視、個別操作、**同時操作**、**別の PC からリモート操作** | PC に **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** | **不要**（別の PC が外部ネットワークにあるときだけ必要） |
 | **オプション機能 1：iPhone ↔ iPhone** | 同じ Wi-Fi で**メイン iPhone** からサブ iPhone を操作 | メイン iPhone に **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa)** | **不要** |
-| **オプション機能 2：外部の iPhone ↔ 内部の iPhone** | 外出先（LTE / 5G、別の Wi-Fi）から**メイン iPhone** で自宅・オフィスのサブ iPhone を操作 | メイン iPhone に **`.ipa`** + PC とメイン iPhone に **Tailscale** | **必要** |
+| **オプション機能 2：外部の iPhone ↔ 内部の iPhone** | 外出先（LTE / 5G、別の Wi-Fi）から**メイン iPhone** で自宅・オフィスのサブ iPhone を操作 | メイン iPhone に **`.ipa`** + PC とメイン iPhone に **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **必要** |
 
 - **PC だけで使うなら EXE 1 つで十分です。** `.ipa` や Tailscale はインストールしなくてかまいません。
 - オプション機能は**必要な方だけ**選んで使えます。
@@ -226,7 +226,7 @@ PC のショートカットは、iPhone の同じ機能の `Command` ショー�
 5. 別の PC でもマウスとキーボードで操作でき、同時操作も使えます。
 
 - 別の PC がメイン PC と**同じネットワーク**（同じ家・オフィス）にあれば、Tailscale なしで使えます。
-- 別の PC が**外出先**（別のネットワーク）にある場合は、メイン PC と別の PC の**両方**に **Tailscale** をインストールし、同じ Tailscale アカウントでログインしてください。
+- 別の PC が**外出先**（別のネットワーク）にある場合は、メイン PC と別の PC の**両方**に **Tailscale** をインストールし、同じ Tailscale アカウントでログインしてください。 (<https://tailscale.com/download>)
 
 ---
 

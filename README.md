@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%20PC%20%28.exe%29%20--%20One%20Click-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Download iToriBridge-v2.1.0.exe for Windows PC (one click)" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><b>⬇️ Click here to download iToriBridge-v2.1.0.exe directly (Windows PC, ~67 MB)</b></a><br>
-  <sub>Optional: main-iPhone app <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; All files: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a></sub>
+  <sub>Optional: main-iPhone app <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; All files: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a> &nbsp;·&nbsp; Optional external access: <a href="https://tailscale.com/download">Download Tailscale</a></sub>
 </p>
 
 > [!IMPORTANT]
@@ -56,7 +56,7 @@
 | --- | --- | --- | --- |
 | **Main: Windows PC Phone Board** | Live monitoring, individual control, **Multi-Sync Control** and **remote control from another PC** | **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** on the PC | **Not needed** (only if the other PC is outside your network) |
 | **Optional add-on 1: iPhone ↔ iPhone** | Control a sub-iPhone from your **main iPhone** on the same Wi-Fi | **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa)** on your main iPhone | **Not needed** |
-| **Optional add-on 2: external iPhone ↔ home/office iPhone** | Control a sub-iPhone at home or the office from your **main iPhone** outside (LTE / 5G, another Wi-Fi) | **`.ipa`** on your main iPhone + **Tailscale** on the PC and main iPhone | **Needed** |
+| **Optional add-on 2: external iPhone ↔ home/office iPhone** | Control a sub-iPhone at home or the office from your **main iPhone** outside (LTE / 5G, another Wi-Fi) | **`.ipa`** on your main iPhone + **<a href="https://tailscale.com/download">Tailscale</a>** on the PC and main iPhone (<https://tailscale.com/download>) | **Needed** |
 
 - **If you only use the PC, the EXE is all you need.** You do not have to install the `.ipa` or Tailscale.
 - The add-ons are **optional**. Use them only if you need them.
@@ -226,7 +226,7 @@ If your **Main PC** (the PC connected to your sub-iPhones) is on and running iTo
 5. Control them with the mouse and keyboard on the other PC, and use Multi-Sync Control there too.
 
 - If the other PC is on the **same network** (same home or office) as the Main PC, Tailscale is not needed.
-- If the other PC is **outside** (another network), install **Tailscale** on **both** the Main PC and the other PC and sign in with the same Tailscale account.
+- If the other PC is **outside** (another network), install **Tailscale** on **both** the Main PC and the other PC and sign in with the same Tailscale account. (<https://tailscale.com/download>)
 
 ---
 
