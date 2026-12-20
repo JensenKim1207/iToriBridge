@@ -1,0 +1,177 @@
+name: build-itoribridge-ios
+
+# Builds the unsigned iToriBridge v2.0.0 IPA (Feather / SideStore / LiveContainer).
+# Needs no secrets.
+#
+# v2.0: the main phone is a pure ITB3 client (Network + AVFoundation). The Rust /
+# DeviceHub engine is no longer fetched or built here (pairing runs on the PC),
+# so the job is just: xcodegen -> xcodebuild (Release, unsigned) -> zip Payload.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'App/**'
+      - 'project.yml'
+      - 'iToriBridge-src.tar.gz'
+      - '.github/workflows/build-itoribridge-ios.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-itoribridge-ios
+  cancel-in-progress: true
+
+env:
+  APP_VERSION: "2.0.0"
+  APP_BUILD: "200"
+  IPA_NAME: "iToriBridge-v2.0.0.ipa"
+  XCODEGEN_VERSION: "2.45.4"
+  XCODEGEN_SHA256: 090ec29491aad50aec10631bf6e62253fed733c50f3aab0f5ffc86bc170bdbef
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract source archive if present
+        run: |
+          set -euo pipefail
+          if [[ -f iToriBridge-src.tar.gz ]]; then
+            # The archive is the whole v2 app source: drop the old v1 tree first so
+            # no stale engine-based Swift files get compiled.
+            rm -rf App EnginePatches scripts project.yml
+            tar -xzf iToriBridge-src.tar.gz
+          fi
+          test -f project.yml && test -d App
+          grep -q 'MARKETING_VERSION: "2.0.0"' project.yml
+
+      - name: Prepare paths
+        run: |
+          set -euo pipefail
+          {
+            echo "LOGS=$RUNNER_TEMP/itoribridge-logs"
+            echo "DERIVED_DATA_PATH=$RUNNER_TEMP/DerivedData"
+            echo "OUT=$RUNNER_TEMP/out"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/itoribridge-logs" "$RUNNER_TEMP/out"
+
+      - name: Select Xcode 27.x
+        run: |
+          set -euo pipefail
+          XCODE=/Applications/Xcode_27.1.app
+          if [[ ! -d "$XCODE" ]]; then
+            XCODE="$(find /Applications -maxdepth 1 -name 'Xcode_27.*.app' -type d | sort -t. -k2,2n | tail -1 || true)"
+          fi
+          if [[ -z "$XCODE" || ! -d "$XCODE" ]]; then
+            echo "::error::No Xcode 27.x found on this runner"; exit 1
+          fi
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          echo "DEVELOPER_DIR=$XCODE/Contents/Developer" >> "$GITHUB_ENV"
+          xcodebuild -version | tee "$LOGS/xcode-version.txt"
+          xcrun --sdk iphoneos --show-sdk-version | tee -a "$LOGS/xcode-version.txt"
+
+      - name: Install XcodeGen (pinned)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if curl -fsSL -o xcodegen.zip "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip" \
+             && echo "$XCODEGEN_SHA256  xcodegen.zip" | shasum -a 256 -c -; then
+            unzip -q -o xcodegen.zip -d "$RUNNER_TEMP/xcodegen-dist"
+            echo "$RUNNER_TEMP/xcodegen-dist/xcodegen/bin" >> "$GITHUB_PATH"
+          else
+            echo "::warning::pinned XcodeGen download failed; falling back to Homebrew"
+            brew install xcodegen
+          fi
+
+      - name: Generate Xcode project
+        run: |
+          set -euo pipefail
+          xcodegen generate 2>&1 | tee "$LOGS/xcodegen.log"
+          test -d iToriBridge.xcodeproj
+
+      - name: Build app (Release, unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project iToriBridge.xcodeproj \
+            -scheme iToriBridge \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED_DATA_PATH" \
+            -resultBundlePath "$LOGS/build.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            DEVELOPMENT_TEAM="" \
+            2>&1 | tee "$LOGS/xcodebuild.log"
+
+      - name: Package and verify IPA
+        run: |
+          set -euo pipefail
+          APP="$DERIVED_DATA_PATH/Build/Products/Release-iphoneos/iToriBridge.app"
+          if [[ ! -d "$APP" ]]; then
+            echo "::error::iToriBridge.app not found"
+            find "$DERIVED_DATA_PATH/Build/Products" -maxdepth 2 || true
+            exit 1
+          fi
+          PLIST="$APP/Info.plist"
+          V="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")"
+          B="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")"
+          echo "CFBundleShortVersionString=$V CFBundleVersion=$B"
+          if [[ "$V" != "$APP_VERSION" || "$B" != "$APP_BUILD" ]]; then
+            echo "::error::version mismatch ($V/$B, expected $APP_VERSION/$APP_BUILD)"; exit 1
+          fi
+          EXE="$APP/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$PLIST")"
+          xcrun strip -x -S "$EXE" || true
+          find "$APP" -name '*.dSYM' -prune -exec rm -rf {} +
+          file "$EXE" | tee "$LOGS/app-binary.txt"
+          /usr/libexec/PlistBuddy -c 'Print' "$PLIST" > "$LOGS/app-info-plist.txt"
+          STAGE="$RUNNER_TEMP/ipa-stage"
+          rm -rf "$STAGE" && mkdir -p "$STAGE/Payload"
+          cp -R "$APP" "$STAGE/Payload/"
+          (cd "$STAGE" && zip -qry "$OUT/$IPA_NAME" Payload)
+          unzip -l "$OUT/$IPA_NAME" | grep -q 'Payload/iToriBridge.app/Info.plist'
+          ls -l "$OUT/$IPA_NAME"
+          shasum -a 256 "$OUT/$IPA_NAME" | tee "$OUT/$IPA_NAME.sha256"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: iToriBridge-v2.0.0
+          path: |
+            ${{ runner.temp }}/out/iToriBridge-v2.0.0.ipa
+            ${{ runner.temp }}/out/iToriBridge-v2.0.0.ipa.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Show key error lines
+        if: failure()
+        run: |
+          shopt -s nullglob
+          for f in "$LOGS"/*.log; do
+            if grep -qE '(^|[^a-z])error:|\*\* BUILD FAILED' "$f"; then
+              echo "::group::errors in $(basename "$f")"
+              grep -nE '(^|[^a-z])error:|\*\* BUILD FAILED' "$f" | head -80
+              echo "::endgroup::"
+            fi
+          done
+          true
+
+      - name: Upload build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: itoribridge-build-logs
+          path: ${{ runner.temp }}/itoribridge-logs
+          if-no-files-found: warn
+          retention-days: 14
