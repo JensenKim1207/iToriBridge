@@ -1,6 +1,6 @@
 <Window x:Class="IToriBridge.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:IToriBridge.Core"
-        Title="iToriBridge v2.1.1" Width="1100" Height="680" MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Title="iToriBridge v2.1.2" Width="1100" Height="680" MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
         Background="{StaticResource Mica}" Icon="Assets/iToriBridge.ico" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
   <Window.Resources>
     <Style x:Key="Card" TargetType="Border">
@@ -93,10 +93,17 @@
           </Border>
         </DockPanel>
 
-        <!-- Live view + control -->
+        <!-- Live view + control (5-row Grid so bottom HwButtons NEVER clip at any height or phone count) -->
         <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0" Padding="8,6">
-          <DockPanel>
-            <DockPanel DockPanel.Dock="Top">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*" MinHeight="120"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Grid.Row="0">
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                 <TextBlock Text="{core:T ScreenOnOff}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,8,0"/>
                 <CheckBox x:Name="PreviewToggle" Style="{StaticResource Toggle}" VerticalAlignment="Center" Click="OnPreviewToggle"/>
@@ -104,10 +111,10 @@
               </StackPanel>
               <TextBlock Text="{core:T LiveScreenTitle}" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
             </DockPanel>
-            <Border x:Name="SelectedChip" DockPanel.Dock="Top" HorizontalAlignment="Left" CornerRadius="10" Padding="10,3" Background="#E5F1FB" Margin="0,4,0,0">
+            <Border x:Name="SelectedChip" Grid.Row="1" HorizontalAlignment="Left" CornerRadius="10" Padding="10,3" Background="#E5F1FB" Margin="0,4,0,0">
               <TextBlock x:Name="SelectedChipText" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Accent}" TextTrimming="CharacterEllipsis"/>
             </Border>
-            <DockPanel DockPanel.Dock="Top" Margin="0,4,0,5">
+            <DockPanel Grid.Row="2" Margin="0,4,0,5">
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button x:Name="SyncToggleButton" Content="{core:T SyncControl}" MinWidth="0" Padding="9,3" Margin="0,0,5,0" Click="OnSyncToggle"/>
                 <Button x:Name="SyncSelectAllButton" Content="{core:T SelectAll}" MinWidth="0" Padding="8,3" Margin="0,0,8,0" Click="OnSyncSelectAll"/>
@@ -115,14 +122,7 @@
                 <Button x:Name="GridModeButton" Content="{core:T MultiViewGrid}" MinWidth="0" Padding="9,3" Click="OnGridMode"/>
               </StackPanel>
             </DockPanel>
-            <StackPanel DockPanel.Dock="Bottom" Margin="0,5,0,0">
-              <UniformGrid x:Name="HwButtons" Columns="3" Margin="-3,0">
-                <Button Style="{StaticResource HwButton}" Padding="4,4" Content="{core:T VolUp}" Tag="volUp" Click="OnHwButton"/>
-                <Button Style="{StaticResource HwButton}" Padding="4,4" Content="{core:T VolDown}" Tag="volDown" Click="OnHwButton"/>
-                <Button x:Name="ViewRotateButton" Style="{StaticResource HwButton}" Padding="4,4" Content="{core:T RotateLandscape}" Click="OnViewRotate"/>
-              </UniformGrid>
-            </StackPanel>
-            <Border Background="#F4F4F4" CornerRadius="8" BorderBrush="{StaticResource Stroke}" BorderThickness="1">
+            <Border Grid.Row="3" Background="#F4F4F4" CornerRadius="8" BorderBrush="{StaticResource Stroke}" BorderThickness="1">
               <Grid x:Name="ViewHost" ClipToBounds="True">
                 <Border x:Name="SingleHost" Padding="3"/>
                 <ScrollViewer x:Name="GridScroll" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
@@ -132,7 +132,12 @@
                            Foreground="{StaticResource InkSecondary}" Margin="24" Visibility="Collapsed"/>
               </Grid>
             </Border>
-          </DockPanel>
+            <UniformGrid x:Name="HwButtons" Grid.Row="4" Columns="3" Margin="-3,6,-3,2" MinHeight="34">
+              <Button Style="{StaticResource HwButton}" Padding="4,4" Content="{core:T VolUp}" Tag="volUp" Click="OnHwButton"/>
+              <Button Style="{StaticResource HwButton}" Padding="4,4" Content="{core:T VolDown}" Tag="volDown" Click="OnHwButton"/>
+              <Button x:Name="ViewRotateButton" Style="{StaticResource HwButton}" Padding="4,4" Content="{core:T RotateLandscape}" Click="OnViewRotate"/>
+            </UniformGrid>
+          </Grid>
         </Border>
       </Grid>
 

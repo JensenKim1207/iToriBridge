@@ -15,12 +15,19 @@ public sealed class PhoneTile : Border
 {
     public string DeviceId { get; private set; }
     private readonly Image _img = new() { Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand };
-    private readonly TextBlock _label = new() { Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.SemiBold, Margin = new Thickness(8, 6, 8, 6), TextTrimming = TextTrimming.CharacterEllipsis };
-    private readonly Border _labelBack = new() { Background = new SolidColorBrush(Color.FromArgb(0x99, 0, 0, 0)), CornerRadius = new CornerRadius(6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6) };
+    private readonly TextBlock _label = new() { Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.SemiBold, Margin = new Thickness(8, 5, 8, 5), TextTrimming = TextTrimming.CharacterEllipsis };
+    private readonly Border _labelBack = new() { Background = new SolidColorBrush(Color.FromArgb(0xB8, 0x11, 0x18, 0x27)), CornerRadius = new CornerRadius(6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 0), Cursor = Cursors.Hand };
     private readonly TextBlock _syncLabel = new() { Text = Core.Loc.T("TileSync"), Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(2, 0, 0, 0) };
     private readonly CheckBox _syncCheck = new() { Foreground = Brushes.White, Focusable = false, VerticalContentAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand };
-    private readonly Border _syncBack = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6), Padding = new Thickness(7, 3, 8, 3), Cursor = Cursors.Hand };
+    private readonly Border _syncBack = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(7, 3, 8, 3), Cursor = Cursors.Hand };
+    private readonly Border _popoutBtn = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(7, 3, 7, 3), Cursor = Cursors.Hand, ToolTip = Core.Loc.T("PopoutButtonTip") };
+    private readonly TextBlock _popoutIcon = new() { Text = "↗", Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _overlay = new() { Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xC8, 0xC8)), FontSize = 13, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16) };
+    private readonly StackPanel _popoutOverlay = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed, Margin = new Thickness(12) };
+    private readonly TextBlock _popoutText = new() { Text = Core.Loc.T("PopoutPlaceholder"), Foreground = new SolidColorBrush(Color.FromRgb(0xE5, 0xE7, 0xEB)), FontSize = 13, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 0, 0, 10) };
+    private readonly Button _popoutFocusBtn = new() { Content = Core.Loc.T("PopoutFocus"), Height = 26, MinWidth = 0, Padding = new Thickness(10, 0, 10, 0), FontSize = 11, Margin = new Thickness(0, 0, 6, 0) };
+    private readonly Button _popoutReturnBtn = new() { Content = Core.Loc.T("PopoutReturn"), Height = 26, MinWidth = 0, Padding = new Thickness(10, 0, 10, 0), FontSize = 11 };
+    private bool _poppedOut;
     private bool _down;
     private bool _settingSync;
     private bool _syncChecked;
@@ -48,6 +55,9 @@ public sealed class PhoneTile : Border
     public event Action<PhoneTile, ushort, byte>? KeyUsage;
     /// <summary>(tile, isChecked) fired when the user toggles the Multi-Sync checkbox on this tile.</summary>
     public event Action<PhoneTile, bool>? SyncToggled;
+    public event Action<PhoneTile>? PopoutRequested;
+    public event Action<PhoneTile>? PopoutFocusRequested;
+    public event Action<PhoneTile>? PopoutReturnRequested;
 
     public PhoneTile(string deviceId, bool compact)
     {
@@ -69,25 +79,63 @@ public sealed class PhoneTile : Border
         var g = new Grid();
         g.Children.Add(_overlay);
         g.Children.Add(_img);
+
+        // Pop-out placeholder overlay (<팝업 표시 중>) — shown instead of video while popped out
+        _popoutOverlay.Children.Add(_popoutText);
+        var popActions = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
+        popActions.Children.Add(_popoutFocusBtn);
+        popActions.Children.Add(_popoutReturnBtn);
+        _popoutOverlay.Children.Add(popActions);
+        g.Children.Add(_popoutOverlay);
+
+        // Top non-overlapping header bar: Col 0 (*) = title pill (ellipsizes), Col 1 (Auto) = Sync + ↗ Popout pills
+        var topBar = new Grid { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6) };
+        topBar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        topBar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         _labelBack.Child = _label;
-        g.Children.Add(_labelBack);
+        Grid.SetColumn(_labelBack, 0);
+        topBar.Children.Add(_labelBack);
+
+        var rightPills = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         _syncCheck.Content = _syncLabel;
         _syncBack.Child = _syncCheck;
-        g.Children.Add(_syncBack);
+        rightPills.Children.Add(_syncBack);
+        _popoutBtn.Child = _popoutIcon;
+        rightPills.Children.Add(_popoutBtn);
+        Grid.SetColumn(rightPills, 1);
+        topBar.Children.Add(rightPills);
+        g.Children.Add(topBar);
+
         Child = g;
         _labelBack.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
         _syncBack.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
+        _popoutBtn.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
         if (compact) MinHeight = 120;
 
         _syncCheck.Checked += (_, _) => { if (!_settingSync) SyncToggled?.Invoke(this, true); };
         _syncCheck.Unchecked += (_, _) => { if (!_settingSync) SyncToggled?.Invoke(this, false); };
         _syncBack.MouseLeftButtonDown += (_, e) => { e.Handled = true; };
+        _popoutBtn.MouseLeftButtonDown += (_, e) => { e.Handled = true; PopoutRequested?.Invoke(this); };
+        _labelBack.MouseLeftButtonDown += (_, e) =>
+        {
+            e.Handled = true;
+            Picked?.Invoke(this);
+            if (e.ClickCount >= 2) PopoutRequested?.Invoke(this);
+        };
+        _popoutFocusBtn.Click += (_, _) => PopoutFocusRequested?.Invoke(this);
+        _popoutReturnBtn.Click += (_, _) => PopoutReturnRequested?.Invoke(this);
 
         _img.MouseLeftButtonDown += OnDown;
         _img.MouseMove += OnMove;
         _img.MouseLeftButtonUp += OnUp;
         _img.LostMouseCapture += (_, _) => { if (_down) { _down = false; Touch?.Invoke(this, 3, 0, 0); } };
-        MouseLeftButtonDown += (_, _) => { Focus(); Picked?.Invoke(this); };
+        MouseLeftButtonDown += (_, e) =>
+        {
+            Focus();
+            Picked?.Invoke(this);
+            if (e.ClickCount >= 2 && _compact && !ReferenceEquals(e.OriginalSource, _img))
+                PopoutRequested?.Invoke(this);
+        };
         // Fallback for characters that have no physical-key mapping (sent as text). Mapped keys are handled in
         // MainWindow.OnWindowPreviewKeyDown, which suppresses their TextInput, so nothing is typed twice.
         PreviewTextInput += (_, e) =>
@@ -113,8 +161,34 @@ public sealed class PhoneTile : Border
     /// <summary>Current preview rotation in degrees (0, -90, 90, 180).</summary>
     public int RotationDegrees => _degrees;
 
+    public void SetPopoutButtonVisible(bool visible) => _popoutBtn.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+
+    public void SetPoppedOut(bool poppedOut)
+    {
+        if (_poppedOut == poppedOut) return;
+        _poppedOut = poppedOut;
+        if (poppedOut)
+        {
+            _img.Source = null;
+            _img.Visibility = Visibility.Collapsed;
+            _overlay.Visibility = Visibility.Collapsed;
+            _popoutOverlay.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            _popoutOverlay.Visibility = Visibility.Collapsed;
+            _img.Visibility = Visibility.Visible;
+            _overlay.Visibility = _img.Source == null ? Visibility.Visible : Visibility.Collapsed;
+        }
+    }
+
     public void SetFrame(ImageSource? frame)
     {
+        if (_poppedOut)
+        {
+            if (_img.Source != null) _img.Source = null;
+            return;
+        }
         if (!ReferenceEquals(_img.Source, frame)) _img.Source = frame;
         ApplyRotation();
         _overlay.Visibility = frame == null ? Visibility.Visible : Visibility.Collapsed;
@@ -153,7 +227,14 @@ public sealed class PhoneTile : Border
     }
 
     public void SetLabel(string text) => _label.Text = text;
-    public void RefreshLanguage() => _syncLabel.Text = Core.Loc.T("TileSync");
+    public void RefreshLanguage()
+    {
+        _syncLabel.Text = Core.Loc.T("TileSync");
+        _popoutBtn.ToolTip = Core.Loc.T("PopoutButtonTip");
+        _popoutText.Text = Core.Loc.T("PopoutPlaceholder");
+        _popoutFocusBtn.Content = Core.Loc.T("PopoutFocus");
+        _popoutReturnBtn.Content = Core.Loc.T("PopoutReturn");
+    }
     public void SetOverlay(string text) { _overlay.Text = text; _overlay.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible; }
     public void SetSelected(bool on) { _selected = on; UpdateChrome(); }
 

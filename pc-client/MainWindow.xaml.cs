@@ -42,6 +42,10 @@ public partial class MainWindow : Window
     private string _plan = "trial";
     private int? _allowedHere;
 
+    // ---- v2.1.2: Pop-out individual phone windows ----
+    private readonly PopoutTracker _popoutTracker = new();
+    private readonly Dictionary<string, PopoutWindow> _popouts = new(StringComparer.Ordinal);
+
     // ---- v2.1: Multi-Sync Control & Remote PC Viewer Mode ----
     private readonly MultiSyncController _syncCtrl = new();
     private readonly MultiSyncDispatcher _syncDispatch = new();
@@ -89,6 +93,7 @@ public partial class MainWindow : Window
         _maxDevices = Math.Clamp(App.MaxDevices, 1, 10);
         _plan = App.Plan;
         _tap.MaxDevices = _maxDevices;
+        _tap.LoadPhonePreferences(S.PhonePrefs);
 
         _bind = NetworkInfo.AutoBind();
         LoadSettingsFields();
@@ -221,7 +226,7 @@ public partial class MainWindow : Window
         if (VersionText != null) VersionText.Text = Loc.F("CurrentVersionLabel", BridgeDefaults.AppVersion);
         if (_tray != null)
         {
-            _tray.Text = "iToriBridge v2.1.1 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
+            _tray.Text = "iToriBridge v2.1.2 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
             _tray.ContextMenuStrip!.Items[0].Text = Loc.T("TrayOpen");
             _tray.ContextMenuStrip!.Items[1].Text = Loc.T(on ? "Stop" : "Start");
             _tray.ContextMenuStrip!.Items[2].Text = Loc.T("Exit");
@@ -277,8 +282,8 @@ public partial class MainWindow : Window
     {
         int shown = Math.Min(_phones.Count, 10);
         PhonesSummary.Text = _phones.Count == 0 ? "" : Loc.F("PhonesSummary", _phones.Count(p => p.State is PhoneState.Streaming or PhoneState.Preview), _phones.Count);
-        var sig = string.Join("|", _phones.Take(10).Select(p => p.Id + ";" + p.Name + ";" + p.Model + ";" + p.Address + ";" + p.State + ";" + p.Detail + ";" + _selected))
-            + "#" + _maxDevices + "#" + _relay.Running;
+        var sig = string.Join("|", _phones.Take(10).Select(p => p.Id + ";" + p.Name + ";" + p.Model + ";" + p.Address + ";" + p.State + ";" + p.Detail + ";" + p.IsUsb + ";" + p.IsConnected + ";" + p.TransportPref + ";" + p.PerfMode + ";" + _selected))
+            + "#" + _maxDevices + "#" + _relay.Running + "#" + _remoteMode + "#" + Loc.I.Language;
         if (sig == _listSig) return;
         _listSig = sig;
         PhoneList.Children.Clear();
@@ -306,6 +311,8 @@ public partial class MainWindow : Window
             Cursor = System.Windows.Input.Cursors.Hand, Tag = p.Id,
         };
         row.MouseLeftButtonUp += (_, _) => SelectPhone(p.Id);
+
+        var outer = new StackPanel();
         var dock = new DockPanel();
         dock.Children.Add(new TextBlock { Text = p.Index + ".", Width = 16, FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Foreground = (Brush)FindResource("InkSecondary") });
         dock.Children.Add(new Border { Width = 18, Height = 28, CornerRadius = new CornerRadius(4), Background = Rgb(0x2C, 0x2C, 0x2E), Margin = new Thickness(1, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
@@ -319,21 +326,97 @@ public partial class MainWindow : Window
         string sub = (p.Model.Length > 0 ? p.Model : "iPhone") + (p.Address.Length > 0 ? " · " + p.Address : "");
         text.Children.Add(new TextBlock { Text = sub, Style = (Style)FindResource("Secondary"), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 1, 0, 0) });
         var (label, color) = StateLabel(p);
-        var st = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 1, 0, 0) };
+        var st = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 0) };
         st.Children.Add(new System.Windows.Shapes.Ellipse { Width = 6, Height = 6, Fill = color, Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center });
         var stText = new TextBlock { Text = label, FontSize = 11, Foreground = color, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = p.Detail };
         st.Children.Add(stText);
+        if (p.IsConnected)
+        {
+            var badge = new Border
+            {
+                Background = p.IsUsb ? Rgb(0x02, 0x84, 0xC7) : Rgb(0x15, 0x80, 0x3D),
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(5, 1, 5, 1),
+                Margin = new Thickness(6, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            badge.Child = new TextBlock
+            {
+                Text = Loc.T(p.IsUsb ? "BadgeUsb" : "BadgeWifi"),
+                Foreground = Brushes.White,
+                FontSize = 10,
+                FontWeight = FontWeights.Bold,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            st.Children.Add(badge);
+        }
         text.Children.Add(st);
         dock.Children.Add(text);
-        row.Child = dock;
+        outer.Children.Add(dock);
+
+        // v2.1.2: Compact per-phone Transport & Performance Mode dropdowns (supports batch-apply when 2+ phones checked)
+        if (!_remoteMode && p.Allowed)
+        {
+            var optGrid = new Grid { Margin = new Thickness(0, 5, 0, 0) };
+            optGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            optGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(5) });
+            optGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+            var transportBox = new ComboBox
+            {
+                FontSize = 11,
+                Height = 24,
+                Padding = new Thickness(5, 1, 5, 1),
+                ToolTip = Loc.T("TransportTip"),
+            };
+            transportBox.Items.Add(Loc.T("TransportAuto"));
+            transportBox.Items.Add(Loc.T("TransportUsbOnly"));
+            transportBox.Items.Add(Loc.T("TransportWifiOnly"));
+            transportBox.SelectedIndex = (int)p.TransportPref;
+            transportBox.MouseLeftButtonUp += (_, e) => e.Handled = true;
+            transportBox.SelectionChanged += (_, _) =>
+            {
+                if (transportBox.SelectedIndex < 0) return;
+                ApplyPhoneTransportPreference(p.Id, (PhoneTransportPref)transportBox.SelectedIndex);
+            };
+            Grid.SetColumn(transportBox, 0);
+            optGrid.Children.Add(transportBox);
+
+            var modeBox = new ComboBox
+            {
+                FontSize = 11,
+                Height = 24,
+                Padding = new Thickness(5, 1, 5, 1),
+                ToolTip = Loc.T("ModeTip"),
+            };
+            modeBox.Items.Add(Loc.T("ModePerformance"));
+            modeBox.Items.Add(Loc.T("ModeSpeed"));
+            modeBox.Items.Add(Loc.T("ModeStability"));
+            modeBox.SelectedIndex = (int)p.PerfMode;
+            modeBox.MouseLeftButtonUp += (_, e) => e.Handled = true;
+            modeBox.SelectionChanged += (_, _) =>
+            {
+                if (modeBox.SelectedIndex < 0) return;
+                ApplyPhonePerfModePreference(p.Id, (PhonePerfMode)modeBox.SelectedIndex);
+            };
+            Grid.SetColumn(modeBox, 2);
+            optGrid.Children.Add(modeBox);
+
+            outer.Children.Add(optGrid);
+        }
+
+        row.Child = outer;
 
         var menu = new ContextMenu();
+        var popoutItem = new MenuItem { Header = Loc.T("PopoutMenu") };
+        popoutItem.Click += (_, _) => OpenPopout(p.Id);
         var rename = new MenuItem { Header = Loc.T("RenameMenu") };
         rename.Click += (_, _) => RenamePhone(p);
         var unpair = new MenuItem { Header = Loc.T("UnpairMenu") };
         unpair.Click += (_, _) =>
         {
             if (MessageBox.Show(this, Loc.F("UnpairConfirm", p.Name), "iToriBridge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            ClosePopout(p.Id);
             _tap.Unpair(p.Id);
             _frames.Remove(p.Id);
             _videoSlots.TryRemove(p.Id, out _);
@@ -341,10 +424,37 @@ public partial class MainWindow : Window
             _sync.Kick();
             Refresh();
         };
+        menu.Items.Add(popoutItem);
         menu.Items.Add(rename);
         menu.Items.Add(unpair);
         row.ContextMenu = menu;
         return row;
+    }
+
+    private void ApplyPhoneTransportPreference(string sourceId, PhoneTransportPref pref)
+    {
+        var allowedIds = _phones.Where(x => x.Allowed).Select(x => x.Id).ToList();
+        var targets = _syncCtrl.ResolveBatchTargets(sourceId, allowedIds);
+        foreach (var id in targets)
+        {
+            S.SetPhonePrefs(id, transport: pref);
+            _tap.SetPhoneTransportPref(id, pref);
+        }
+        try { S.Save(); } catch { }
+        Refresh();
+    }
+
+    private void ApplyPhonePerfModePreference(string sourceId, PhonePerfMode mode)
+    {
+        var allowedIds = _phones.Where(x => x.Allowed).Select(x => x.Id).ToList();
+        var targets = _syncCtrl.ResolveBatchTargets(sourceId, allowedIds);
+        foreach (var id in targets)
+        {
+            S.SetPhonePrefs(id, mode: mode);
+            _tap.SetPhonePerfMode(id, mode);
+        }
+        try { S.Save(); } catch { }
+        Refresh();
     }
 
     private void RenamePhone(PhoneInfo p)
@@ -383,6 +493,7 @@ public partial class MainWindow : Window
         if (_singleTile == null)
         {
             _singleTile = new PhoneTile("", compact: false);
+            _singleTile.SetPopoutButtonVisible(true);
             WireTile(_singleTile);
             SingleHost.Child = _singleTile;
         }
@@ -529,15 +640,16 @@ public partial class MainWindow : Window
             if (_grid) targets.AddRange(allowedIds);
             else if (sel != null) targets.Add(sel.Id);
         }
+        var allTargets = _screenOn ? _popoutTracker.ComputePreviewTargets(targets) : new HashSet<string>(StringComparer.Ordinal);
         if (_remoteMode)
         {
             _tap.SetPreviewTargets(Array.Empty<string>());
-            _remote.SetPreviewTargets(targets);
+            _remote.SetPreviewTargets(allTargets);
         }
         else
         {
             _remote.SetPreviewTargets(Array.Empty<string>());
-            _tap.SetPreviewTargets(targets);
+            _tap.SetPreviewTargets(allTargets);
         }
 
         string? message = null;
@@ -554,16 +666,21 @@ public partial class MainWindow : Window
 
         if (!_grid)
         {
-            if (sel == null || !_screenOn) { SetDevice(_singleTile!, ""); _singleTile!.SetManualRotation(0); _singleTile!.SetOrientation(null); _singleTile!.SetFrame(null); _singleTile.SetOverlay(""); }
+            if (sel == null || !_screenOn) { SetDevice(_singleTile!, ""); _singleTile!.SetPoppedOut(false); _singleTile!.SetManualRotation(0); _singleTile!.SetOrientation(null); _singleTile!.SetFrame(null); _singleTile.SetOverlay(""); }
             else
             {
                 SetDevice(_singleTile!, sel.Id);
-                _singleTile!.SetManualRotation(ManualRotationOf(sel.Id));
-                _singleTile!.SetOrientation(sel.Orientation);
-                _frames.TryGetValue(sel.Id, out var f);
-                _singleTile!.SetFrame(f);
-                var (label, _) = StateLabel(sel);
-                _singleTile.SetOverlay(f != null ? "" : sel.Name + "\n" + label + "\n" + sel.Detail + (!_relay.Running ? Loc.T("ViewOverlayStartHint") : ""));
+                bool popped = _popoutTracker.IsPoppedOut(sel.Id);
+                _singleTile!.SetPoppedOut(popped);
+                if (!popped)
+                {
+                    _singleTile!.SetManualRotation(ManualRotationOf(sel.Id));
+                    _singleTile!.SetOrientation(sel.Orientation);
+                    _frames.TryGetValue(sel.Id, out var f);
+                    _singleTile!.SetFrame(f);
+                    var (label, _) = StateLabel(sel);
+                    _singleTile.SetOverlay(f != null ? "" : sel.Name + "\n" + label + "\n" + sel.Detail + (!_relay.Running ? Loc.T("ViewOverlayStartHint") : ""));
+                }
             }
             SelectedChipText.Text = sel == null ? Loc.T("ChipNoPhone") : sel.Index + ". " + sel.Name + " · " + StateLabel(sel).Text;
             SelectedChip.ToolTip = SelectedChipText.Text;
@@ -581,13 +698,18 @@ public partial class MainWindow : Window
                     _gridTiles[p.Id] = t;
                     GridPanel.Children.Add(t);
                 }
-                _frames.TryGetValue(p.Id, out var f);
-                t.SetManualRotation(ManualRotationOf(p.Id));
-                t.SetOrientation(p.Orientation);
-                t.SetFrame(_screenOn ? f : null);
+                bool popped = _popoutTracker.IsPoppedOut(p.Id);
+                t.SetPoppedOut(popped);
                 var (label, _) = StateLabel(p);
                 t.SetLabel(p.Index + ". " + p.Name + " · " + label);
-                t.SetOverlay(f != null && _screenOn ? "" : p.Name + "\n" + label);
+                if (!popped)
+                {
+                    _frames.TryGetValue(p.Id, out var f);
+                    t.SetManualRotation(ManualRotationOf(p.Id));
+                    t.SetOrientation(p.Orientation);
+                    t.SetFrame(_screenOn ? f : null);
+                    t.SetOverlay(f != null && _screenOn ? "" : p.Name + "\n" + label);
+                }
                 t.SetSyncState(_syncCtrl.IsChecked(p.Id), syncOn, p.Id == _selected);
             }
             SelectedChipText.Text = (_remoteMode ? Loc.T("RemoteChipPrefix") : "") + Loc.F("ChipGrid", allowed.Count)
@@ -689,8 +811,15 @@ public partial class MainWindow : Window
                 if (!ok || slot.Bitmap == null) return;
                 _frames[id] = slot.Bitmap;
                 ApplyOrientation(id);
-                if (!_grid && _singleTile != null && _singleTile.DeviceId == id) { _singleTile.SetFrame(slot.Bitmap); _singleTile.SetOverlay(""); }
-                if (_grid && _gridTiles.TryGetValue(id, out var t)) { t.SetFrame(slot.Bitmap); t.SetOverlay(""); }
+                if (_popoutTracker.IsPoppedOut(id))
+                {
+                    if (_popouts.TryGetValue(id, out var pw)) { pw.Tile.SetFrame(slot.Bitmap); pw.Tile.SetOverlay(""); }
+                }
+                else
+                {
+                    if (!_grid && _singleTile != null && _singleTile.DeviceId == id) { _singleTile.SetFrame(slot.Bitmap); _singleTile.SetOverlay(""); }
+                    if (_grid && _gridTiles.TryGetValue(id, out var t)) { t.SetFrame(slot.Bitmap); t.SetOverlay(""); }
+                }
             }
             catch { }
         });
@@ -701,8 +830,12 @@ public partial class MainWindow : Window
     {
         var p = (_remoteMode ? _remote.Snapshot() : _tap.Snapshot()).FirstOrDefault(x => x.Id == id);
         if (p == null) return;
-        if (!_grid && _singleTile != null && _singleTile.DeviceId == id) _singleTile.SetOrientation(p.Orientation);
-        if (_grid && _gridTiles.TryGetValue(id, out var t)) t.SetOrientation(p.Orientation);
+        if (_popouts.TryGetValue(id, out var pw)) pw.Tile.SetOrientation(p.Orientation);
+        if (_popoutTracker.ShouldRenderOnBoard(id))
+        {
+            if (!_grid && _singleTile != null && _singleTile.DeviceId == id) _singleTile.SetOrientation(p.Orientation);
+            if (_grid && _gridTiles.TryGetValue(id, out var t)) t.SetOrientation(p.Orientation);
+        }
     }
 
     private void OnPreviewFrame(string id, byte[] png)
@@ -721,8 +854,15 @@ public partial class MainWindow : Window
                 _frames[id] = bmp;
                 ApplyOrientation(id);
                 if (!_screenOn) return;
-                if (!_grid && _singleTile != null && _singleTile.DeviceId == id) { _singleTile.SetFrame(bmp); _singleTile.SetOverlay(""); }
-                if (_grid && _gridTiles.TryGetValue(id, out var t)) { t.SetFrame(bmp); t.SetOverlay(""); }
+                if (_popoutTracker.IsPoppedOut(id))
+                {
+                    if (_popouts.TryGetValue(id, out var pw)) { pw.Tile.SetFrame(bmp); pw.Tile.SetOverlay(""); }
+                }
+                else
+                {
+                    if (!_grid && _singleTile != null && _singleTile.DeviceId == id) { _singleTile.SetFrame(bmp); _singleTile.SetOverlay(""); }
+                    if (_grid && _gridTiles.TryGetValue(id, out var t)) { t.SetFrame(bmp); t.SetOverlay(""); }
+                }
             }
             catch { }
         });
@@ -771,16 +911,92 @@ public partial class MainWindow : Window
     private void OnViewRotate(object sender, RoutedEventArgs e)
     {
         var sel = SelectedInfo();
-        if (sel == null) return;
-        int next = Core.ScreenRotation.NextManualDegrees(ManualRotationOf(sel.Id));
-        var targets = ResolveActionTargets(sel.Id);
+        var allowedIds = _phones.Where(p => p.Allowed).Select(p => p.Id).ToList();
+        var targets = _syncCtrl.ResolveBatchRotationTargets(sel?.Id, allowedIds);
+        if (targets.Count == 0) return;
+        string basisId = sel != null && targets.Contains(sel.Id) ? sel.Id : targets[0];
+        int next = Core.ScreenRotation.NextManualDegrees(ManualRotationOf(basisId));
+        ApplyRotationToTargets(targets, next);
+        UpdateRotateLabel();
+    }
+
+    private void ApplyRotationToTargets(IEnumerable<string> targets, int degrees)
+    {
         foreach (var id in targets)
         {
-            if (next == 0) _manualRotation.Remove(id); else _manualRotation[id] = next;
-            if (_singleTile != null && _singleTile.DeviceId == id) _singleTile.SetManualRotation(next);
-            if (_gridTiles.TryGetValue(id, out var t)) t.SetManualRotation(next);
+            if (degrees == 0) _manualRotation.Remove(id); else _manualRotation[id] = degrees;
+            if (_singleTile != null && _singleTile.DeviceId == id) _singleTile.SetManualRotation(degrees);
+            if (_gridTiles.TryGetValue(id, out var t)) t.SetManualRotation(degrees);
+            if (_popouts.TryGetValue(id, out var pw)) pw.Tile.SetManualRotation(degrees);
         }
-        UpdateRotateLabel();
+    }
+
+    // ---------- v2.1.2: Pop-out Individual Phone Windows ----------
+    private void OpenPopout(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return;
+        if (!_popoutTracker.TryOpen(id))
+        {
+            FocusPopout(id);
+            return;
+        }
+        var info = _phones.FirstOrDefault(p => p.Id == id);
+        string name = info != null ? (info.Index + ". " + info.Name) : id;
+        var tile = new PhoneTile(id, compact: false);
+        tile.SetPopoutButtonVisible(false);
+        WireTile(tile);
+        tile.SetManualRotation(ManualRotationOf(id));
+        if (info != null) tile.SetOrientation(info.Orientation);
+        if (_frames.TryGetValue(id, out var f)) tile.SetFrame(f);
+
+        var pw = new PopoutWindow(id, name, tile);
+        pw.HardwareButtonClicked += (devId, btn) => SendHardwareButtonDirect(devId, btn);
+        pw.RotateClicked += devId =>
+        {
+            int next = Core.ScreenRotation.NextManualDegrees(ManualRotationOf(devId));
+            ApplyRotationToTargets(new[] { devId }, next);
+            UpdateRotateLabel();
+        };
+        pw.Closed += (_, _) =>
+        {
+            _popouts.Remove(id);
+            _popoutTracker.Close(id);
+            Refresh();
+        };
+        _popouts[id] = pw;
+        pw.Show();
+        Refresh();
+    }
+
+    private void FocusPopout(string id)
+    {
+        if (_popouts.TryGetValue(id, out var pw))
+        {
+            if (pw.WindowState == WindowState.Minimized) pw.WindowState = WindowState.Normal;
+            pw.Activate();
+        }
+    }
+
+    private void ClosePopout(string id)
+    {
+        if (_popouts.TryGetValue(id, out var pw))
+        {
+            try { pw.Close(); } catch { }
+        }
+        else
+        {
+            _popoutTracker.Close(id);
+        }
+    }
+
+    private void CloseAllPopouts()
+    {
+        foreach (var pw in _popouts.Values.ToList())
+        {
+            try { pw.Close(); } catch { }
+        }
+        _popouts.Clear();
+        _popoutTracker.Clear();
     }
 
     /// <summary>Label = what the next click does: 0° 「가로 보기」 → -90° 「반대 가로」 → +90° 「세로 보기」.</summary>
@@ -1055,6 +1271,7 @@ public partial class MainWindow : Window
         FillModeBox();
         _singleTile?.RefreshLanguage();
         foreach (var tile in _gridTiles.Values) tile.RefreshLanguage();
+        foreach (var pw in _popouts.Values) pw.RefreshLanguage();
         if (CopyButton != null) CopyButton.Content = Loc.T("Copy");
         Refresh();
     }
@@ -1237,6 +1454,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        CloseAllPopouts();
         Loc.I.LanguageChanged -= OnLanguageChanged;
         _netTimer.Stop();
         _remoteTimer.Stop();
