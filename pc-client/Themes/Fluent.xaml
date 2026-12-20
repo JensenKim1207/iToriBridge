@@ -11,7 +11,7 @@
   <SolidColorBrush x:Key="Bad" Color="#C42B1C"/>
   <SolidColorBrush x:Key="ControlFill" Color="#FBFBFB"/>
   <SolidColorBrush x:Key="ControlStroke" Color="#D1D1D1"/>
-  <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI, Malgun Gothic, Microsoft YaHei UI, Microsoft JhengHei UI</FontFamily>
+  <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI, Malgun Gothic, Yu Gothic UI, Meiryo, Microsoft YaHei UI, Microsoft JhengHei UI</FontFamily>
   <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
 
   <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="{StaticResource UiFont}"/><Setter Property="Foreground" Value="{StaticResource Ink}"/><Setter Property="FontSize" Value="14"/></Style>
