@@ -14,10 +14,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20Windows%20%E7%94%B5%E8%84%91%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%94%AE%E4%B8%8B%E8%BD%BD-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一键直接下载 Windows 电脑版 iToriBridge-v2.1.0.exe" height="44"></a><br><br>
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe"><b>⬇️ 直接下载 iToriBridge-v2.1.0.exe（Windows 电脑版，约 67MB）— 点击这里</b></a><br>
-  <sub>可选：主 iPhone 应用 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部文件：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.0">Releases v2.1.0</a> &nbsp;·&nbsp; 可选（外部连接用）：<a href="https://tailscale.com/download">下载 Tailscale</a></sub>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.1.1.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20Windows%20%E7%94%B5%E8%84%91%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%94%AE%E4%B8%8B%E8%BD%BD-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一键直接下载 Windows 电脑版 iToriBridge-v2.1.1.exe" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.1.1.exe"><b>⬇️ 直接下载 iToriBridge-v2.1.1.exe（Windows 电脑版，约 67MB）— 点击这里</b></a><br>
+  <sub>可选：主 iPhone 应用 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部文件：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.1">Releases v2.1.1</a> &nbsp;·&nbsp; 可选（外部连接用）：<a href="https://tailscale.com/download">下载 Tailscale</a></sub>
 </p>
+
+> [!NOTE]
+> ### ✨ v2.1.1 更新内容
+> - **完整支持 5 种语言界面：** 电脑程序中的所有按钮、文字和提示都会按所选语言显示 — 英语、韩语、**日语（新增）**、简体中文和繁体中文。
+> - **改进「同步」勾选标记和状态标签：** 提高了每个 iPhone 画面上「同步」勾选标记的对比度，在深色游戏画面上也清晰可见，并修复了状态标签文字被截断的问题。
+> - **自动更新弹窗：** 发布新版本时，电脑程序会弹出更新提示。点击 **「立即更新」** 即可下载新的 EXE，通过 SHA-256 校验后替换程序并自动重新启动。也可以在设置中点击 **「检查更新」** 手动检查。
 
 > [!IMPORTANT]
 > ### 🔓 100% 开源客户端（可自行审查与构建）
@@ -54,8 +60,8 @@
 
 | 部分 | 功能 | 需要安装 | Tailscale |
 | --- | --- | --- | --- |
-| **主功能：Windows 电脑手机看板** | 在电脑上实时监控副 iPhone、单独控制、**同步控制**、**从另一台电脑远程控制** | 电脑上安装 **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)** | **不需要**（另一台电脑在外部网络时才需要） |
-| **可选附加功能 1：iPhone ↔ iPhone** | 在同一 Wi-Fi 下用**主 iPhone** 控制副 iPhone | 主 iPhone 安装 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa)** | **不需要** |
+| **主功能：Windows 电脑手机看板** | 在电脑上实时监控副 iPhone、单独控制、**同步控制**、**从另一台电脑远程控制** | 电脑上安装 **[`iToriBridge-v2.1.1.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.1.1.exe)** | **不需要**（另一台电脑在外部网络时才需要） |
+| **可选附加功能 1：iPhone ↔ iPhone** | 在同一 Wi-Fi 下用**主 iPhone** 控制副 iPhone | 主 iPhone 安装 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.0.0.ipa)** | **不需要** |
 | **可选附加功能 2：外部 iPhone ↔ 家中/办公室 iPhone** | 在外面（LTE / 5G、其他 Wi-Fi）用**主 iPhone** 控制家中或办公室的副 iPhone | 主 iPhone 安装 **`.ipa`** + 电脑和主 iPhone 安装 **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **需要** |
 
 - **只在电脑上使用时，一个 EXE 就够了。** 不必安装 `.ipa` 或 Tailscale。
@@ -93,7 +99,7 @@
   <img src="docs/images/03-quick-setup-developer-mode.png" alt="3 步安装与开发者模式顺序说明" width="100%">
 </p>
 
-1. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 页面下载 **[`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)**。
+1. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 页面下载 **[`iToriBridge-v2.1.1.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.1.1.exe)**。
 2. 双击运行，无需安装过程。（Windows 10 / 11，64 位）
 3. 用 iToriBridge 账户**登录**或**快速注册**。
 
@@ -220,7 +226,7 @@
 如果连接副 iPhone 的**主电脑**处于开机状态并运行着 iToriBridge，您可以在**另一台电脑**上用同一账户登录，查看并控制副 iPhone。
 
 1. 保持**主电脑**（连接副 iPhone 的电脑）开机，运行 iToriBridge 并登录。最小化或放到托盘也可以。
-2. 在**另一台电脑**上下载并运行 [`iToriBridge-v2.1.0.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.1.0.exe)。
+2. 在**另一台电脑**上下载并运行 [`iToriBridge-v2.1.1.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.1.1.exe)。
 3. 用与主电脑**相同的 iToriBridge 账户**登录。
 4. 连接到主电脑的副 iPhone 会自动出现，不需要手动输入 IP 地址。
 5. 在另一台电脑上也可以用鼠标和键盘控制，并使用同步控制。
@@ -235,14 +241,14 @@
 只有想用**主 iPhone** 查看和控制副 iPhone 时才需要。只使用电脑手机看板时不需要。
 
 > **请注意**
-> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa) 是**未签名的应用**，无法直接从 App Store 安装。需要用 **Feather、AltStore、SideStore** 等侧载应用安装。
+> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.0.0.ipa) 是**未签名的应用**，无法直接从 App Store 安装。需要用 **Feather、AltStore、SideStore** 等侧载应用安装。
 > - 此 `.ipa` 只能安装在 **iOS 27.0 或更高版本**的 iPhone 上。iOS 26 及以下无法安装。
 > - 主电脑必须开机并运行 iToriBridge。
 
 ### 8.1 安装 .ipa（侧载）
 
 1. 在**主 iPhone** 上安装侧载应用（例如 **Feather**、**AltStore** 或 **SideStore**）。
-2. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 页面将 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.0/iToriBridge-v2.0.0.ipa) 下载到主 iPhone（Safari 或“文件”应用）。
+2. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 页面将 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.1/iToriBridge-v2.0.0.ipa) 下载到主 iPhone（Safari 或“文件”应用）。
 3. 在侧载应用中打开 `.ipa` 并点按**安装**。各侧载应用的界面略有不同，请按该应用的说明完成签名和安装。
 4. 如果安装后的应用无法打开，请按侧载应用的说明检查**开发者信任**设置。
 5. 首次打开 iToriBridge 时如果询问是否允许使用**本地网络**，请点按**允许**。

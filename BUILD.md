@@ -1,10 +1,10 @@
-# iToriBridge v2.1.0 — Open Source Build & Verification Guide
-# iToriBridge v2.1.0 — 오픈소스 빌드 및 검증 안내
+# iToriBridge v2.1.1 — Open Source Build & Verification Guide
+# iToriBridge v2.1.1 — 오픈소스 빌드 및 검증 안내
 
-This repository contains the complete client source of **iToriBridge v2.1.0**, released under the [MIT License](LICENSE).
+This repository contains the complete client source of **iToriBridge v2.1.1**, released under the [MIT License](LICENSE).
 You can read every line, check that there is no malware, spyware, keylogger or hidden data upload, and build the programs yourself.
 
-이 저장소에는 **iToriBridge v2.1.0** 클라이언트 전체 소스코드가 [MIT 라이선스](LICENSE)로 공개되어 있습니다.
+이 저장소에는 **iToriBridge v2.1.1** 클라이언트 전체 소스코드가 [MIT 라이선스](LICENSE)로 공개되어 있습니다.
 모든 코드를 직접 읽고 악성코드·스파이웨어·키로거·숨은 데이터 전송이 없는지 확인할 수 있으며, 직접 빌드할 수도 있습니다.
 
 ## Layout / 폴더 구성
@@ -108,20 +108,20 @@ Check that a downloaded release file is exactly the one published on GitHub:
 
 ```powershell
 # Windows
-Get-FileHash .\iToriBridge-v2.1.0.exe -Algorithm SHA256
+Get-FileHash .\iToriBridge-v2.1.1.exe -Algorithm SHA256
 ```
 
 ```bash
 # macOS / Linux
-shasum -a 256 iToriBridge-v2.1.0.exe
+shasum -a 256 iToriBridge-v2.1.1.exe
 shasum -a 256 iToriBridge-v2.0.0.ipa
 ```
 
 Compare the result with the `.sha256` file attached to the [GitHub Release](https://github.com/JensenKim1207/iToriBridge/releases).
-Published v2.1.0 EXE SHA-256 / 공개된 v2.1.0 EXE SHA-256:
+Published v2.1.1 EXE SHA-256 / 공개된 v2.1.1 EXE SHA-256:
 
 ```
-705df0f5ff587567ec2cc400b0b4c3d6474c8d9f15105f975a957689cea78d8c  iToriBridge-v2.1.0.exe
+bf5faf50610bf6d2bbc1f5f76f8049d0ae2d0804732fa95a5a39524c121ef4e1  iToriBridge-v2.1.1.exe
 ```
 
 Note: a binary you build yourself will usually have a **different** SHA-256 from the release file, because compiler versions, timestamps and paths change the bytes. This is normal. To trust your own build, review the source and compare the behaviour; to trust the download, compare its SHA-256 with the release `.sha256`.
