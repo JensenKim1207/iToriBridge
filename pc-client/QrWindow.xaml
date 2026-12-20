@@ -1,0 +1,13 @@
+<Window x:Class="IToriBridge.QrWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:IToriBridge.Core"
+        Title="iToriBridge" SizeToContent="WidthAndHeight" ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource Mica}" ShowInTaskbar="False" UseLayoutRounding="True">
+  <StackPanel Margin="24">
+    <TextBlock Text="{core:T QrTitle}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+    <Border Background="White" BorderBrush="{StaticResource Stroke}" BorderThickness="1" CornerRadius="4" Padding="12" HorizontalAlignment="Center">
+      <Image x:Name="QrImg" Width="220" Height="220" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+    </Border>
+    <TextBlock x:Name="AddressText" FontFamily="{StaticResource MonoFont}" FontSize="16" HorizontalAlignment="Center" Margin="0,12,0,16"/>
+    <Button Content="{core:T Close}" HorizontalAlignment="Right" Click="OnClose"/>
+  </StackPanel>
+</Window>
