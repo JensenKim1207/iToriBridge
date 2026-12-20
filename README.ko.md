@@ -13,6 +13,15 @@
   <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> [!IMPORTANT]
+> ### 🔓 100% 오픈소스 클라이언트 (직접 확인·직접 빌드)
+> 윈도우 **EXE**와 아이폰 **IPA**의 전체 소스코드를 MIT 라이선스로 공개합니다. 모든 코드를 직접 읽어 **악성코드·스파이웨어·숨은 정보 수집이 없는지** 확인하거나, 직접 빌드할 수 있습니다.
+> - [`pc-client/`](pc-client/) — 윈도우 PC 폰보드 소스 (C# / WPF)
+> - [`ios-app/`](ios-app/) — 아이폰 앱 소스 (SwiftUI)
+> - [`native-engine/`](native-engine/) — 실시간 제어 엔진 (Rust)과 화면 미리보기 디코더 (C)
+> - [`BUILD.md`](BUILD.md) — 코드 확인, 빌드, 릴리스 파일 SHA-256 확인 방법
+> - [`LICENSE`](LICENSE) — MIT 라이선스
+
 <p align="center">
   <img src="docs/images/01-hero-phoneboard-multisync.png" alt="윈도우 PC 아이폰 폰보드와 동시 제어" width="100%">
 </p>

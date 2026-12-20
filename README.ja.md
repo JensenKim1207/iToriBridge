@@ -13,6 +13,15 @@
   <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> [!IMPORTANT]
+> ### 🔓 100% オープンソースのクライアント（自分で検証・ビルド可能）
+> Windows の **EXE** と iPhone の **IPA** の全ソースコードを MIT ライセンスで公開しています。すべてのコードを読んで**マルウェア・スパイウェア・隠れたデータ収集がないこと**を確認したり、自分でビルドしたりできます。
+> - [`pc-client/`](pc-client/) — Windows PC フォンボードのソース (C# / WPF)
+> - [`ios-app/`](ios-app/) — iPhone アプリのソース (SwiftUI)
+> - [`native-engine/`](native-engine/) — リアルタイム操作エンジン (Rust) とプレビュー用デコーダー (C)
+> - [`BUILD.md`](BUILD.md) — コードの検証、ビルド、リリースファイルの SHA-256 確認方法
+> - [`LICENSE`](LICENSE) — MIT ライセンス
+
 <p align="center">
   <img src="docs/images/01-hero-phoneboard-multisync.png" alt="Windows PC の iPhone フォンボードと同時操作" width="100%">
 </p>

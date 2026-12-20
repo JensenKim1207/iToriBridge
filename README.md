@@ -13,6 +13,15 @@
   <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> [!IMPORTANT]
+> ### 🔓 100% Open Source Client (Verify & Build Yourself)
+> The complete source code of the Windows **EXE** and the iPhone **IPA** is public under the MIT License. Read every line and confirm there is **no malware, spyware or hidden data collection**, or build the apps yourself.
+> - [`pc-client/`](pc-client/) — Windows PC Phone Board source (C# / WPF)
+> - [`ios-app/`](ios-app/) — iPhone app source (SwiftUI)
+> - [`native-engine/`](native-engine/) — live-control engine (Rust) and HEVC preview decoder (C)
+> - [`BUILD.md`](BUILD.md) — how to audit, build, and check the SHA-256 of the release files
+> - [`LICENSE`](LICENSE) — MIT License
+
 <p align="center">
   <img src="docs/images/01-hero-phoneboard-multisync.png" alt="Windows PC iPhone Phone Board with Multi-Sync Control" width="100%">
 </p>

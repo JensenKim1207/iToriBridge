@@ -13,6 +13,15 @@
   <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> [!IMPORTANT]
+> ### 🔓 100% 开源客户端（可自行审查与构建）
+> Windows **EXE** 和 iPhone **IPA** 的完整源代码以 MIT 许可证公开。您可以逐行阅读，确认**没有恶意软件、间谍软件或隐藏的数据收集**，也可以自行构建。
+> - [`pc-client/`](pc-client/) — Windows 电脑手机看板源代码 (C# / WPF)
+> - [`ios-app/`](ios-app/) — iPhone 应用源代码 (SwiftUI)
+> - [`native-engine/`](native-engine/) — 实时控制引擎 (Rust) 与预览解码器 (C)
+> - [`BUILD.md`](BUILD.md) — 审查、构建以及核对发布文件 SHA-256 的方法
+> - [`LICENSE`](LICENSE) — MIT 许可证
+
 <p align="center">
   <img src="docs/images/01-hero-phoneboard-multisync.png" alt="Windows 电脑 iPhone 手机看板与同步控制" width="100%">
 </p>

@@ -13,6 +13,15 @@
   <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
+> [!IMPORTANT]
+> ### 🔓 100% 開源用戶端（可自行審查與建置）
+> Windows **EXE** 與 iPhone **IPA** 的完整原始碼以 MIT 授權公開。您可以逐行閱讀，確認**沒有惡意軟體、間諜軟體或隱藏的資料收集**，也可以自行建置。
+> - [`pc-client/`](pc-client/) — Windows 電腦手機牆原始碼 (C# / WPF)
+> - [`ios-app/`](ios-app/) — iPhone App 原始碼 (SwiftUI)
+> - [`native-engine/`](native-engine/) — 即時控制引擎 (Rust) 與預覽解碼器 (C)
+> - [`BUILD.md`](BUILD.md) — 審查、建置以及核對發行檔案 SHA-256 的方法
+> - [`LICENSE`](LICENSE) — MIT 授權
+
 <p align="center">
   <img src="docs/images/01-hero-phoneboard-multisync.png" alt="Windows 電腦 iPhone 手機牆與同步控制" width="100%">
 </p>
