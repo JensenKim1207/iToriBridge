@@ -1,0 +1,56 @@
+name: build-itoribridge-pc
+
+# Builds iToriBridge.exe (single file, self-contained, no console window) on windows-latest.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.cs'
+      - '**/*.xaml'
+      - 'iToriBridge.csproj'
+      - 'Assets/**'
+      - '.github/workflows/build-itoribridge-pc.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore iToriBridge.csproj -r win-x64
+
+      - name: Publish single-file exe
+        run: >
+          dotnet publish iToriBridge.csproj -c Release -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None -p:DebugSymbols=false
+          -o out
+
+      - name: Check output
+        shell: pwsh
+        run: |
+          $exe = Get-Item out/iToriBridge.exe
+          "{0:N1} MB" -f ($exe.Length / 1MB)
+          if (Get-ChildItem out -Filter *.pdb) { throw "pdb files must not be shipped" }
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iToriBridge-windows
+          path: out/iToriBridge.exe
+          if-no-files-found: error
+          retention-days: 14
