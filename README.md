@@ -2,232 +2,290 @@
   <img src="docs/images/icon.png" width="112" alt="iToriBridge icon">
 </p>
 
-<h1 align="center">iToriBridge v2.0</h1>
+<h1 align="center">iToriBridge v2.1 · iPhone Phone Board</h1>
 
 <p align="center">
-  See and control your spare iPhones (sub-iPhones) from your Windows PC<br>
-  or from your main iPhone, at home or from anywhere.
+  Install <b>only the EXE</b> on your Windows PC and turn it into an <b>iPhone Phone Board</b>:<br>
+  <b>live monitoring · individual control · multi-sync control</b> of your spare iPhones (sub-iPhones) on one screen.
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.zh-CN.md">简体中文</a>
+  <a href="README.md">English</a> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/01-hero-phoneboard-multisync.png" alt="Windows PC iPhone Phone Board with Multi-Sync Control" width="100%">
 </p>
 
 ---
 
 ## Contents
 
-1. [What is iToriBridge v2.0?](#1-what-is-itoribridge-v20)
-2. [Account and device limit](#2-account-and-device-limit)
-3. [Before you start: install Tailscale first](#3-before-you-start-install-tailscale-first)
-4. [Sub-iPhone settings](#4-sub-iphone-settings)
-5. [Installation and first-time pairing](#5-installation-and-first-time-pairing)
-6. [How to use](#6-how-to-use)
-7. [Troubleshooting and FAQ](#7-troubleshooting-and-faq)
-8. [Privacy and security](#8-privacy-and-security)
+1. [At a glance: main feature and optional add-ons](#1-at-a-glance-main-feature-and-optional-add-ons)
+2. [5-second quick sign-up · Why sign up?](#2-5-second-quick-sign-up--why-sign-up)
+3. [Main: install the Windows PC Phone Board](#3-main-install-the-windows-pc-phone-board)
+4. [Set up your sub-iPhones (watch the Developer Mode order!)](#4-set-up-your-sub-iphones-watch-the-developer-mode-order)
+5. [Using the PC Phone Board](#5-using-the-pc-phone-board)
+6. [NEW Multi-Sync Control (control checked iPhones together)](#6-new-multi-sync-control-control-checked-iphones-together)
+7. [NEW Remote control from another PC](#7-new-remote-control-from-another-pc)
+8. [Optional add-on 1: iPhone ↔ iPhone (same Wi-Fi)](#8-optional-add-on-1-iphone--iphone-same-wi-fi)
+9. [Optional add-on 2: external iPhone ↔ home/office iPhone (LTE / 5G)](#9-optional-add-on-2-external-iphone--homeoffice-iphone-lte--5g)
+10. [Troubleshooting and FAQ](#10-troubleshooting-and-faq)
+11. [Privacy and security](#11-privacy-and-security)
 
 ---
 
-## 1. What is iToriBridge v2.0?
+## 1. At a glance: main feature and optional add-ons
 
-iToriBridge lets you see and control a spare iPhone (the **sub-iPhone**) without holding it in your hand.
-
-It has two parts that work together:
-
-| Part | File | Runs on | What it does |
+| Part | What it does | What to install | Tailscale |
 | --- | --- | --- | --- |
-| **Windows PC bridge** | `iToriBridge-v2.0.0.exe` | The Windows PC that stays next to your sub-iPhones | Connects to the sub-iPhones over USB or Wi-Fi, shows their live screens, and lets you control them with your mouse and keyboard. It also relays the screens to your main iPhone. |
-| **Main iPhone app** | `iToriBridge-v2.0.0.ipa` | Your main iPhone (or iPad) | Signs in with the same account and shows the sub-iPhones that are paired on your PC, so you can watch and touch them from anywhere. |
+| **Main: Windows PC Phone Board** | Live monitoring, individual control, **Multi-Sync Control** and **remote control from another PC** | **`iToriBridge-v2.1.0.exe`** on the PC | **Not needed** (only if the other PC is outside your network) |
+| **Optional add-on 1: iPhone ↔ iPhone** | Control a sub-iPhone from your **main iPhone** on the same Wi-Fi | **`iToriBridge-v2.0.0.ipa`** on your main iPhone | **Not needed** |
+| **Optional add-on 2: external iPhone ↔ home/office iPhone** | Control a sub-iPhone at home or the office from your **main iPhone** outside (LTE / 5G, another Wi-Fi) | **`.ipa`** on your main iPhone + **Tailscale** on the PC and main iPhone | **Needed** |
 
-**Main features**
+- **If you only use the PC, the EXE is all you need.** You do not have to install the `.ipa` or Tailscale.
+- The add-ons are **optional**. Use them only if you need them.
 
-- **Smooth live screen**: the sub-iPhone screen is streamed as HEVC video, so it moves smoothly.
-- **Touch control**: click, drag and press on the live screen, just like touching the phone.
-- **Keyboard**: type on the sub-iPhone with your PC keyboard, including Korean/English switching.
-- **Shortcuts**: `Ctrl + A / C / X / V / Z` work like on a PC.
-- **Rotation**: turn the view to landscape when the sub-iPhone is sideways.
-- **Volume**: Volume Up and Volume Down buttons for the selected sub-iPhone.
-- **Remote access**: use your main iPhone from outside through **Tailscale**, a free, secure private network app.
-- **Multiple phones**: the PC can show several sub-iPhones side by side (depending on your account's device limit, see below).
-
-> This repository contains release builds and documentation only.
+<p align="center">
+  <img src="docs/images/04-optional-addons-free-tier.png" alt="Main PC Phone Board, optional add-ons 1 and 2, all features free with sign-up, up to 10 iPhones and Multi-Sync, no trial, no paid conversion" width="100%">
+</p>
 
 ---
 
-## 2. Account and device limit
+## 2. 5-second quick sign-up · Why sign up?
 
-You need a free iToriBridge account (email + password of 8 or more characters). You can create one inside the PC program or the main iPhone app.
+> ### ✅ 5-second quick sign-up
+> - **No email verification.** Press sign up and you can start right away.
+> - **Any email works**, even a temporary (throwaway) email.
+> - **Password: 8 characters or more.**
+> - **No credit card required.**
 
-> **Regular signed-up accounts can control 1 sub-iPhone.**
+### Why do I need to sign up?
 
-- A newly registered account can pair and control **one** sub-iPhone.
-- The account badge in the PC program and in the main iPhone app shows your limit, for example **"체험판 · 최대 1대"** (Trial · up to 1 device).
-- If a phone is beyond your limit, it is shown as over the limit and cannot be controlled.
-- Regular accounts can also run the PC program on **one PC at a time**.
+1. **Automatic setup.** When you sign in with the same account on another PC or on your main iPhone, your PC's connection address (IP and port) and the list of connected sub-iPhones are synced automatically. **You never have to type an IP address.**
+2. **Your iPhones stay private to your account.** Connected sub-iPhones are tied to your own account, so nobody else on the same network can see or control them.
 
----
+### Pricing
 
-## 3. Before you start: install Tailscale first
-
-If you only use iToriBridge on the **same Wi-Fi** as the PC, you can skip this step.
-To use your **main iPhone from outside** (mobile data / LTE / 5G, or another Wi-Fi), install **Tailscale first**. Tailscale connects your PC and your main iPhone through a secure private network, wherever they are.
-
-**Step 1. Install Tailscale on the Windows PC**
-
-1. Open <https://tailscale.com/download> on the PC and download Tailscale for Windows.
-2. Install it, then sign in (for example with a Google, Apple or Microsoft account).
-3. Make sure Tailscale shows **Connected**.
-
-**Step 2. Install Tailscale on your main iPhone**
-
-1. On your main iPhone, open the **App Store** and search for **Tailscale**.
-2. Install it and sign in with the **same Tailscale account** you used on the PC.
-3. Allow the VPN configuration when iOS asks, and turn Tailscale **on**.
-
-**Step 3. Check**
-
-- In the Tailscale app on your main iPhone, your PC should appear in the device list as connected.
-- The sub-iPhones do **not** need Tailscale. They only need to be connected to the PC (USB or the same Wi-Fi as the PC).
-
-**Good to know**
-
-- When Tailscale is on, the PC program automatically uses its Tailscale address (it starts with `100.`).
-- If the internet on your main iPhone stops working while Tailscale is on (for example photos do not send), open **Tailscale → your account icon → DNS Settings** and turn off **"Use Tailscale DNS"**.
+> - **There is no trial mode and no 1-device limit.** Simply sign up (5 seconds, temporary email OK) and **all features are free: up to 10 iPhones connected, Multi-Sync Control, and Remote PC control.**
+> - **There is no automatic conversion to a paid plan.** No hidden charges, and no credit card is asked for.
 
 ---
 
-## 4. Sub-iPhone settings
+## 3. Main: install the Windows PC Phone Board
 
-Please set these on **each sub-iPhone** before pairing. They make remote control reliable and comfortable.
+<p align="center">
+  <img src="docs/images/03-quick-setup-developer-mode.png" alt="3-step setup and the Developer Mode order" width="100%">
+</p>
+
+1. Download **`iToriBridge-v2.1.0.exe`** from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page.
+2. Double-click it to run. There is no installer. (Windows 10 / 11, 64-bit)
+3. **Sign in** with your iToriBridge account or use **quick sign-up**.
+
+> ### 💡 If "Windows protected your PC" appears on first run
+> Windows may show this confirmation for a new program. To run it:
+>
+> 1. Click **More info**.
+> 2. Click **Run anyway**.
+
+---
+
+## 4. Set up your sub-iPhones (watch the Developer Mode order!)
+
+> ### ⚠️ The #1 setup pitfall: Developer Mode is missing!
+> At first, **Developer Mode does NOT appear** at the bottom of **Settings → Privacy & Security** on the iPhone.
+> It only appears after you connect the iPhone to the PC by USB and click **"+ New Phone Pairing (새 폰 페어링)"** in the PC program **first**.
+>
+> **Order: Connect USB → Click [+ 새 폰 페어링 / New Phone Pairing] in the PC app FIRST → Open iPhone Settings → Privacy & Security → Scroll to the very bottom → Developer Mode will now appear! → Turn it ON and restart**
+
+### 4.1 Pair a sub-iPhone (only once)
+
+1. Connect the sub-iPhone to the PC with a **USB cable**. Unlock the sub-iPhone. If **"Trust This Computer?"** appears, tap **Trust**.
+2. In the PC program, open the **연결 (Connection)** tab and click **[+ 새 폰 페어링] (New Phone Pairing)**. ← **This is the step that makes Developer Mode appear.**
+3. **Turn on Developer Mode** (see 4.2 below).
+4. When this PC appears on the sub-iPhone, select it and enter the **6-digit number** shown on the PC.
+5. The sub-iPhone appears in the **sub-iPhone list** and its live screen is shown.
+
+Pairing is needed **only once**. After that, the PC finds the phone again automatically, over USB if the cable is plugged in, otherwise over the same Wi-Fi.
+
+> **Developer image**: iToriBridge **prepares the developer image** needed for remote control **automatically**. If you see that it is being prepared, wait a moment and keep the sub-iPhone unlocked.
+
+### 4.2 Turn on Developer Mode
+
+1. Do steps 1–2 above (USB → **[+ 새 폰 페어링]**) **first**.
+2. On the sub-iPhone, open **Settings → Privacy & Security** and scroll to the **very bottom**.
+3. Tap **Developer Mode** and switch it **on**.
+4. After the iPhone restarts, unlock it and tap **Turn On** again.
+
+### 4.3 Recommended sub-iPhone settings
+
+Set these on **each sub-iPhone** for stable and comfortable remote control.
 
 | # | Setting | Where | Why |
 | --- | --- | --- | --- |
-| 1 | **Developer Mode: ON** | *Settings → Privacy & Security → Developer Mode* | Required for remote control. The iPhone restarts; after it turns on again, unlock it and tap **Turn On**. |
-| 2 | **Wired Accessories: Allow** | *Settings → Privacy & Security → Wired Accessories* | Lets the PC connect to the sub-iPhone over USB without asking every time. |
-| 3 | **AssistiveTouch: ON** | *Settings → Accessibility → Touch → AssistiveTouch* | Makes remote touch and pointer control much smoother. **Strongly recommended.** |
-| 4 | **Auto-Lock: Never** | *Settings → Display & Brightness → Auto-Lock → Never* | A locked sub-iPhone ends the remote connection. Keep the phone on a charger. |
-| 5 | **Always On Display: ON** (if your model has it) | *Settings → Display & Brightness → Always On Display* | Keeps the screen awake and ready. |
-| 6 | **Keyboard: keep the stock Apple keyboard** | *Settings → General → Keyboard* | iToriBridge works best with the default iOS keyboard (see below). |
+| 1 | **Developer Mode: On** | *Settings → Privacy & Security → Developer Mode* (in the order in 4.2) | Required for remote control. |
+| 2 | **Wired Accessories: Allow** | *Settings → Privacy & Security → Wired Accessories* | Lets the PC connect over USB without asking every time. |
+| 3 | **AssistiveTouch: On** | *Settings → Accessibility → Touch → AssistiveTouch* | Makes remote touch and pointer control much easier. **Strongly recommended.** |
+| 4 | **Auto-Lock: Never** | *Settings → Display & Brightness → Auto-Lock → Never* | The remote connection drops when the sub-iPhone locks. Keep it on a charger. |
+| 5 | **Always On Display: On** (supported models) | *Settings → Display & Brightness → Always On Display* | Keeps the screen ready to use. |
+| 6 | **Keyboard: keep the default iPhone keyboard** | *Settings → General → Keyboard* | iToriBridge switches the virtual keyboard automatically (see below). |
 
-### About the keyboard (automatic switching)
+### Keyboard (automatic switching)
 
-Keep the **stock Apple keyboard** on the sub-iPhone. iToriBridge switches automatically, so you do not need to press any button:
+Leave the **default iPhone keyboard** on the sub-iPhone. iToriBridge switches automatically, so you don't need to press any button.
 
-- **When you type from the PC**, iToriBridge attaches a virtual keyboard to the sub-iPhone. The on-screen keyboard goes down, so you can see more of the screen.
-- **When you use the main iPhone**, iToriBridge detaches the virtual keyboard. The stock on-screen keyboard appears on the sub-iPhone, so you can type by touching it.
-
----
-
-## 5. Installation and first-time pairing
-
-### 5.1 Windows PC program
-
-1. Download `iToriBridge-v2.0.0.exe` from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page.
-2. Double-click it to run. There is no installer. (Windows 10 / 11, 64-bit.)
-3. Sign in with your iToriBridge account, or create a new account.
-
-### 5.2 Pair a sub-iPhone with the PC (first time only)
-
-1. Connect the sub-iPhone to the PC with a **USB cable**, or put it on the **same Wi-Fi** as the PC. Unlock the sub-iPhone. If it asks **"Trust This Computer?"**, tap **Trust**.
-2. In the PC program, open the **연결 (Connect)** tab and click **+ 새 폰 페어링 (+ Pair new phone)**.
-3. On the sub-iPhone, choose this PC when it appears, and enter the **6-digit code** shown on the PC.
-4. The sub-iPhone appears in the **서브 아이폰 목록 (Sub-iPhone list)** and its live screen is shown.
-
-You only pair **once**. After that, the PC finds the sub-iPhone again by itself, over USB when the cable is plugged in, or over Wi-Fi.
-
-> **Developer Disk Image:** iToriBridge prepares the developer image that remote control needs **automatically**. If the status says the image is being prepared, wait a moment and keep the sub-iPhone unlocked.
-
-### 5.3 Main iPhone app
-
-1. Download `iToriBridge-v2.0.0.ipa` from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page.
-2. Install it on your main iPhone with a sideloading tool such as **Feather**, **Sideloadly**, **AltStore** or **TrollStore**. Install it as a regular app.
-3. If iOS asks, allow **Local Network** for iToriBridge.
-
-### 5.4 Connect from the main iPhone
-
-1. Make sure the PC program is running and signed in (it can be minimized or in the tray).
-2. Open iToriBridge on your main iPhone and sign in with the **same account** as the PC.
-3. The sub-iPhones paired on your PC appear automatically under **PC에서 페어링된 내 아이폰 (My iPhones paired on the PC)**. Tap **접속 (Connect)** next to a sub-iPhone.
-4. If the PC does not appear in the list, open **고급 · 직접 주소 입력 (Advanced · Enter address directly)** and enter the address shown on the PC under **아이폰 입력 주소 (Address for iPhone)**. You can copy it with **복사 (Copy)**, or click **QR 보기 (Show QR)** on the PC and scan the QR code with your main iPhone's Camera app to read the address.
-
-You do not pair anything on the main iPhone. Pairing is done only on the PC.
+- **When typing from the PC**: a virtual keyboard is attached automatically. The on-screen keyboard hides, so you see more of the screen.
+- **When using the main iPhone**: the virtual keyboard is detached automatically. The default on-screen keyboard appears on the sub-iPhone so you can type by touch.
 
 ---
 
-## 6. How to use
+## 5. Using the PC Phone Board
 
-### 6.1 On the Windows PC
+### 5.1 Views
 
-**View modes**
+- **Multi view (grid)**: watch several sub-iPhones side by side.
+- **Focus view**: see one sub-iPhone as large as possible.
+- Click a phone screen to select it. Keyboard and mouse input goes to the selected phone.
+- Maximize the window to see the phone screens larger.
 
-- **1대 크게 보기 (Single large view)**: shows one sub-iPhone as large as possible.
-- **여러 대 동시 보기(격자) (Multi-phone grid view)**: shows several sub-iPhones side by side. Click a phone to select it; keyboard and mouse input goes to the selected phone.
-- Maximize the window to see the phone screens even larger.
-
-**Bottom buttons** (for the selected sub-iPhone)
+### 5.2 Bottom buttons (apply to the selected sub-iPhone)
 
 | Button | What it does |
 | --- | --- |
 | **소리 크게 (Volume Up)** | Turns the sub-iPhone volume up. |
 | **소리 작게 (Volume Down)** | Turns the sub-iPhone volume down. |
-| **가로 보기 (Rotate)** | Rotates the view: 0° → -90° → +90° → 0°. Each click moves to the next direction (the button label changes to **반대 가로** and **세로 보기**). |
+| **가로 보기 (Rotate)** | Rotates the view: 0° → -90° → +90° → 0°. |
 
-**Background running**
-
-- You can minimize the window or close it to the tray (the small icon area next to the clock). iToriBridge keeps running in the background and keeps the connections alive.
-- When you open the window again, the live screens appear right away, without waiting on "Connecting".
-- To quit completely, right-click the tray icon and choose **종료 (Exit)**.
-
-### 6.2 PC keyboard and mouse
+### 5.3 PC keyboard and mouse
 
 Click the live screen of a sub-iPhone first, then use the keyboard and mouse.
 
 | What you want | How |
 | --- | --- |
-| **Korean / English switching** | Press `Ctrl + Space`, the `한/영` key, or `Caps Lock`. |
-| **Double consonants (ㅆ, ㄲ, ㅃ, ㅉ, ㄸ) and capital letters** | Hold `Shift` and press the letter. |
-| **Select all** | `Ctrl + A` |
-| **Copy** | `Ctrl + C` |
-| **Cut** | `Ctrl + X` |
-| **Paste** | `Ctrl + V` |
-| **Undo** | `Ctrl + Z` |
-| **Scroll** | Put the mouse pointer on the phone screen and turn the **mouse wheel** up or down. |
-| **Tap / drag** | Click, or click and drag on the live screen. |
+| **Tap / drag** | Click the live screen, or click and drag. |
+| **Scroll** | Put the mouse pointer over the phone screen and roll the **mouse wheel** up or down. |
+| **Korean/English switch** | `Ctrl + Space`, the `한/영` key, or `Caps Lock` |
+| **Korean double consonants and English capitals** | Hold `Shift` while typing. |
+| **Select all / Copy / Cut / Paste / Undo** | `Ctrl + A` / `Ctrl + C` / `Ctrl + X` / `Ctrl + V` / `Ctrl + Z` |
 
-The PC shortcuts are sent to the iPhone as the matching iPhone `Command` shortcuts.
+PC shortcuts are sent as the matching iPhone `Command` shortcuts.
 
-### 6.3 On the main iPhone
+### 5.4 Running in the background
 
-1. Connect to a sub-iPhone as described in [5.4](#54-connect-from-the-main-iphone).
-2. **Touch** the screen to tap, and **drag** to swipe. The sub-iPhone reacts as if you touched it directly.
-3. Tap the small **≡** button on the right side to open **Back, Home, Lock, Volume, Rotate** and **Keyboard input**. You can drag this button to move it.
-4. **Keyboard input** on the main iPhone sends English letters, numbers and symbols. For **Korean**, touch the stock on-screen keyboard shown on the sub-iPhone screen.
-5. From outside, turn on **Tailscale** on both the PC and the main iPhone (same Tailscale account), then connect as usual.
+- If you minimize the window or close it to the tray (the small icons next to the clock), iToriBridge keeps running and stays connected.
+- For **remote control from another PC** or from your **main iPhone**, this PC must be on and iToriBridge must be running.
+- To quit completely, right-click the tray icon and choose **종료 (Quit)**.
 
 ---
 
-## 7. Troubleshooting and FAQ
+## 6. NEW Multi-Sync Control (control checked iPhones together)
+
+<p align="center">
+  <img src="docs/images/01-hero-phoneboard-multisync.png" alt="Multi-Sync Control of checked iPhones" width="100%">
+</p>
+
+When **Multi-Sync Control** is on, a click, swipe or key press on one checked iPhone is repeated on **all checked iPhones at the same position**. It is handy for playing a game or doing repetitive tasks on several phones at once.
+
+1. In **multi view (grid)**, tick the **checkbox** of each iPhone you want to move together.
+2. Turn on **Multi-Sync (동시 제어)** in the top bar.
+3. **Click, swipe or type** on one of the checked iPhones.
+4. All checked iPhones do the same thing **at the same position**.
+5. Turn **Multi-Sync** off when finished. iPhones that are not checked are not affected.
+
+> **Note**: Every signed-up account can connect up to **10** sub-iPhones and use Multi-Sync Control, free, with no trial mode. For the same action to land correctly, the checked iPhones should show the same screen layout (same apps and button positions).
+
+---
+
+## 7. NEW Remote control from another PC
+
+<p align="center">
+  <img src="docs/images/02-remote-pc-and-keyboard.png" alt="Remote control from another PC with the same account, PC keyboard and mouse wheel" width="100%">
+</p>
+
+If your **Main PC** (the PC connected to your sub-iPhones) is on and running iToriBridge, you can sign in with the same account on **another PC** and see and control your sub-iPhones from there.
+
+1. Keep the **Main PC** on, with iToriBridge running and signed in. It can be minimized or in the tray.
+2. On the **other PC**, download and run `iToriBridge-v2.1.0.exe`.
+3. Sign in with the **same iToriBridge account** as on the Main PC.
+4. The sub-iPhones connected to the Main PC appear automatically. You don't need to type an IP address.
+5. Control them with the mouse and keyboard on the other PC, and use Multi-Sync Control there too.
+
+- If the other PC is on the **same network** (same home or office) as the Main PC, Tailscale is not needed.
+- If the other PC is **outside** (another network), install **Tailscale** on **both** the Main PC and the other PC and sign in with the same Tailscale account.
+
+---
+
+## 8. Optional add-on 1: iPhone ↔ iPhone (same Wi-Fi)
+
+Use this only if you want to see and control sub-iPhones from your **main iPhone**. It is not needed if you only use the PC Phone Board.
+
+> **Please note**
+> - `iToriBridge-v2.0.0.ipa` is an **unsigned app**, so it cannot be installed directly from the App Store. Install it with a sideloading app such as **Feather, AltStore or SideStore**.
+> - This `.ipa` installs only on iPhones with **iOS 27.0 or later**. It will not install on iOS 26 or earlier.
+> - The Main PC must be on and running iToriBridge.
+
+### 8.1 Install the .ipa (sideloading)
+
+1. Install a sideloading app (for example **Feather**, **AltStore** or **SideStore**) on your **main iPhone**.
+2. Download `iToriBridge-v2.0.0.ipa` from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page onto your main iPhone (Safari or the Files app).
+3. Open the `.ipa` in the sideloading app and tap **Install**. Screens differ between sideloading apps; follow that app's instructions for signing and installing.
+4. If the installed app does not open, check the **developer trust** setting as described by your sideloading app.
+5. When iToriBridge first asks to use the **Local Network**, tap **Allow**.
+
+### 8.2 Connect from the main iPhone
+
+1. Connect your main iPhone to the **same Wi-Fi** as the PC.
+2. Open iToriBridge on the main iPhone and sign in with the **same account** as the PC.
+3. The sub-iPhones appear automatically under **PC에서 페어링된 내 아이폰 (My iPhones paired on the PC)**. Tap **접속 (Connect)** next to one.
+4. If the PC is not listed, open **고급 · 직접 주소 입력 (Advanced · enter address)** and enter the **아이폰 입력 주소 (address for iPhone)** shown on the PC. You can also use **QR 보기 (Show QR)** on the PC.
+5. **Tap** to touch and **drag** to swipe. Tap the **≡** button on the right for **Back · Home · Lock · Volume · Rotate · Keyboard input**.
+
+There is nothing to pair on the main iPhone. Pairing is done only on the PC.
+
+---
+
+## 9. Optional add-on 2: external iPhone ↔ home/office iPhone (LTE / 5G)
+
+Use this only if you want to control sub-iPhones at home or the office from your main iPhone while outside (LTE / 5G, another Wi-Fi).
+
+1. Install the **`.ipa`** on your main iPhone as in [add-on 1](#8-optional-add-on-1-iphone--iphone-same-wi-fi).
+2. Install Tailscale on the **Main PC**: <https://tailscale.com/download> → install → sign in → check **Connected**.
+3. Install **Tailscale** from the App Store on your **main iPhone** and sign in with the **same Tailscale account** as the PC. Allow the VPN configuration if asked, and turn Tailscale **on**.
+4. Outside, make sure Tailscale is on on both the main iPhone and the PC, then sign in with the same iToriBridge account and connect as usual.
+
+- **Sub-iPhones do not need Tailscale.** A sub-iPhone only needs to be connected to the PC (USB or the same Wi-Fi).
+- If the main iPhone loses internet when Tailscale is on, turn off **"Use Tailscale DNS"** under **Tailscale → account icon → DNS Settings**.
+
+---
+
+## 10. Troubleshooting and FAQ
 
 | Problem | What to try |
 | --- | --- |
-| Pairing does not start | For the **first pairing**, connect the sub-iPhone to the PC with USB, or put both on the **same Wi-Fi**. Unlock the sub-iPhone and tap **Trust** if asked. |
-| The sub-iPhone screen is black or frozen | Unlock the sub-iPhone. Check that **Auto-Lock** is set to **Never**. |
+| **Developer Mode is not shown in Settings** | Connect the sub-iPhone to the PC by **USB** and click **[+ 새 폰 페어링] (New Phone Pairing)** in the PC app **first**. Then look at **Settings → Privacy & Security → very bottom**. See [section 4](#4-set-up-your-sub-iphones-watch-the-developer-mode-order). |
+| "Windows protected your PC" when running the EXE | Click **More info** → **Run anyway**. |
+| Pairing does not start | For the first pairing, connect the sub-iPhone to the PC by **USB**. Unlock it and tap **Trust** if asked. |
+| Sub-iPhone screen is black or frozen | Unlock the sub-iPhone. Check that **Auto-Lock** is **Never**. |
 | Touch does not work on one sub-iPhone | Check that **Developer Mode** and **AssistiveTouch** are on for that sub-iPhone. |
-| The main iPhone cannot find the PC from outside | Make sure **Tailscale is on and connected** on **both** the PC and the main iPhone, and that both use the **same Tailscale account**. |
-| "PC 프로그램과 다른 계정입니다" (Different account from the PC program) | Sign in on the main iPhone with the **same iToriBridge account** as the PC. |
-| "오프라인 · PC 프로그램이 꺼져 있습니다" (Offline · PC program is off) | Start the PC program and sign in. It can stay minimized or in the tray. |
-| The screen on the main iPhone stops | Open the **≡** menu, tap **연결 끊기 (Disconnect)**, then connect again. |
-| The phone list shows over the limit | Regular accounts can control 1 sub-iPhone. See [Account and device limit](#2-account-and-device-limit). |
-| Korean/English switching or `Shift` does not work | Click the live screen once so the phone is selected, then try again. |
+| Multi-Sync taps a different spot on some phones | Check that the checked iPhones have the same screen layout and orientation (portrait/landscape). |
+| Sub-iPhones are not shown on the other PC | Check that the Main PC is on with iToriBridge running and signed in, and that the other PC uses the **same account**. If outside, Tailscale must be on on both PCs. |
+| The `.ipa` does not install | Check that the main iPhone is on **iOS 27.0 or later**. It is unsigned, so a sideloading app is required. |
+| The main iPhone cannot find the PC from outside | Check that Tailscale is on on **both** the PC and the main iPhone, with the **same Tailscale account**. |
+| "Offline · the PC program is not running" | Start the program on the Main PC and sign in. |
+| A phone is marked as over the device limit | Every signed-up account can connect up to 10 sub-iPhones. If more than 10 are connected, disconnect one. |
+| Korean/English switch or `Shift` does not work | Click the live screen once to select the phone, then try again. |
 
 ---
 
-## 8. Privacy and security
+## 11. Privacy and security
 
-- The PC program opens only **one** network address: Tailscale when it is on, otherwise your local Wi-Fi/Ethernet. It never opens all networks.
-- Sign-in information is stored protected on your PC and in the iOS Keychain on your main iPhone.
-- The account server is used only for sign-in and the device limit. It never sees your screen or your touches.
-- An administrator can block an account. A blocked account is signed out and its remote session ends.
+- Screen and touch data travels directly between your PC and your devices. The account server is used for sign-in and the device-limit check.
+- Connected sub-iPhones are tied to the signed-in account, so users of other accounts cannot see them.
+- Sign-in information is stored protected on the PC, and in the iOS Keychain on the main iPhone.
+- Connections from outside use Tailscale's encrypted connection.
+- An administrator can block an account. A blocked account is signed out and its remote connections end.
+
+> This repository contains release builds and documentation only.
 
 ---
 
