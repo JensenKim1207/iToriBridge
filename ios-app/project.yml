@@ -1,0 +1,51 @@
+name: iToriBridge
+options:
+  createIntermediateGroups: true
+  xcodeVersion: "27.1"
+  deploymentTarget:
+    iOS: "27.0"
+settings:
+  base:
+    ALWAYS_SEARCH_USER_PATHS: "NO"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "200"
+    IPHONEOS_DEPLOYMENT_TARGET: "27.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+  configs:
+    Release:
+      DEBUG_INFORMATION_FORMAT: dwarf
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      SWIFT_COMPILATION_MODE: wholemodule
+      ENABLE_TESTABILITY: "NO"
+      ONLY_ACTIVE_ARCH: "NO"
+# v2.0: the main phone is a pure ITB3 client (Network.framework + AVFoundation).
+# Pairing and the DeviceHub/Rust engine run on the PC only, so no engine targets,
+# no Swift packages and no Rust XCFramework are built here.
+targets:
+  iToriBridge:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/iToriBridge.entitlements"
+    dependencies:
+      - sdk: Network.framework
+      - sdk: AVFoundation.framework
+      - sdk: CoreMedia.framework
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: App/Resources/iToriBridge.entitlements
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+        INFOPLIST_FILE: App/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.jensenkim.itoribridge
+        PRODUCT_NAME: iToriBridge
+        PRODUCT_MODULE_NAME: iToriBridge
+        SUPPORTS_MACCATALYST: "NO"
+        TARGETED_DEVICE_FAMILY: "1,2"
