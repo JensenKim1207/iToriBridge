@@ -17,8 +17,9 @@ public sealed class PhoneTile : Border
     private readonly Image _img = new() { Stretch = Stretch.Uniform, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand };
     private readonly TextBlock _label = new() { Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.SemiBold, Margin = new Thickness(8, 6, 8, 6), TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly Border _labelBack = new() { Background = new SolidColorBrush(Color.FromArgb(0x99, 0, 0, 0)), CornerRadius = new CornerRadius(6), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6) };
-    private readonly CheckBox _syncCheck = new() { Content = "동시", Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.SemiBold, Focusable = false, VerticalContentAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand };
-    private readonly Border _syncBack = new() { Background = new SolidColorBrush(Color.FromArgb(0x99, 0, 0, 0)), CornerRadius = new CornerRadius(6), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6), Padding = new Thickness(6, 3, 7, 3), Cursor = Cursors.Hand };
+    private readonly TextBlock _syncLabel = new() { Text = Core.Loc.T("TileSync"), Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(2, 0, 0, 0) };
+    private readonly CheckBox _syncCheck = new() { Foreground = Brushes.White, Focusable = false, VerticalContentAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand };
+    private readonly Border _syncBack = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(6), Padding = new Thickness(7, 3, 8, 3), Cursor = Cursors.Hand };
     private readonly TextBlock _overlay = new() { Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xC8, 0xC8)), FontSize = 13, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16) };
     private bool _down;
     private bool _settingSync;
@@ -33,9 +34,11 @@ public sealed class PhoneTile : Border
     private readonly bool _compact;
 
     private static readonly SolidColorBrush SyncBorderBrush = new(Color.FromRgb(0x22, 0xC5, 0x5E));
-    private static readonly SolidColorBrush SyncPillActive = new(Color.FromArgb(0xCC, 0x16, 0xA3, 0x4A));
-    private static readonly SolidColorBrush SyncPillChecked = new(Color.FromArgb(0xCC, 0x00, 0x78, 0xD4));
-    private static readonly SolidColorBrush SyncPillIdle = new(Color.FromArgb(0x99, 0, 0, 0));
+    private static readonly SolidColorBrush SyncPillActive = new(Color.FromArgb(0xE6, 0x15, 0x80, 0x3D));
+    private static readonly SolidColorBrush SyncPillChecked = new(Color.FromArgb(0xE6, 0x00, 0x67, 0xC0));
+    private static readonly SolidColorBrush SyncPillIdle = new(Color.FromArgb(0xD9, 0x11, 0x18, 0x27));
+    private static readonly SolidColorBrush SyncPillBorderIdle = new(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF));
+    private static readonly SolidColorBrush SyncPillBorderActive = new(Color.FromArgb(0xCC, 0xFF, 0xFF, 0xFF));
 
     /// <summary>(tile, phase 0..3, x, y)</summary>
     public event Action<PhoneTile, int, int, int>? Touch;
@@ -68,6 +71,7 @@ public sealed class PhoneTile : Border
         g.Children.Add(_img);
         _labelBack.Child = _label;
         g.Children.Add(_labelBack);
+        _syncCheck.Content = _syncLabel;
         _syncBack.Child = _syncCheck;
         g.Children.Add(_syncBack);
         Child = g;
@@ -149,6 +153,7 @@ public sealed class PhoneTile : Border
     }
 
     public void SetLabel(string text) => _label.Text = text;
+    public void RefreshLanguage() => _syncLabel.Text = Core.Loc.T("TileSync");
     public void SetOverlay(string text) { _overlay.Text = text; _overlay.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible; }
     public void SetSelected(bool on) { _selected = on; UpdateChrome(); }
 
@@ -169,6 +174,7 @@ public sealed class PhoneTile : Border
         _syncBack.Background = _syncChecked
             ? (_syncEnabled ? SyncPillActive : SyncPillChecked)
             : SyncPillIdle;
+        _syncBack.BorderBrush = _syncChecked ? SyncPillBorderActive : SyncPillBorderIdle;
         if (_syncChecked && _syncEnabled)
         {
             BorderBrush = SyncBorderBrush;

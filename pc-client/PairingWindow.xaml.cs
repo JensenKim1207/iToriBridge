@@ -25,7 +25,7 @@ public partial class PairingWindow : Window
         PinText.Text = "- - - - - -";
         Busy.Visibility = Visibility.Visible;
         RetryButton.Visibility = Visibility.Collapsed;
-        CloseButton.Content = "취소";
+        CloseButton.Content = Loc.T("Cancel");
         StatusText.Foreground = (Brush)FindResource("InkSecondary");
         try { _tap.StartPairing(); }
         catch (Exception ex) { Fail(ex.Message); }
@@ -45,8 +45,8 @@ public partial class PairingWindow : Window
             _finished = true;
             Busy.Visibility = Visibility.Collapsed;
             StatusText.Foreground = (Brush)FindResource("Good");
-            StatusText.Text = "페어링 완료! 서브 아이폰 목록에 추가되었습니다.";
-            CloseButton.Content = "닫기";
+            StatusText.Text = Loc.T("PairDoneMsg");
+            CloseButton.Content = Loc.T("Close");
         }
         else if (done == false) Fail(text);
     });
@@ -58,7 +58,7 @@ public partial class PairingWindow : Window
         StatusText.Foreground = (Brush)FindResource("Bad");
         StatusText.Text = text;
         RetryButton.Visibility = Visibility.Visible;
-        CloseButton.Content = "닫기";
+        CloseButton.Content = Loc.T("Close");
     }
 
     private void OnRetry(object sender, RoutedEventArgs e) => Begin();

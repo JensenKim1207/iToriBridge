@@ -99,7 +99,8 @@ public partial class MainWindow : Window
         _remoteTimer.Tick += (_, _) => { _ = DiscoverRemoteBridgesAsync(allowAutoConnect: false); };
         _remoteTimer.Start();
         SizeChanged += (_, _) => ApplyLayout();
-        ContentRendered += (_, _) => { _ = StartupAsync(); };
+        Loc.I.LanguageChanged += OnLanguageChanged;
+        ContentRendered += (_, _) => { _ = StartupAsync(); _ = CheckForUpdatesBackgroundAsync(); };
         Refresh();
     }
 
@@ -187,23 +188,23 @@ public partial class MainWindow : Window
         if (_remoteMode)
         {
             StatusDot.Fill = _remote.Connected ? good : off;
-            StatusText.Text = "원격 제어 모드";
+            StatusText.Text = Loc.T("RemoteControlMode");
             var rb = _remote.ActiveBridge;
-            StatusSub.Text = rb != null ? rb.PcName + " (" + rb.Host + ":" + rb.Port + ")에 원격 접속 중" : "원격 PC 연결 대기 중";
-            StartStopButton.Content = "이 PC 시작";
+            StatusSub.Text = rb != null ? Loc.F("RemoteConnectedTo", rb.PcName, rb.Host, rb.Port) : Loc.T("RemoteWaiting");
+            StartStopButton.Content = Loc.T("StartThisPc");
             StartStopButton.Style = (Style)FindResource(typeof(Button));
         }
         else
         {
             StatusDot.Fill = on ? good : off;
-            StatusText.Text = on ? "브리지 실행 중" : "브리지 중지됨";
-            StatusSub.Text = "포트 " + S.Port + " · " + (_bind != null ? _bind.KindLabel + " (" + _bind.Address + ")" : "네트워크 없음")
-                + (on && _itb3.Clients > 0 ? " · 화면 보기 접속 " + _itb3.Clients : "");
-            StartStopButton.Content = on ? "중지" : "시작";
+            StatusText.Text = Loc.T(on ? "BridgeRunning" : "BridgeStopped");
+            StatusSub.Text = Loc.F("StatusLine", S.Port, _bind != null ? _bind.KindLabel + " (" + _bind.Address + ")" : Loc.T("NoNetwork"))
+                + (on && _itb3.Clients > 0 ? Loc.F("StatusClients", _itb3.Clients) : "");
+            StartStopButton.Content = Loc.T(on ? "Stop" : "Start");
             StartStopButton.Style = on ? (Style)FindResource(typeof(Button)) : (Style)FindResource("AccentButton");
         }
         AddressText.Text = AddressValue;
-        PageTitle.Text = NavSettings.IsChecked == true ? "설정" : NavGuide.IsChecked == true ? "안내" : NavView.IsChecked == true ? "화면 보기" : "연결";
+        PageTitle.Text = Loc.T(NavSettings.IsChecked == true ? "NavSettings" : NavGuide.IsChecked == true ? "NavGuide" : NavView.IsChecked == true ? "NavView" : "NavConnect");
         AccountText.Text = App.Session?.Email ?? "-";
 
         try { _phones = _remoteMode ? _remote.Snapshot() : _tap.Snapshot(); } catch { _phones = new(); }
@@ -214,24 +215,25 @@ public partial class MainWindow : Window
         UpdateViews();
         UpdateEngineText();
 
-        LastConnText.Text = (_remoteMode ? "[원격 PC] " : "") + "서브 아이폰 " + _phones.Count(p => p.State is PhoneState.Streaming or PhoneState.Preview) + "대 연결됨"
-            + (_remoteMode ? "" : " · 포트 " + S.Port)
-            + (_last == null ? "" : "  |  마지막 접속: " + _last.At.ToString("HH:mm") + " · " + (_last.Kind switch { RelayEventKind.Connected => "연결됨", RelayEventKind.Closed => "종료", _ => "연결 실패" }));
+        LastConnText.Text = (_remoteMode ? Loc.T("RemoteTagPrefix") : "") + Loc.F("FooterConnected", _phones.Count(p => p.State is PhoneState.Streaming or PhoneState.Preview))
+            + (_remoteMode ? "" : Loc.F("FooterPort", S.Port))
+            + (_last == null ? "" : Loc.F("FooterLastConn", _last.At.ToString("HH:mm"), Loc.T(_last.Kind switch { RelayEventKind.Connected => "RelayConnected", RelayEventKind.Closed => "RelayClosed", _ => "RelayFailed" })));
+        if (VersionText != null) VersionText.Text = Loc.F("CurrentVersionLabel", BridgeDefaults.AppVersion);
         if (_tray != null)
         {
-            _tray.Text = "iToriBridge v2.1 · " + (_remoteMode ? "원격 제어 중" : on ? "실행 중" : "중지됨");
-            _tray.ContextMenuStrip!.Items[0].Text = "열기";
-            _tray.ContextMenuStrip!.Items[1].Text = on ? "중지" : "시작";
-            _tray.ContextMenuStrip!.Items[2].Text = "종료";
+            _tray.Text = "iToriBridge v2.1.1 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
+            _tray.ContextMenuStrip!.Items[0].Text = Loc.T("TrayOpen");
+            _tray.ContextMenuStrip!.Items[1].Text = Loc.T(on ? "Stop" : "Start");
+            _tray.ContextMenuStrip!.Items[2].Text = Loc.T("Exit");
         }
     }
 
     private void UpdateAccountBadge()
     {
         bool trial = _plan == "trial" || _maxDevices <= 1;
-        AccountBadgeText.Text = trial ? "체험판 · 최대 1대" : "최대 " + _maxDevices + "대 허용";
+        AccountBadgeText.Text = trial ? Loc.T("AccountTrialBadge") : Loc.F("AccountMaxBadge", _maxDevices);
         int used = _phones.Count(p => p.Allowed);
-        AccountUsage.Text = "사용 중 " + used + " / " + _maxDevices + "대" + (_allowedHere is int a && a != _maxDevices ? " (이 PC " + a + "대)" : "");
+        AccountUsage.Text = Loc.F("AccountUsage", used, _maxDevices) + (_allowedHere is int a && a != _maxDevices ? Loc.F("AccountUsageThisPc", a) : "");
     }
 
     private void SetQuota(int max, string? plan, int? allowed)
@@ -262,19 +264,19 @@ public partial class MainWindow : Window
 
     private (string Text, Brush Color) StateLabel(PhoneInfo p) => p.State switch
     {
-        PhoneState.Streaming => ("연결됨 · 동시 중계 중", (Brush)FindResource("Good")),
-        PhoneState.Preview => ("연결됨 · 화면만 보기", (Brush)FindResource("Good")),
-        PhoneState.OverLimit => ("허용 대수 초과", (Brush)FindResource("Bad")),
-        PhoneState.Failed => ("연결 끊김", Rgb(0xC4, 0x8A, 0x00)),
-        PhoneState.Connecting => ("연결 중", Rgb(0xC4, 0x8A, 0x00)),
-        PhoneState.Offline when !_relay.Running => ("대기 중", Rgb(0x8A, 0x8A, 0x8A)),
-        _ => ("대기 중 · 찾는 중", Rgb(0xC4, 0x8A, 0x00)),
+        PhoneState.Streaming => (Loc.T("StateStreaming"), (Brush)FindResource("Good")),
+        PhoneState.Preview => (Loc.T("StatePreview"), (Brush)FindResource("Good")),
+        PhoneState.OverLimit => (Loc.T("StateOverLimit"), (Brush)FindResource("Bad")),
+        PhoneState.Failed => (Loc.T("StateFailed"), Rgb(0xC4, 0x8A, 0x00)),
+        PhoneState.Connecting => (Loc.T("StateConnecting"), Rgb(0xC4, 0x8A, 0x00)),
+        PhoneState.Offline when !_relay.Running => (Loc.T("StateWaiting"), Rgb(0x8A, 0x8A, 0x8A)),
+        _ => (Loc.T("StateSearching"), Rgb(0xC4, 0x8A, 0x00)),
     };
 
     private void UpdatePhoneList()
     {
         int shown = Math.Min(_phones.Count, 10);
-        PhonesSummary.Text = _phones.Count == 0 ? "" : "연결 " + _phones.Count(p => p.State is PhoneState.Streaming or PhoneState.Preview) + "대 · 모두 자동 중계 중 · 등록 " + _phones.Count + "대";
+        PhonesSummary.Text = _phones.Count == 0 ? "" : Loc.F("PhonesSummary", _phones.Count(p => p.State is PhoneState.Streaming or PhoneState.Preview), _phones.Count);
         var sig = string.Join("|", _phones.Take(10).Select(p => p.Id + ";" + p.Name + ";" + p.Model + ";" + p.Address + ";" + p.State + ";" + p.Detail + ";" + _selected))
             + "#" + _maxDevices + "#" + _relay.Running;
         if (sig == _listSig) return;
@@ -284,7 +286,7 @@ public partial class MainWindow : Window
         {
             PhoneList.Children.Add(new TextBlock
             {
-                Text = "페어링된 서브 아이폰이 없습니다.\n아래 「+ 새 폰 페어링」을 눌러 추가하세요.",
+                Text = Loc.T("NoPairedPhones"),
                 TextAlignment = TextAlignment.Center, Foreground = (Brush)FindResource("InkSecondary"), Margin = new Thickness(0, 40, 0, 0),
             });
             return;
@@ -307,7 +309,7 @@ public partial class MainWindow : Window
         var dock = new DockPanel();
         dock.Children.Add(new TextBlock { Text = p.Index + ".", Width = 16, FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Foreground = (Brush)FindResource("InkSecondary") });
         dock.Children.Add(new Border { Width = 18, Height = 28, CornerRadius = new CornerRadius(4), Background = Rgb(0x2C, 0x2C, 0x2E), Margin = new Thickness(1, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center });
-        var btn = new Button { Content = sel ? "보는 중" : "화면 보기", Padding = new Thickness(7, 3, 7, 3), MinWidth = 0, FontSize = 12, Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsEnabled = p.Allowed };
+        var btn = new Button { Content = Loc.T(sel ? "Viewing" : "ViewScreen"), Padding = new Thickness(7, 3, 7, 3), MinWidth = 0, FontSize = 12, Margin = new Thickness(4, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, IsEnabled = p.Allowed };
         if (sel) btn.Style = (Style)FindResource("AccentButton");
         btn.Click += (_, _) => { SelectPhone(p.Id); if (_grid) SetGrid(false); };
         DockPanel.SetDock(btn, Dock.Right);
@@ -326,12 +328,12 @@ public partial class MainWindow : Window
         row.Child = dock;
 
         var menu = new ContextMenu();
-        var rename = new MenuItem { Header = "이름 바꾸기…" };
+        var rename = new MenuItem { Header = Loc.T("RenameMenu") };
         rename.Click += (_, _) => RenamePhone(p);
-        var unpair = new MenuItem { Header = "페어링 해제…" };
+        var unpair = new MenuItem { Header = Loc.T("UnpairMenu") };
         unpair.Click += (_, _) =>
         {
-            if (MessageBox.Show(this, "「" + p.Name + "」 페어링을 해제할까요?\n다시 쓰려면 새로 페어링해야 합니다.", "iToriBridge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+            if (MessageBox.Show(this, Loc.F("UnpairConfirm", p.Name), "iToriBridge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
             _tap.Unpair(p.Id);
             _frames.Remove(p.Id);
             _videoSlots.TryRemove(p.Id, out _);
@@ -347,12 +349,12 @@ public partial class MainWindow : Window
 
     private void RenamePhone(PhoneInfo p)
     {
-        var w = new Window { Title = "이름 바꾸기", Width = 340, Height = 160, ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this, Background = (Brush)FindResource("Mica") };
+        var w = new Window { Title = Loc.T("RenameTitle"), Width = 340, Height = 160, ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this, Background = (Brush)FindResource("Mica") };
         var sp = new StackPanel { Margin = new Thickness(16) };
         var box = new TextBox { Text = p.Name, MaxLength = 40 };
-        var ok = new Button { Content = "저장", Style = (Style)FindResource("AccentButton"), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0), IsDefault = true };
+        var ok = new Button { Content = Loc.T("Save"), Style = (Style)FindResource("AccentButton"), HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0), IsDefault = true };
         ok.Click += (_, _) => { _tap.Rename(p.Id, box.Text); _sync.Kick(); w.DialogResult = true; };
-        sp.Children.Add(new TextBlock { Text = "서브 아이폰 이름", Margin = new Thickness(0, 0, 0, 6) });
+        sp.Children.Add(new TextBlock { Text = Loc.T("RenamePrompt"), Margin = new Thickness(0, 0, 0, 6) });
         sp.Children.Add(box); sp.Children.Add(ok);
         w.Content = sp;
         w.Loaded += (_, _) => { box.Focus(); box.SelectAll(); };
@@ -481,7 +483,7 @@ public partial class MainWindow : Window
     {
         EnsureTiles();
         PreviewToggle.IsChecked = _screenOn;
-        PreviewToggleText.Text = _screenOn ? "켜짐" : "꺼짐";
+        PreviewToggleText.Text = Loc.T(_screenOn ? "PreviewOn" : "PreviewOff");
         SingleModeButton.Style = _grid ? (Style)FindResource(typeof(Button)) : (Style)FindResource("AccentButton");
         GridModeButton.Style = _grid ? (Style)FindResource("AccentButton") : (Style)FindResource(typeof(Button));
         // Keep decoding while the window is minimized or hidden in the tray, so restoring it shows the live screen at once
@@ -500,7 +502,7 @@ public partial class MainWindow : Window
         if (SyncToggleButton != null)
         {
             SyncToggleButton.IsEnabled = allowed.Count > 0;
-            SyncToggleButton.Content = syncOn ? "동시 제어 ON (" + checkedCount + "대)" : "동시 제어";
+            SyncToggleButton.Content = syncOn ? Loc.F("SyncControlOn", checkedCount) : Loc.T("SyncControl");
             if (syncOn)
             {
                 SyncToggleButton.Background = new SolidColorBrush(Color.FromRgb(0x16, 0xA3, 0x4A));
@@ -517,7 +519,7 @@ public partial class MainWindow : Window
         if (SyncSelectAllButton != null)
         {
             SyncSelectAllButton.IsEnabled = allowed.Count > 0;
-            SyncSelectAllButton.Content = _syncCtrl.AreAllChecked(allowedIds) ? "전체 해제" : "전체 선택";
+            SyncSelectAllButton.Content = Loc.T(_syncCtrl.AreAllChecked(allowedIds) ? "DeselectAll" : "SelectAll");
         }
 
         // Preview targets = what the PC window shows.
@@ -539,9 +541,9 @@ public partial class MainWindow : Window
         }
 
         string? message = null;
-        if (!_screenOn) message = "화면이 꺼져 있습니다.\n오른쪽 위 「화면 켜기/끄기」를 켜면 실시간 화면이 보입니다.\n(메인폰의 화면 보기·조작은 계속 됩니다.)";
-        else if (_phones.Count == 0) message = "페어링된 서브 아이폰이 없습니다.\n「+ 새 폰 페어링」으로 추가하세요.";
-        else if (allowed.Count == 0) message = "허용 대수 안에 드는 서브 아이폰이 없습니다.";
+        if (!_screenOn) message = Loc.T("ViewMsgOff");
+        else if (_phones.Count == 0) message = Loc.T("ViewMsgNoPhones");
+        else if (allowed.Count == 0) message = Loc.T("ViewMsgNoAllowed");
         ViewMessage.Text = message ?? "";
         ViewMessage.Visibility = message != null ? Visibility.Visible : Visibility.Collapsed;
         ViewMessage.Background = message != null ? new SolidColorBrush(Color.FromArgb(0xE0, 0xF4, 0xF4, 0xF4)) : null;
@@ -561,9 +563,10 @@ public partial class MainWindow : Window
                 _frames.TryGetValue(sel.Id, out var f);
                 _singleTile!.SetFrame(f);
                 var (label, _) = StateLabel(sel);
-                _singleTile.SetOverlay(f != null ? "" : sel.Name + "\n" + label + "\n" + sel.Detail + (!_relay.Running ? "\n브리지를 시작하면 연결합니다." : ""));
+                _singleTile.SetOverlay(f != null ? "" : sel.Name + "\n" + label + "\n" + sel.Detail + (!_relay.Running ? Loc.T("ViewOverlayStartHint") : ""));
             }
-            SelectedChipText.Text = sel == null ? "선택된 폰 없음" : sel.Index + ". " + sel.Name + " · " + StateLabel(sel).Text;
+            SelectedChipText.Text = sel == null ? Loc.T("ChipNoPhone") : sel.Index + ". " + sel.Name + " · " + StateLabel(sel).Text;
+            SelectedChip.ToolTip = SelectedChipText.Text;
         }
         else
         {
@@ -587,9 +590,10 @@ public partial class MainWindow : Window
                 t.SetOverlay(f != null && _screenOn ? "" : p.Name + "\n" + label);
                 t.SetSyncState(_syncCtrl.IsChecked(p.Id), syncOn, p.Id == _selected);
             }
-            SelectedChipText.Text = (_remoteMode ? "[원격] " : "") + "동시 보기 " + allowed.Count + "대"
-                + (syncOn ? " · 동시 제어 " + checkedCount + "대" : "")
-                + (sel != null ? " · 선택: " + sel.Name : "");
+            SelectedChipText.Text = (_remoteMode ? Loc.T("RemoteChipPrefix") : "") + Loc.F("ChipGrid", allowed.Count)
+                + (syncOn ? Loc.F("ChipGridSync", checkedCount) : "")
+                + (sel != null ? Loc.F("ChipGridSelected", sel.Name) : "");
+            SelectedChip.ToolTip = SelectedChipText.Text;
         }
         ArrangeGrid();
 
@@ -794,7 +798,7 @@ public partial class MainWindow : Window
         var targets = ResolveActionTargets(sel.Id);
         if (targets.Count == 1)
         {
-            ErrorText.Text = SendHardwareButtonDirect(targets[0], b) ? "" : "「" + sel.Name + "」 조작 연결이 아직 준비되지 않았습니다. 연결되면 다시 눌러 주세요.";
+            ErrorText.Text = SendHardwareButtonDirect(targets[0], b) ? "" : Loc.F("ErrControlNotReady", sel.Name);
         }
         else
         {
@@ -856,9 +860,9 @@ public partial class MainWindow : Window
         {
             RemoteBridgeCard.Visibility = Visibility.Visible;
             RemoteDot.Fill = _remote.Connected ? Rgb(0x16, 0xA3, 0x4A) : Rgb(0xC4, 0x8A, 0x00);
-            RemoteBridgeTitle.Text = "원격 제어 중 · " + active.PcName;
-            RemoteBridgeSub.Text = active.Host + ":" + active.Port + " · 서브 아이폰 " + _phones.Count + "대";
-            RemoteConnectButton.Content = "원격 해제";
+            RemoteBridgeTitle.Text = Loc.F("RemoteBridgeActiveTitle", active.PcName);
+            RemoteBridgeSub.Text = Loc.F("RemoteBridgeSub", active.Host, active.Port, _phones.Count);
+            RemoteConnectButton.Content = Loc.T("RemoteDisconnect");
             RemoteConnectButton.Style = (Style)FindResource(typeof(Button));
             return;
         }
@@ -868,9 +872,9 @@ public partial class MainWindow : Window
         {
             RemoteBridgeCard.Visibility = Visibility.Visible;
             RemoteDot.Fill = Rgb(0x16, 0xA3, 0x4A);
-            RemoteBridgeTitle.Text = "다른 PC(" + candidate.PcName + ") 연결됨 · 원격 제어 가능";
-            RemoteBridgeSub.Text = candidate.Host + ":" + candidate.Port + " · 서브 아이폰 " + candidate.Devices.Count + "대";
-            RemoteConnectButton.Content = "원격 연결";
+            RemoteBridgeTitle.Text = Loc.F("RemoteBridgeAvailTitle", candidate.PcName);
+            RemoteBridgeSub.Text = Loc.F("RemoteBridgeSub", candidate.Host, candidate.Port, candidate.Devices.Count);
+            RemoteConnectButton.Content = Loc.T("RemoteConnect");
             RemoteConnectButton.Style = (Style)FindResource("AccentButton");
         }
         else
@@ -919,8 +923,8 @@ public partial class MainWindow : Window
 
     private void OnPair(object sender, RoutedEventArgs e)
     {
-        if (_phones.Count >= 10) { ShowError("서브 아이폰은 최대 10대까지 페어링할 수 있습니다."); return; }
-        if (!TapSessionManager.EngineReady) { ShowError("실시간 엔진을 불러오지 못해 페어링할 수 없습니다: " + TapSessionManager.EngineError); return; }
+        if (_phones.Count >= 10) { ShowError(Loc.T("ErrMax10Phones")); return; }
+        if (!TapSessionManager.EngineReady) { ShowError(Loc.F("ErrEngineCannotPair", TapSessionManager.EngineError ?? "")); return; }
         var w = new PairingWindow(_tap) { Owner = this };
         w.ShowDialog();
         _sync.Kick();
@@ -932,10 +936,9 @@ public partial class MainWindow : Window
         if (EngineText == null) return;
         if (TapEngineNative.Loaded)
         {
-            EngineText.Text = "불러옴 · 엔진 " + TapEngineNative.Version + " · 페어링 " + (TapEngineNative.Has(TapEngineNative.RequiredPairing) ? "가능" : "불가")
-                + " · 실시간 화면/조작 " + (TapEngineNative.Has(TapEngineNative.RequiredLiveControl) ? "가능" : "불가");
+            EngineText.Text = Loc.F("EngineLoaded", TapEngineNative.Version, Loc.T(TapEngineNative.Has(TapEngineNative.RequiredPairing) ? "CapAvailable" : "CapUnavailable"), Loc.T(TapEngineNative.Has(TapEngineNative.RequiredLiveControl) ? "CapAvailable" : "CapUnavailable"));
         }
-        else EngineText.Text = "아직 불러오지 않음" + (TapEngineNative.LoadError != null ? " · " + TapEngineNative.LoadError : "");
+        else EngineText.Text = Loc.T("EngineNotLoaded") + (TapEngineNative.LoadError != null ? " · " + TapEngineNative.LoadError : "");
     }
 
     // ---------- Network ----------
@@ -958,8 +961,8 @@ public partial class MainWindow : Window
             AdapterAddress a;
             try
             {
-                a = NetworkInfo.AutoBind() ?? throw new InvalidOperationException("쓸 수 있는 네트워크(Tailscale 또는 사무실 와이파이)가 없습니다.");
-                if (S.SubPhoneManual && !IPAddress.TryParse(S.TargetAddress, out _)) throw new InvalidOperationException("설정의 서브폰 주소가 올바르지 않습니다.");
+                a = NetworkInfo.AutoBind() ?? throw new InvalidOperationException(Loc.T("ErrNoAdapter"));
+                if (S.SubPhoneManual && !IPAddress.TryParse(S.TargetAddress, out _)) throw new InvalidOperationException(Loc.T("ErrBadTargetShort"));
                 _bind = a;
             }
             catch (Exception ex) { ShowError(ex.Message); Refresh(); return; }
@@ -1003,7 +1006,7 @@ public partial class MainWindow : Window
         await DiscoverRemoteBridgesAsync(allowAutoConnect: false);
         if (_remoteBridges.Count > 0)
         {
-            ErrorText.Text = "다른 PC(" + _remoteBridges[0].PcName + ")가 이미 실행 중입니다. 위 「원격 연결」 버튼으로 바로 원격 제어할 수 있습니다.";
+            ErrorText.Text = Loc.F("RemoteOtherPcRunning", _remoteBridges[0].PcName);
             Refresh();
             return;
         }
@@ -1028,14 +1031,14 @@ public partial class MainWindow : Window
     {
         try { Clipboard.SetText(AddressValue); } catch { return; }
         var b = (Button)sender;
-        b.Content = "복사됨";
+        b.Content = Loc.T("Copied");
         await Task.Delay(1200);
-        b.Content = "복사";
+        b.Content = Loc.T("Copy");
     }
 
     private void OnQr(object sender, RoutedEventArgs e)
     {
-        if (_bind == null) { ShowError("쓸 수 있는 네트워크가 없습니다."); return; }
+        if (_bind == null) { ShowError(Loc.T("ErrNoUsableNet")); return; }
         new QrWindow(AddressValue) { Owner = this }.ShowDialog();
     }
 
@@ -1045,7 +1048,82 @@ public partial class MainWindow : Window
         Loc.I.Language = Loc.Choices[LanguageBox.SelectedIndex].Lang;
         S.Language = Loc.I.Language;
         S.Save();
+    }
+
+    private void OnLanguageChanged()
+    {
         FillModeBox();
+        _singleTile?.RefreshLanguage();
+        foreach (var tile in _gridTiles.Values) tile.RefreshLanguage();
+        if (CopyButton != null) CopyButton.Content = Loc.T("Copy");
+        Refresh();
+    }
+
+    // ---------- Auto-Update ----------
+    private bool _updatePopupOpen;
+
+    private async Task CheckForUpdatesBackgroundAsync()
+    {
+        try
+        {
+            await Task.Delay(3500);
+            var release = await AutoUpdater.CheckLatestReleaseAsync(BridgeDefaults.AppVersion);
+            if (!AutoUpdater.ShouldNotify(release, BridgeDefaults.AppVersion, S.SkippedUpdateVersion, ignoreSkipped: false)) return;
+            await Dispatcher.InvokeAsync(() => ShowUpdatePopup(release!));
+        }
+        catch { }
+    }
+
+    private async void OnCheckUpdates(object sender, RoutedEventArgs e)
+    {
+        if (CheckUpdateButton == null) return;
+        CheckUpdateButton.IsEnabled = false;
+        UpdateStatusText.Foreground = (Brush)FindResource("InkSecondary");
+        UpdateStatusText.Text = Loc.T("CheckingUpdates");
+        UpdateStatusText.Visibility = Visibility.Visible;
+        try
+        {
+            var release = await AutoUpdater.CheckLatestReleaseAsync(BridgeDefaults.AppVersion);
+            if (release == null)
+            {
+                UpdateStatusText.Foreground = (Brush)FindResource("Bad");
+                UpdateStatusText.Text = Loc.T("UpdateCheckFailed");
+            }
+            else if (AutoUpdater.ShouldNotify(release, BridgeDefaults.AppVersion, S.SkippedUpdateVersion, ignoreSkipped: true))
+            {
+                UpdateStatusText.Visibility = Visibility.Collapsed;
+                ShowUpdatePopup(release);
+            }
+            else
+            {
+                UpdateStatusText.Foreground = (Brush)FindResource("Good");
+                UpdateStatusText.Text = Loc.F("UpToDate", BridgeDefaults.AppVersion);
+            }
+        }
+        catch
+        {
+            UpdateStatusText.Foreground = (Brush)FindResource("Bad");
+            UpdateStatusText.Text = Loc.T("UpdateCheckFailed");
+        }
+        finally
+        {
+            CheckUpdateButton.IsEnabled = true;
+        }
+    }
+
+    private void ShowUpdatePopup(ReleaseInfo release)
+    {
+        if (_updatePopupOpen) return;
+        _updatePopupOpen = true;
+        try
+        {
+            var w = new UpdateWindow(release, ExitApp) { Owner = this };
+            w.ShowDialog();
+        }
+        finally
+        {
+            _updatePopupOpen = false;
+        }
     }
 
     // ---------- Settings ----------
@@ -1066,8 +1144,8 @@ public partial class MainWindow : Window
         _fillingMode = true;
         int idx = ModeBox.SelectedIndex >= 0 ? ModeBox.SelectedIndex : (S.SubPhoneManual ? 1 : 0);
         ModeBox.Items.Clear();
-        ModeBox.Items.Add("자동 (USB → 와이파이)");
-        ModeBox.Items.Add("직접 입력");
+        ModeBox.Items.Add(Loc.T("ModeAuto"));
+        ModeBox.Items.Add(Loc.T("ModeManual"));
         ModeBox.SelectedIndex = idx;
         _fillingMode = false;
         UpdateManualFields();
@@ -1110,7 +1188,7 @@ public partial class MainWindow : Window
         S.Port = port;
         S.TargetPort = tport;
         S.Save();
-        SettingsMessage.Text = portChanged && _relay.Running ? "저장했습니다. 포트 변경은 브리지를 중지했다가 다시 시작하면 적용됩니다." : "저장했습니다.";
+        SettingsMessage.Text = Loc.T(portChanged && _relay.Running ? "SavedPortRestart" : "Saved");
         _locator.Rescan();
         Refresh();
     }
@@ -1132,9 +1210,9 @@ public partial class MainWindow : Window
     private void CreateTray()
     {
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("열기", null, (_, _) => ShowFromTray());
-        menu.Items.Add("시작", null, (_, _) => Dispatcher.BeginInvoke(() => OnStartStop(this, new RoutedEventArgs())));
-        menu.Items.Add("종료", null, (_, _) => Dispatcher.BeginInvoke(ExitApp));
+        menu.Items.Add(Loc.T("TrayOpen"), null, (_, _) => ShowFromTray());
+        menu.Items.Add(Loc.T("Start"), null, (_, _) => Dispatcher.BeginInvoke(() => OnStartStop(this, new RoutedEventArgs())));
+        menu.Items.Add(Loc.T("Exit"), null, (_, _) => Dispatcher.BeginInvoke(ExitApp));
         System.Drawing.Icon icon;
         try { icon = new System.Drawing.Icon(Application.GetResourceStream(new Uri("pack://application:,,,/Assets/iToriBridge.ico"))!.Stream); }
         catch { icon = System.Drawing.SystemIcons.Application; }
@@ -1159,6 +1237,7 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        Loc.I.LanguageChanged -= OnLanguageChanged;
         _netTimer.Stop();
         _remoteTimer.Stop();
         _remote.Dispose();

@@ -104,7 +104,7 @@ public partial class App : System.Windows.Application
         if (!AcquireSingleInstance())
         {
             if (_legacyRunning)
-                MessageBox.Show("이전 버전(iToriBridge v1.x)이 실행 중입니다. 트레이에서 이전 버전을 종료한 뒤 다시 실행해 주세요.", "iToriBridge", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(Loc.T("LegacyRunning"), "iToriBridge", MessageBoxButton.OK, MessageBoxImage.Information);
             Shutdown();
             return;
         }
