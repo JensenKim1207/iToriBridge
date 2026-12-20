@@ -22,16 +22,16 @@ public sealed class TokenValidator
 
     public static string Message(string code) => code switch
     {
-        "UNAUTHORIZED" => "로그인이 만료되었습니다. 메인폰 앱에서 다시 로그인해 주세요.",
-        "ACCOUNT_MISMATCH" => "PC와 메인폰이 서로 다른 계정입니다. 같은 계정으로 로그인해 주세요.",
-        "ACCOUNT_BLOCKED" => "관리자가 이 계정을 차단했습니다.",
-        "SERVER_UNREACHABLE" => "PC가 서버에 연결하지 못해 로그인을 확인할 수 없습니다. 인터넷 연결을 확인해 주세요.",
-        "UNKNOWN_DEVICE" => "이 PC에 페어링된 서브 아이폰이 아닙니다.",
-        "DEVICE_LIMIT" => "계정의 허용 대수를 넘었습니다. 관리자에게 허용 대수를 늘려 달라고 요청하세요.",
-        "BUSY" => "PC에 연결된 화면 보기가 너무 많습니다. 잠시 후 다시 시도하세요.",
-        "BRIDGE_STOPPED" => "PC 프로그램에서 브리지가 중지되어 있습니다.",
-        "BAD_REQUEST" => "잘못된 연결 요청입니다. 앱을 최신 버전으로 업데이트해 주세요.",
-        _ => "PC에서 오류가 발생했습니다.",
+        "UNAUTHORIZED" => Loc.T("Itb3ErrUnauth"),
+        "ACCOUNT_MISMATCH" => Loc.T("Itb3ErrMismatch"),
+        "ACCOUNT_BLOCKED" => Loc.T("ErrBlocked"),
+        "SERVER_UNREACHABLE" => Loc.T("Itb3ErrServerUnreach"),
+        "UNKNOWN_DEVICE" => Loc.T("Itb3ErrUnknownDev"),
+        "DEVICE_LIMIT" => Loc.T("Itb3ErrDevLimit"),
+        "BUSY" => Loc.T("Itb3ErrBusy"),
+        "BRIDGE_STOPPED" => Loc.T("Itb3ErrStopped"),
+        "BAD_REQUEST" => Loc.T("Itb3ErrBadReq"),
+        _ => Loc.T("Itb3ErrGeneric"),
     };
 
     private async Task<string?> OwnUserIdAsync(CancellationToken ct)
@@ -119,7 +119,7 @@ public sealed class Itb3Server
                 Orientation = st.Orientation, State = st.State, Server = "pc/" + BridgeDefaults.AppVersion,
             };
             await net.WriteAsync(Itb3.EncodeAccept(accept), ct);
-            ClientEvent?.Invoke(peer, "화면 보기 연결 · " + phone.Name);
+            ClientEvent?.Invoke(peer, Loc.F("Itb3EvtConnected", phone.Name));
             using var link = CancellationTokenSource.CreateLinkedTokenSource(ct);
             var sink = new ClientSink { NeedKeyframe = () => _tap.Resync(id, "viewer fell behind") };
             var writer = sink.RunWriterAsync(net, link.Token);
@@ -143,13 +143,13 @@ public sealed class Itb3Server
         finally
         {
             Interlocked.Decrement(ref _clients);
-            ClientEvent?.Invoke(peer, "화면 보기 종료");
+            ClientEvent?.Invoke(peer, Loc.T("Itb3EvtClosed"));
         }
     }
 
     private Task RejectLateAsync(ClientSink sink, string id)
     {
-        sink.Post(Itb3.Status, JsonSerializer.SerializeToUtf8Bytes(new Itb3.StatusMessage { DeviceId = id, State = "connecting", Message = "서브 아이폰 연결 준비 중" }, Itb3.Json), false);
+        sink.Post(Itb3.Status, JsonSerializer.SerializeToUtf8Bytes(new Itb3.StatusMessage { DeviceId = id, State = "connecting", Message = Loc.T("Itb3StatusPreparing") }, Itb3.Json), false);
         return Task.CompletedTask;
     }
 

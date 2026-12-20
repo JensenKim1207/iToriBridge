@@ -14,7 +14,7 @@ internal sealed class PhoneLink
 
     public string Id { get; }
     public PhoneState State { get; private set; } = PhoneState.Searching;
-    private string _detail = "검색 중";
+    private string _detail = Loc.T("DetailSearching");
     private string _address = "";
     /// <summary>The live session once its input services are ready (null otherwise).</summary>
     public EngineSession? Control { get; private set; }
@@ -95,7 +95,7 @@ internal sealed class PhoneLink
     {
         try { _cts?.Cancel(); } catch { }
         _preview?.Dispose();
-        Broadcast(Itb3.Status, Json(StatusMessage("offline", "PC에서 연결을 멈췄습니다.")), false);
+        Broadcast(Itb3.Status, Json(StatusMessage("offline", Loc.T("DetailStoppedFromPc"))), false);
     }
 
     private void Set(PhoneState s, string detail)
@@ -196,18 +196,18 @@ internal sealed class PhoneLink
             var t = _m.Target(Id);
             if (t == null)
             {
-                Set(PhoneState.Searching, "찾는 중 · 같은 와이파이 또는 USB에 연결해 주세요");
+                Set(PhoneState.Searching, Loc.T("DetailSearchingHint"));
                 if (!await Delay(2000, ct)) return;
                 continue;
             }
             lock (_state) _address = t.Display;
             if (!TapEngineNative.Has(RequiredLiveControl))
             {
-                Set(PhoneState.Preview, "화면만 보기 (이 엔진은 조작을 지원하지 않음)");
+                Set(PhoneState.Preview, Loc.T("DetailPreviewOnly"));
                 if (!await Delay(10000, ct)) return;
                 continue;
             }
-            Set(PhoneState.Connecting, "연결 중 · " + t.Display);
+            Set(PhoneState.Connecting, Loc.F("DetailConnectingVia", t.Display));
             EngineSession? s = null;
             var reached = new System.Runtime.CompilerServices.StrongBox<bool>(false);
             try
@@ -220,7 +220,7 @@ internal sealed class PhoneLink
             {
                 lock (_state) _live = null;
                 s?.Dispose();
-                Set(PhoneState.Failed, "연결 실패: " + ex.Message);
+                Set(PhoneState.Failed, Loc.F("DetailConnectFailed", ex.Message));
                 if (!await Delay(backoff, ct)) return;
                 backoff = Math.Min(backoff * 2, 30000);
                 continue;
@@ -235,13 +235,13 @@ internal sealed class PhoneLink
             if (Interlocked.Exchange(ref _resyncing, 0) == 1)
             {
                 // intentional restart for a fresh IDR: reconnect at once, keep viewers' last picture
-                Set(PhoneState.Connecting, "새 화면 받는 중");
+                Set(PhoneState.Connecting, Loc.T("DetailReceivingFrame"));
                 backoff = 2000;
                 continue;
             }
             if (reached.Value) backoff = 2000;
             Set(_still != null && State == PhoneState.Preview ? PhoneState.Preview : PhoneState.Failed,
-                "연결 끊김 · 다시 연결합니다 (" + EngineException.Friendly(result) + ")");
+                Loc.F("DetailReconnecting", EngineException.Friendly(result)));
             if (!await Delay(backoff, ct)) return;
             backoff = Math.Min(backoff * 2, 30000);
         }
@@ -320,7 +320,7 @@ internal sealed class PhoneLink
             case EvInputReady:
                 lock (_state) Control = s;
                 reached.Value = true;
-                Set(PhoneState.Streaming, "연결됨 · 동시 중계 중");
+                Set(PhoneState.Streaming, Loc.T("StateStreaming"));
                 break;
             case EvDisplayGeometry:
                 if (ev->DisplayGeometry != null) Geometry(ev->DisplayGeometry->PixelWidth, ev->DisplayGeometry->PixelHeight, ev->DisplayGeometry->Orientation);
@@ -416,17 +416,17 @@ internal sealed class PhoneLink
 
     private static string PhaseName(uint phase) => phase switch
     {
-        5 => "인증 중",
-        6 => "보안 터널 여는 중",
-        7 => "서비스 확인 중",
-        8 => "첫 화면 받는 중",
-        9 => "준비됨",
-        10 => "개발자 이미지 자동 준비 중...",
-        11 => "화면 전송 시작 중",
-        12 => "영상 수신 준비 중",
-        13 => "터치·버튼 연결 중",
-        14 => "연결됨 · 동시 중계 중",
-        _ => "연결 중",
+        5 => Loc.T("DetailStageAuth"),
+        6 => Loc.T("DetailStageTunnel"),
+        7 => Loc.T("DetailStageService"),
+        8 => Loc.T("DetailStageFirstFrame"),
+        9 => Loc.T("DetailStageReady"),
+        10 => Loc.T("DetailStageDdi"),
+        11 => Loc.T("DetailStageStream"),
+        12 => Loc.T("DetailStageVideo"),
+        13 => Loc.T("DetailStageInput"),
+        14 => Loc.T("StateStreaming"),
+        _ => Loc.T("StateConnecting"),
     };
 
     // ---------------- screenshots (PC preview + PNG fallback for ITB3) ----------------
@@ -449,7 +449,7 @@ internal sealed class PhoneLink
             lock (_state) if (ReferenceEquals(_still, png)) _stillJpeg = jpg;
             Broadcast(Itb3.StillFrame, jpg ?? png, false);
         }
-        if (State == PhoneState.Failed) Set(PhoneState.Preview, "화면만 보기 · 조작 연결 재시도 중");
+        if (State == PhoneState.Failed) Set(PhoneState.Preview, Loc.T("DetailPreviewRetry"));
         _m.RaisePreview(Id, png);
     }
 

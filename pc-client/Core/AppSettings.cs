@@ -31,6 +31,8 @@ public sealed class AppSettings
     public string? PairingModel { get; set; }
     /// <summary>v2.0: preview screenshot interval in ms (PNG fallback).</summary>
     public int PreviewIntervalMs { get; set; } = 900;
+    /// <summary>v2.1.1: GitHub release tag skipped by user in auto-update popup.</summary>
+    public string? SkippedUpdateVersion { get; set; }
 
     public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "iToriBridge");
     private static string FilePath => Path.Combine(Folder, "settings.json");
@@ -59,7 +61,7 @@ public static class BridgeDefaults
 {
     public const int Port = 49152;
     public const int MaxConnections = 32;
-    public const string AppVersion = "2.1.0";
+    public const string AppVersion = "2.1.1";
     /// <summary>Production iToriBridge server (Vercel, deployed 2026-12-17).</summary>
     public const string ServerUrl = "https://itoribridge.vercel.app";
 }

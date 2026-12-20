@@ -238,7 +238,7 @@ public sealed class EngineException : Exception
     /// <summary>Pulls "message" out of the engine's sanitized error JSON.</summary>
     public static string Friendly(string? json)
     {
-        if (string.IsNullOrWhiteSpace(json)) return "알 수 없는 오류";
+        if (string.IsNullOrWhiteSpace(json)) return Loc.T("EngErrUnknown");
         try
         {
             using var d = System.Text.Json.JsonDocument.Parse(json);
@@ -246,13 +246,13 @@ public sealed class EngineException : Exception
             {
                 var localized = cs switch
                 {
-                    "developer_mode_disabled" => "아이폰에서 개발자 모드를 켜 주세요.",
-                    "developer_image_download_failed" => "개발자 이미지 다운로드 실패 (인터넷 확인 필요)",
-                    "developer_image_cache_failed" => "개발자 이미지 캐시 저장 실패",
-                    "developer_image_mount_failed" => "개발자 이미지 자동 올리기 실패 (폰 잠금 해제 후 재시도)",
-                    "developer_image_unavailable" => "개발자 이미지 준비가 필요합니다.",
-                    "developer_image_incompatible" => "개발자 이미지 서비스가 열리지 않았습니다. 폰 잠금 해제 후 재시도해 주세요.",
-                    "developer_image_connection_failed" => "개발자 이미지 확인 연결 실패 (재시도 중)",
+                    "developer_mode_disabled" => Loc.T("EngErrDevMode"),
+                    "developer_image_download_failed" => Loc.T("EngErrDdiDownload"),
+                    "developer_image_cache_failed" => Loc.T("EngErrDdiCache"),
+                    "developer_image_mount_failed" => Loc.T("EngErrDdiMount"),
+                    "developer_image_unavailable" => Loc.T("EngErrDdiUnavail"),
+                    "developer_image_incompatible" => Loc.T("EngErrDdiIncompat"),
+                    "developer_image_connection_failed" => Loc.T("EngErrDdiConn"),
                     _ => null,
                 };
                 if (localized != null) return localized;

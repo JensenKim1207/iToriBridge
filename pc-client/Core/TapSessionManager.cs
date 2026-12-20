@@ -114,8 +114,8 @@ public sealed class TapSessionManager : IDisposable
             bool allowed = i < _maxDevices;
             PhoneLink? l;
             lock (_lock) _links.TryGetValue(p.WireId, out l);
-            if (!allowed) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.OverLimit, "허용 대수 초과", p.LastAddress ?? "", 0, 0, "unknown", false, false, null, p.OsVersion)); continue; }
-            if (l == null || !Running) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.Offline, Running ? "대기 중" : "브리지 중지됨", p.LastAddress ?? "", 0, 0, "unknown", false, true, null, p.OsVersion)); continue; }
+            if (!allowed) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.OverLimit, Loc.T("StateOverLimit"), p.LastAddress ?? "", 0, 0, "unknown", false, false, null, p.OsVersion)); continue; }
+            if (l == null || !Running) { o.Add(new PhoneInfo(p.WireId, i + 1, p.Name, p.Model, PhoneState.Offline, Running ? Loc.T("StateWaiting") : Loc.T("BridgeStopped"), p.LastAddress ?? "", 0, 0, "unknown", false, true, null, p.OsVersion)); continue; }
             o.Add(l.Info(i + 1));
         }
         return o;
@@ -152,7 +152,7 @@ public sealed class TapSessionManager : IDisposable
     public void Start()
     {
         if (_cts != null) return;
-        if (!EngineReady) throw new InvalidOperationException("실시간 엔진(tap_engine.dll)을 불러오지 못했습니다: " + EngineError);
+        if (!EngineReady) throw new InvalidOperationException(Loc.F("ErrEngineLoadDll", EngineError ?? ""));
         _cts = new CancellationTokenSource();
         var ct = _cts.Token;
         _ = Task.Run(() => SupervisorAsync(ct));
@@ -491,8 +491,8 @@ public sealed class TapSessionManager : IDisposable
         lock (_pairLock)
         {
             if (_pairing != null) return;
-            if (!EngineReady) throw new InvalidOperationException("실시간 엔진을 불러오지 못했습니다: " + EngineError);
-            if (!TapEngineNative.Has(RequiredPairing)) throw new InvalidOperationException("이 엔진은 페어링 기능을 지원하지 않습니다.");
+            if (!EngineReady) throw new InvalidOperationException(Loc.F("ErrEngineLoad", EngineError ?? ""));
+            if (!TapEngineNative.Has(RequiredPairing)) throw new InvalidOperationException(Loc.T("ErrEngineNoPair"));
             var c = Controller;
             string display = "iToriBridge " + PcName;
             if (display.Length > 64) display = display[..64];
@@ -500,7 +500,7 @@ public sealed class TapSessionManager : IDisposable
             _pairing = s;
             try { s.Start(); }
             catch { _pairing = null; s.Dispose(); throw; }
-            PairingStatus?.Invoke("페어링 준비 중…", null);
+            PairingStatus?.Invoke(Loc.T("PairPreparing"), null);
             _ = Task.Run(() => WatchPairingAsync(s));
         }
     }
@@ -523,8 +523,8 @@ public sealed class TapSessionManager : IDisposable
             if (_pairing == session) _pairing = null;
         }
         session.Dispose();
-        if (result == null) PairingStatus?.Invoke("페어링 완료", true);
-        else PairingStatus?.Invoke(result == "cancelled" || result == "disposed" ? "페어링을 취소했습니다." : "페어링 실패: " + EngineException.Friendly(result), false);
+        if (result == null) PairingStatus?.Invoke(Loc.T("PairCompleteShort"), true);
+        else PairingStatus?.Invoke(result == "cancelled" || result == "disposed" ? Loc.T("PairCancelled") : Loc.F("PairFailed", EngineException.Friendly(result)), false);
         Raise();
     }
 
@@ -548,13 +548,13 @@ public sealed class TapSessionManager : IDisposable
                 lock (_pairLock) { _advertiser?.Dispose(); _advertiser = adv; }
                 adv.Start();
                 PairingStatus?.Invoke(adv.ServingOn.Count > 0
-                    ? "서브 아이폰에서 이 PC(" + display + ")를 찾는 중… (같은 와이파이 또는 USB)"
-                    : "네트워크(와이파이/USB)를 찾지 못했습니다. 서브 아이폰과 같은 와이파이에 연결해 주세요.", null);
+                    ? Loc.F("PairSearching", display)
+                    : Loc.T("PairNoNetwork"), null);
                 break;
             }
             case EvPairingCode:
                 PairingCode?.Invoke(ev->Payload.ToUtf8());
-                PairingStatus?.Invoke("서브 아이폰에 아래 6자리 숫자를 입력하세요.", null);
+                PairingStatus?.Invoke(Loc.T("PairEnterPin"), null);
                 break;
             case EvPairRecordProvisional:
             case EvPairRecordCommitted:
@@ -579,13 +579,13 @@ public sealed class TapSessionManager : IDisposable
                             if (!string.IsNullOrWhiteSpace(old.Name) && old.Name != rec.Name && committed) rec.Name = old.Name;
                             _store.Phones.Remove(old);
                         }
-                        if (rec.Name.Length == 0) rec.Name = "서브폰 " + (_store.Phones.Count + 1);
+                        if (rec.Name.Length == 0) rec.Name = Loc.F("DefaultSubPhoneName", _store.Phones.Count + 1);
                         _store.Phones.Add(rec);
                         ok = PairingStore.Save(_store);
                     }
                 }
                 s.CompletePersistence(ev->RequestId, ok);
-                PairingStatus?.Invoke(ok ? (committed ? "저장 완료 · 마무리 중…" : "인증됨 · 저장 중…") : "페어링 정보를 저장하지 못했습니다.", null);
+                PairingStatus?.Invoke(ok ? (committed ? Loc.T("PairSavedFinishing") : Loc.T("PairVerifiedSaving")) : Loc.T("PairSaveFailed"), null);
                 break;
             }
         }

@@ -236,7 +236,7 @@ public sealed class RemoteBridgeClient : IDisposable
         private string _host;
         private int _port;
         private PhoneState _state = PhoneState.Connecting;
-        private string _detail = "원격 PC 연결 중…";
+        private string _detail = Loc.T("RemoteDetailConnecting");
         private int _width;
         private int _height;
         private string _orientation = "portrait";
@@ -374,7 +374,7 @@ public sealed class RemoteBridgeClient : IDisposable
                 }
                 catch (Exception ex)
                 {
-                    SetState(PhoneState.Failed, "원격 연결 재시도 중 · " + ex.Message);
+                    SetState(PhoneState.Failed, Loc.F("RemoteDetailRetry", ex.Message));
                 }
 
                 try { await Task.Delay(backoffMs, ct).ConfigureAwait(false); }
@@ -388,7 +388,7 @@ public sealed class RemoteBridgeClient : IDisposable
             string host;
             int port;
             lock (_stateLock) { host = _host; port = _port; }
-            SetState(PhoneState.Connecting, "원격 PC(" + host + ":" + port + ") 접속 중…");
+            SetState(PhoneState.Connecting, Loc.F("RemoteDetailDial", host, port));
 
             using var tcp = new TcpClient { NoDelay = true };
             using (var connCts = CancellationTokenSource.CreateLinkedTokenSource(ct))
@@ -420,7 +420,7 @@ public sealed class RemoteBridgeClient : IDisposable
                 await Task.Delay(4000, ct).ConfigureAwait(false);
                 return;
             }
-            if (reply.accept == null) throw new InvalidDataException("빈 ITB3 응답");
+            if (reply.accept == null) throw new InvalidDataException(Loc.T("RemoteDetailEmptyReply"));
 
             var a = reply.accept;
             lock (_stateLock)
@@ -431,7 +431,7 @@ public sealed class RemoteBridgeClient : IDisposable
                 if (!string.IsNullOrWhiteSpace(a.Orientation)) _orientation = a.Orientation!;
                 _hevc = string.Equals(a.Codec, "hevc", StringComparison.OrdinalIgnoreCase);
                 _state = PhoneState.Streaming;
-                _detail = "원격 PC 제어 중";
+                _detail = Loc.T("RemoteDetailControlling");
             }
             _owner.RaiseChanged();
 
@@ -473,7 +473,7 @@ public sealed class RemoteBridgeClient : IDisposable
                         {
                             _hevc = true;
                             _lastFrameAt = DateTime.Now;
-                            if (_state != PhoneState.Streaming) { _state = PhoneState.Streaming; _detail = "원격 PC 제어 중"; }
+                            if (_state != PhoneState.Streaming) { _state = PhoneState.Streaming; _detail = Loc.T("RemoteDetailControlling"); }
                         }
                         if (_preview != null && _owner.WantsPreview(_deviceId))
                         {

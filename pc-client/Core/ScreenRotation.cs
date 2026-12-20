@@ -55,6 +55,9 @@ public static class ScreenRotation
     /// <summary>「가로 보기」 click cycle: 0 (automatic) → -90 (CCW, fixes clockwise-sideways games) → +90 (opposite landscape) → 0.</summary>
     public static int NextManualDegrees(int current) => current switch { 0 => -90, -90 => 90, _ => 0 };
 
-    /// <summary>Button label for the current manual override = what the next click does.</summary>
-    public static string ManualButtonLabel(int current) => current switch { -90 => "반대 가로", 90 => "세로 보기", _ => "가로 보기" };
+    /// <summary>Localization key for the current manual override button label = what the next click does.</summary>
+    public static string ManualButtonLabelKey(int current) => current switch { -90 => "RotateLandscapeOpp", 90 => "RotatePortrait", _ => "RotateLandscape" };
+
+    /// <summary>Localized button label for the current manual override = what the next click does.</summary>
+    public static string ManualButtonLabel(int current) => Loc.T(ManualButtonLabelKey(current));
 }
