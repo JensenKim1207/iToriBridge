@@ -137,6 +137,32 @@ Pairing is needed **only once**. After that, the PC finds the phone again automa
 
 > **Developer image**: iToriBridge **prepares the developer image** needed for remote control **automatically**. If you see that it is being prepared, wait a moment and keep the sub-iPhone unlocked.
 
+#### 🎬 Detailed iPhone Pairing Guide (Video Tutorial)
+
+#### ✅ From Install to First Connection at a Glance (6 Steps)
+
+1. **Install:** Download **`iToriBridge-v2.1.2.exe`** with the download button above and run it (no setup needed).
+2. **Sign in:** **Sign in** with your iToriBridge account or use quick sign-up.
+3. **New Phone Pairing (keep it open):** Connect the sub-iPhone by **USB**, click **[+ 새 폰 페어링] (New Phone Pairing)** in the **연결 (Connection)** tab, and **leave that window open.** ← The pairing entry appears on the iPhone only while this window is open.
+4. **iPhone Developer Mode:** On the iPhone, turn on **Settings → Privacy & Security → bottom → Developer Mode** (see 4.2).
+5. **6-digit code:** Tap **`Pair with iToriBridge`** under **Other Devices** on the iPhone and enter the **6-digit number** shown on the PC.
+6. **First connection:** The sub-iPhone is added to the list automatically. After that it connects over **USB** or the **same Wi-Fi**.
+
+> ### ⚠️ CRITICAL: Keep the PC "New Sub iPhone Pairing" window OPEN!
+> **`Pair with iToriBridge`** only appears under iPhone **Settings → Privacy & Security → Developer Mode → Other Devices** **while the PC "New Sub iPhone Pairing" window is open**.
+> If you close the PC pairing window, **`Pair with iToriBridge` disappears immediately** — re-opening the window makes it appear again.
+
+- **🎥 Watch English Pairing Video:** [pairing-guide-en.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4)
+- **Other languages:** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+
+**Step-by-step (prerequisites: iOS Developer Mode ON & same Wi-Fi or USB connected):**
+1. **Open the PC pairing window first:** In iToriBridge on Windows, click **[+ New Phone Pairing]** and **keep this window open**.
+2. **Open iPhone Settings:** On your iPhone, open **Settings** and scroll down.
+3. **Go to Developer Mode:** Tap **Privacy & Security** → scroll to the **very bottom** → tap **Developer Mode** (make sure it is **ON**).
+4. **Select your PC under Other Devices:** Under **Other Devices**, **`Pair with iToriBridge ...`** appears automatically while the PC pairing window is open. Tap it (and tap **Pair** if prompted).
+5. **Enter the 6-digit code:** A **6-digit pairing code** appears on the PC window. Type the exact 6-digit code on your iPhone.
+6. **Done!** **`iToriBridge`** moves into **Paired Devices** and your sub-iPhone is automatically added to the PC Phone Board (works over USB or same Wi-Fi).
+
 ### 4.2 Turn on Developer Mode
 
 1. Do steps 1–2 above (USB → **[+ 새 폰 페어링]**) **first**.

@@ -137,6 +137,32 @@
 
 > **開發者映像檔**：遠端控制所需的開發者映像檔由 iToriBridge **自動準備**。如果顯示正在準備，請稍等並保持副 iPhone 解鎖。
 
+#### 🎬 iPhone 詳細配對指南（影片教學）
+
+#### ✅ 從安裝到首次連線一覽（6 步驟）
+
+1. **安裝：** 用上方的下載按鈕下載 **`iToriBridge-v2.1.2.exe`** 並執行（不需安裝程序）。
+2. **登入：** 用 iToriBridge 帳戶**登入**或快速註冊。
+3. **新 iPhone 配對（保持開啟）：** 用 **USB** 連接副 iPhone，在**連線**分頁點擊 **[+ 새 폰 페어링]（新 iPhone 配對）**，並**保持視窗開啟，不要關閉。** ← 只有此視窗開啟時，iPhone 上才會顯示配對項目。
+4. **iPhone 開發者模式：** 在 iPhone 上開啟 **設定 → 隱私權與安全性 → 最底部 → 開發者模式**（見下方 4.2）。
+5. **6 位數字：** 在 iPhone 的**其他裝置**下點 **`Pair with iToriBridge`**，輸入電腦上顯示的 **6 位數字**。
+6. **首次連線：** 副 iPhone 會自動加入清單。之後可透過 **USB** 或**同一 Wi-Fi** 直接連線。
+
+> ### ⚠️ 必看提示：PC 端必須保持「新 iPhone 配對」視窗開啟！
+> iPhone 的 **設定 → 隱私權與安全性 → 開發者模式 → 其他裝置** 中的 **`Pair with iToriBridge`** 項目，**只有在 PC 端配對視窗保持開啟時才會顯示**。
+> 若關閉 PC 端的配對視窗，該連線項目會**立即消失**；重新開啟視窗即可再次出現。
+
+- **🎥 觀看繁體中文配對影片：** [pairing-guide-zh-TW.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+- **其他語言影片：** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+
+**詳細步驟（前提：已開啟 iOS 開發者模式，且連線至同一 Wi-Fi 或 USB）：**
+1. **先開啟 PC 配對視窗：** 在 Windows PC 版 iToriBridge 中點擊 **[+ 配對新手機]**，並**保持視窗開啟不要關閉**。
+2. **開啟 iPhone 設定：** 在 iPhone 上開啟 **設定** 並向下捲動。
+3. **進入開發者模式：** 點擊 **隱私權與安全性** → 捲動至**最底部** → 點擊 **開發者模式**（確認已開啟）。
+4. **在其他裝置中選擇 PC：** 保持 PC 配對視窗開啟時，**其他裝置**下會顯示 **`Pair with iToriBridge ...`**，點擊它並在彈窗中確認配對。
+5. **輸入 6 位數配對碼：** PC 視窗會顯示 **6 位數字**，請在 iPhone 上輸入相同的 6 位數代碼。
+6. **配對完成！** 裝置將加入 **已配對的裝置** 並自動新增至 PC 手機面板，之後可透過 USB 或同一 Wi-Fi 自動連線。
+
 ### 4.2 開啟開發者模式
 
 1. **先**完成上面的第 1～2 步（USB 連線 → **[+ 새 폰 페어링]**）。

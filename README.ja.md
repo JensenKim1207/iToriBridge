@@ -137,6 +137,32 @@
 
 > **デベロッパディスクイメージ**：リモート操作に必要なデベロッパディスクイメージは iToriBridge が**自動で準備**します。「準備中」と表示されたら少し待ち、サブ iPhone のロックを解除したままにしてください。
 
+#### 🎬 iPhone 詳細ペアリングガイド（動画チュートリアル）
+
+#### ✅ インストールから初回接続まで一目で（6 ステップ）
+
+1. **インストール:** 上のダウンロードボタンで **`iToriBridge-v2.1.2.exe`** をダウンロードして実行します（セットアップ不要）。
+2. **ログイン:** iToriBridge アカウントで**ログイン**するか、かんたん登録をします。
+3. **新しい iPhone のペアリング（開いたまま）:** サブ iPhone を **USB** で接続し、**接続**タブで **[+ 새 폰 페어링]（新しい iPhone のペアリング）** を押し、画面を**閉じずに開いたまま**にします。← この画面が開いている間だけ iPhone に接続項目が表示されます。
+4. **iPhone のデベロッパモード:** iPhone の **設定 → プライバシーとセキュリティ → 一番下 → デベロッパモード**をオンにします（下の 4.2）。
+5. **6 桁のコード:** iPhone の**ほかのデバイス**の下にある **`Pair with iToriBridge`** をタップし、PC に表示された **6 桁の数字**を入力します。
+6. **初回接続:** サブ iPhone がリストに自動で追加されます。以降は **USB** または**同じ Wi-Fi** ですぐ接続できます。
+
+> ### ⚠️ 必須注意：PC の「新しいiPhoneペアリング」画面を開いたままにしてください！
+> iPhone の **設定 → プライバシーとセキュリティ → デベロッパモード → その他のデバイス** に表示される **`Pair with iToriBridge`** は、**PC 側でペアリング画面が開いている間だけ**表示されます。
+> PC のペアリング画面を閉じると iPhone 側から**すぐに消えます**。再度開くと再び表示されます。
+
+- **🎥 日本語ペアリング動画を見る：** [pairing-guide-ja.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4)
+- **他言語の動画：** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+
+**詳細手順（事前準備：デベロッパモード ON・PC と同じ Wi-Fi または USB 接続）：**
+1. **PC のペアリング画面を開く：** Windows PC の iToriBridge で **[+ 新しい端末のペアリング]** をクリックし、**画面を開いたまま**にします。
+2. **iPhone の設定を開く：** iPhone で **設定** を開き、下にスクロールします。
+3. **デベロッパモードへ移動：** **プライバシーとセキュリティ** → **一番下** → **デベロッパモード** をタップします（オンになっていることを確認）。
+4. **「その他のデバイス」から選択：** PC のペアリング画面が開いていれば **その他のデバイス** に **`Pair with iToriBridge ...`** が表示されます。タップしてペアリングを進めます。
+5. **6 桁のコードを入力：** PC 画面に表示された **6 桁の番号**をそのまま iPhone に入力します。
+6. **完了！** **ペアリング済みデバイス**に追加され、PC の電話ボードに自動登録されます。以降は USB または同じ Wi-Fi で自動接続できます。
+
 ### 4.2 デベロッパモードをオンにする
 
 1. 上の 1〜2（USB 接続 → **[+ 새 폰 페어링]**）を**先に**行います。
