@@ -121,7 +121,7 @@ Compare the result with the `.sha256` file attached to the [GitHub Release](http
 Published v2.1.2 EXE SHA-256 / 공개된 v2.1.2 EXE SHA-256:
 
 ```
-bf5faf50610bf6d2bbc1f5f76f8049d0ae2d0804732fa95a5a39524c121ef4e1  iToriBridge-v2.1.2.exe
+fd278f97b5866ed9e8c8e114c686bff7f7ad07ee42440ba931755073fd5cd46e  iToriBridge-v2.1.2.exe
 ```
 
 Note: a binary you build yourself will usually have a **different** SHA-256 from the release file, because compiler versions, timestamps and paths change the bytes. This is normal. To trust your own build, review the source and compare the behaviour; to trust the download, compare its SHA-256 with the release `.sha256`.

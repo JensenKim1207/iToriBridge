@@ -22,11 +22,15 @@
 > [!NOTE]
 > ### ✨ What's new in v2.1.2
 > - **Per-phone USB / Wi-Fi badge & transport selector:** each iPhone card now displays a clear **USB** (blue) or **Wi-Fi** (green) badge and lets you choose **Auto (USB first)**, **USB only**, or **Wi-Fi only** per phone — with automatic Wi-Fi → USB switching when a cable is connected.
-> - **Per-phone Performance Mode:** choose **Performance** (max quality / 1080p), **Speed** (lowest latency / tight queue), or **Stability** (multi-phone reliability for 3–10 devices) individually per iPhone, applied live without restarting.
+> - **Per-phone Performance Mode:** choose **Performance** (1080p, highest quality), **Speed** (720p, about 0.25 s low-latency queue), or **Stability** (640p, about 18 fps on screen, 2.5 s buffer for 3–10 phones) individually per iPhone, applied live without restarting.
 > - **Select-All Batch Apply:** when 2+ phones are checked (**Select All**), clicking **Rotate** or changing **Transport / Mode** applies the same setting to all checked phones at once.
 > - **Pop-out Individual Phone Window:** double-click a tile header (or click **↗**) to open a freely resizable standalone window with **F11 Fullscreen** while the main board displays `<Shown in pop-out window>` with zero duplicate rendering.
 > - **UI & localization polish:** fixed `AdapterTailscale` and all diagnostic string keys across all 5 languages, fixed crisp white text on active blue buttons, prevented tile header/badge overlap, and pinned the bottom action bar so it never clips.
 
+> - **Battery % and charging:** each card and tile shows battery percent, plus **⚡** while charging or on external power. Checked about every 60 seconds.
+> - **WASD hold:** holding W/A/S/D, Space, or the arrow keys keeps the key pressed, including diagonal movement.
+> - **5-second stalled-video recovery:** if a streaming phone sends no video for 5 seconds, only that phone reconnects, with a longer wait if it happens again.
+> - **Reconnect:** right-click a phone card or the phone screen, then choose **Reconnect** (order: Pop-out, Reconnect, Rename, Unpair). The tile **↻** button and the pop-out toolbar also reconnect. Right-clicking the screen does not tap the iPhone. Pairing is kept.
 > [!IMPORTANT]
 > ### 🔓 100% Open Source Client (Verify & Build Yourself)
 > The complete source code of the Windows **EXE** and the iPhone **IPA** is public under the MIT License. Read every line and confirm there is **no malware, spyware or hidden data collection**, or build the apps yourself.
