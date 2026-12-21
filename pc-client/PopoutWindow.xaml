@@ -23,6 +23,7 @@
         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
           <Button x:Name="VolUpBtn" Content="+" ToolTip="Volume Up" MinWidth="28" Height="26" Padding="6,0" Margin="0,0,4,0" FontSize="13" Click="OnVolUp"/>
           <Button x:Name="VolDownBtn" Content="−" ToolTip="Volume Down" MinWidth="28" Height="26" Padding="6,0" Margin="0,0,4,0" FontSize="13" Click="OnVolDown"/>
+          <Button x:Name="ReconnectBtn" Content="⟳" MinWidth="28" Height="26" Padding="6,0" Margin="0,0,4,0" FontSize="13" Click="OnReconnect"/>
           <Button x:Name="RotateBtn" Content="↻" MinWidth="28" Height="26" Padding="6,0" Margin="0,0,6,0" FontSize="13" Click="OnRotate"/>
           <Button x:Name="FullscreenBtn" MinWidth="0" Height="26" Padding="8,0" Margin="0,0,4,0" FontSize="11" Click="OnToggleFullscreen"/>
           <Button x:Name="ReturnBtn" MinWidth="0" Height="26" Padding="8,0" FontSize="11" Style="{StaticResource AccentButton}" Click="OnReturnToBoard"/>

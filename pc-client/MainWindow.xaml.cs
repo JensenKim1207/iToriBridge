@@ -49,6 +49,8 @@ public partial class MainWindow : Window
     // ---- v2.1: Multi-Sync Control & Remote PC Viewer Mode ----
     private readonly MultiSyncController _syncCtrl = new();
     private readonly MultiSyncDispatcher _syncDispatch = new();
+    private readonly KeyboardDispatchQueue _keyDispatch = new();
+    private BatteryMonitor? _battery;
     private readonly RemoteBridgeClient _remote = new();
     private List<RemoteBridgeInfo> _remoteBridges = new();
     private bool _remoteMode;
@@ -85,6 +87,13 @@ public partial class MainWindow : Window
         _remote.PreviewVideoReady += OnPreviewVideoReady;
         IsVisibleChanged += (_, _) => Refresh();
         PreviewKeyDown += OnWindowPreviewKeyDown;
+        _battery = new BatteryMonitor(() => _phones.Select(p => new BatteryPhoneHint(p.Id, p.Name, p.Model, p.Address)).ToList());
+        _battery.Updated += () => Dispatcher.BeginInvoke(() => { _listSig = ""; Refresh(); RefreshPopoutBatteryTitles(); });
+        _battery.Start();
+        Closed += (_, _) => _battery?.Dispose();
+        PreviewKeyUp += OnWindowPreviewKeyUp;
+        Deactivated += (_, _) => ReleaseAllHeldKeys();
+        Closed += (_, _) => ReleaseAllHeldKeys();
         if (!string.IsNullOrWhiteSpace(S.PairingModel)) _tap.Model = S.PairingModel!;
         _tap.PreviewIntervalMs = Math.Clamp(S.PreviewIntervalMs, 300, 5000);
         _screenOn = S.PreviewOn;
@@ -114,6 +123,7 @@ public partial class MainWindow : Window
     {
         if (ConnectPage == null) return;
         bool connect = NavConnect.IsChecked == true || NavView.IsChecked == true;
+        if (!connect) ReleaseAllHeldKeys();
         ConnectPage.Visibility = connect ? Visibility.Visible : Visibility.Collapsed;
         SettingsPage.Visibility = NavSettings.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         GuidePage.Visibility = NavGuide.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
@@ -283,7 +293,7 @@ public partial class MainWindow : Window
         int shown = Math.Min(_phones.Count, 10);
         PhonesSummary.Text = _phones.Count == 0 ? "" : Loc.F("PhonesSummary", _phones.Count(p => p.State is PhoneState.Streaming or PhoneState.Preview), _phones.Count);
         var sig = string.Join("|", _phones.Take(10).Select(p => p.Id + ";" + p.Name + ";" + p.Model + ";" + p.Address + ";" + p.State + ";" + p.Detail + ";" + p.IsUsb + ";" + p.IsConnected + ";" + p.TransportPref + ";" + p.PerfMode + ";" + _selected))
-            + "#" + _maxDevices + "#" + _relay.Running + "#" + _remoteMode + "#" + Loc.I.Language;
+            + "#" + _maxDevices + "#" + _relay.Running + "#" + _remoteMode + "#" + Loc.I.Language + "#" + BatterySignature();
         if (sig == _listSig) return;
         _listSig = sig;
         PhoneList.Children.Clear();
@@ -322,14 +332,7 @@ public partial class MainWindow : Window
         DockPanel.SetDock(btn, Dock.Right);
         dock.Children.Add(btn);
         var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        text.Children.Add(new TextBlock { Text = p.Name, FontWeight = FontWeights.SemiBold, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis });
-        string sub = (p.Model.Length > 0 ? p.Model : "iPhone") + (p.Address.Length > 0 ? " · " + p.Address : "");
-        text.Children.Add(new TextBlock { Text = sub, Style = (Style)FindResource("Secondary"), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 1, 0, 0) });
-        var (label, color) = StateLabel(p);
-        var st = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 0) };
-        st.Children.Add(new System.Windows.Shapes.Ellipse { Width = 6, Height = 6, Fill = color, Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center });
-        var stText = new TextBlock { Text = label, FontSize = 11, Foreground = color, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = p.Detail };
-        st.Children.Add(stText);
+                var nameRow = new DockPanel();
         if (p.IsConnected)
         {
             var badge = new Border
@@ -348,8 +351,24 @@ public partial class MainWindow : Window
                 FontWeight = FontWeights.Bold,
                 VerticalAlignment = VerticalAlignment.Center,
             };
-            st.Children.Add(badge);
+            DockPanel.SetDock(badge, Dock.Right);
+            nameRow.Children.Add(badge);
         }
+        var bat = BatteryBadge(p.Id);
+        if (bat != null)
+        {
+            DockPanel.SetDock(bat, Dock.Right);
+            nameRow.Children.Add(bat);
+        }
+        nameRow.Children.Add(new TextBlock { Text = p.Name, FontWeight = FontWeights.SemiBold, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center });
+        text.Children.Add(nameRow);
+        string sub = (p.Model.Length > 0 ? p.Model : "iPhone") + (p.Address.Length > 0 ? " · " + p.Address : "");
+        text.Children.Add(new TextBlock { Text = sub, Style = (Style)FindResource("Secondary"), FontSize = 11, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 1, 0, 0) });
+        var (label, color) = StateLabel(p);
+        var st = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2, 0, 0) };
+        st.Children.Add(new System.Windows.Shapes.Ellipse { Width = 6, Height = 6, Fill = color, Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center });
+        var stText = new TextBlock { Text = label, FontSize = 11, Foreground = color, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = p.Detail };
+        st.Children.Add(stText);
         text.Children.Add(st);
         dock.Children.Add(text);
         outer.Children.Add(dock);
@@ -424,7 +443,10 @@ public partial class MainWindow : Window
             _sync.Kick();
             Refresh();
         };
+        var reconnect = new MenuItem { Header = Loc.T("ReconnectMenu") };
+        reconnect.Click += (_, _) => ReconnectPhone(p.Id);
         menu.Items.Add(popoutItem);
+        menu.Items.Add(reconnect);
         menu.Items.Add(rename);
         menu.Items.Add(unpair);
         row.ContextMenu = menu;
@@ -512,7 +534,9 @@ public partial class MainWindow : Window
     }
 
     private bool SendTouchDirect(string id, int phase, int x, int y) => _remoteMode ? _remote.SendTouch(id, phase, x, y) : _tap.SendTouch(id, phase, x, y);
-    private bool SendKeyUsageDirect(string id, ushort usage, byte mods) => _remoteMode ? _remote.SendKeyUsage(id, usage, mods) : _tap.SendKeyUsage(id, usage, mods);
+    private bool SendKeyUsageDirect(string id, ushort usage, byte mods) => SendKeyPhaseDirect(id, 4, usage, mods);
+    private bool SendKeyPhaseDirect(string id, uint phase, ushort usage, byte mods) => _remoteMode ? _remote.SendKeyPhase(id, phase, usage, mods) : _tap.SendKeyPhase(id, phase, usage, mods);
+    private readonly HeldKeyTracker _heldKeys = new();
     private void SendKeyboardDirect(string id, string text) { if (_remoteMode) _remote.SendKeyboard(id, text); else _tap.SendKeyboard(id, text); }
     private bool SendHardwareButtonDirect(string id, string button) => _remoteMode ? _remote.SendHardwareButton(id, button) : _tap.SendHardwareButton(id, button);
     private void SendWheelDirect(string id, int delta, int rot) { if (_remoteMode) _remote.SendWheel(id, delta, rot); else _tap.SendWheel(id, delta, rot); }
@@ -537,13 +561,148 @@ public partial class MainWindow : Window
                 (m & System.Windows.Input.ModifierKeys.Shift) != 0, (m & System.Windows.Input.ModifierKeys.Alt) != 0, out var usage, out var mods)) return;
         var sel = SelectedInfo();
         if (sel == null || !sel.Allowed) return;
-        if (!e.IsRepeat || !Core.PhoneKeyMap.SuppressRepeat(usage, mods))
-        {
-            var targets = ResolveActionTargets(sel.Id);
-            if (targets.Count == 1 && !_remoteMode) _tap.SendKeyUsage(sel.Id, usage, mods);
-            else _syncDispatch.Broadcast(targets, id => SendKeyUsageDirect(id, usage, mods));
-        }
+        HandlePhysicalKeyDown(sel.Id, usage, mods, e.IsRepeat);
         e.Handled = true;
+    }
+
+    private void OnWindowPreviewKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        var key = e.Key == System.Windows.Input.Key.ImeProcessed ? e.ImeProcessedKey : e.Key;
+        if (key == System.Windows.Input.Key.System) key = e.SystemKey;
+        ushort usage = Core.PhoneKeyMap.UsageOf((int)key);
+        if (Core.PhoneKeyMap.IsLanguageKey((int)key)) usage = Core.PhoneKeyMap.HidSpace;
+        if (usage == 0) return;
+        if (ReleaseHeldKey(usage)) e.Handled = true;
+    }
+
+    /// <summary>Pop-out windows send keys to the phone shown in that window, not to the board selection.</summary>
+    private void ForwardPhysicalKey(string deviceId, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Handled) return;
+        var focused = System.Windows.Input.Keyboard.FocusedElement;
+        if (focused is System.Windows.Controls.Primitives.TextBoxBase or System.Windows.Controls.PasswordBox or System.Windows.Controls.ComboBox) return;
+        if (!IsControlActive || deviceId.Length == 0) return;
+        var key = e.Key == System.Windows.Input.Key.ImeProcessed ? e.ImeProcessedKey : e.Key;
+        if (key == System.Windows.Input.Key.System) key = e.SystemKey;
+        var m = System.Windows.Input.Keyboard.Modifiers;
+        if (!Core.PhoneKeyMap.MapPhysical((int)key, (m & System.Windows.Input.ModifierKeys.Control) != 0,
+                (m & System.Windows.Input.ModifierKeys.Shift) != 0, (m & System.Windows.Input.ModifierKeys.Alt) != 0, out var usage, out var mods)) return;
+        HandlePhysicalKeyDown(deviceId, usage, mods, e.IsRepeat);
+        e.Handled = true;
+    }
+
+    private void HandlePhysicalKeyDown(string sourceId, ushort usage, byte mods, bool isRepeat)
+    {
+        bool tapOnly = (usage == Core.PhoneKeyMap.HidSpace && mods == Core.PhoneKeyMap.LeftCtrl) || (mods & Core.PhoneKeyMap.LeftGui) != 0;
+        if (tapOnly)
+        {
+            if (!isRepeat) DispatchKeyUsage(sourceId, usage, mods, false);
+            return;
+        }
+        if (isRepeat || _heldKeys.IsHeld(usage)) return;
+        var targets = ResolveActionTargets(sourceId);
+        if (targets.Count == 0) targets = new[] { sourceId };
+        var accepted = _heldKeys.Press(usage, mods, targets);
+        if (accepted == null) return;
+        foreach (var id in accepted)
+            _keyDispatch.PostOrdered(id, () => SendKeyPhaseDirect(id, 1, usage, mods));
+    }
+
+    private bool ReleaseHeldKey(ushort usage)
+    {
+        var held = _heldKeys.Release(usage);
+        if (held == null) return false;
+        var (mods, targets) = held.Value;
+        foreach (var id in targets)
+            _keyDispatch.PostOrdered(id, () => SendKeyPhaseDirect(id, 2, usage, mods));
+        return true;
+    }
+
+    internal void ReleaseAllHeldKeys()
+    {
+        var all = _heldKeys.ReleaseAll();
+        var phones = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in all)
+        {
+            foreach (var id in item.Targets)
+            {
+                phones.Add(id);
+                var usage = item.Usage;
+                var mods = item.Mods;
+                _keyDispatch.PostOrdered(id, () => SendKeyPhaseDirect(id, 2, usage, mods));
+            }
+        }
+        foreach (var id in phones)
+            _keyDispatch.PostOrdered(id, () => SendKeyPhaseDirect(id, 3, 0, 0));
+    }
+
+
+    /// <summary>Queues keyboard taps off the UI thread. Used by the main window and by pop-out windows.</summary>
+    internal void DispatchKeyUsage(string sourceId, ushort usage, byte mods, bool isRepeat)
+    {
+        var targets = ResolveActionTargets(sourceId);
+        if (targets.Count == 0) targets = new[] { sourceId };
+        foreach (var id in targets)
+            _keyDispatch.Post(id, usage, mods, isRepeat, (target, u, m) => SendKeyUsageDirect(target, u, m));
+    }
+
+    internal void DispatchKeyboardText(string sourceId, string text)
+    {
+        var targets = ResolveActionTargets(sourceId);
+        foreach (var id in targets)
+            _keyDispatch.Post(id, 0xFFFF, 0, false, (target, _, _) => SendKeyboardDirect(target, text));
+    }
+
+
+    private void RefreshPopoutBatteryTitles()
+    {
+        foreach (var kv in _popouts)
+        {
+            var info = _phones.FirstOrDefault(p => p.Id == kv.Key);
+            string name = info != null ? (info.Index + ". " + info.Name) : kv.Key;
+            kv.Value.UpdateTitle(name + BatterySuffix(kv.Key));
+        }
+    }
+
+    private string BatterySignature()
+    {
+        if (_battery == null) return "";
+        return string.Join(",", _phones.Select(p =>
+        {
+            var b = _battery.Get(p.Id);
+            return b == null ? "" : p.Id + ":" + b.Percent + ":" + b.IsCharging + ":" + b.ExternalConnected;
+        }));
+    }
+
+    private string BatterySuffix(string id)
+    {
+        var b = _battery?.Get(id);
+        return b == null ? "" : " · " + BatteryMonitor.FormatBadge(b);
+    }
+
+    private Border? BatteryBadge(string id)
+    {
+        var b = _battery?.Get(id);
+        if (b == null) return null;
+        bool charging = b.IsCharging || b.ExternalConnected;
+        var bg = charging ? Rgb(0x15, 0x80, 0x3D) : (b.Percent <= 20 ? Rgb(0xDC, 0x26, 0x26) : Rgb(0x4B, 0x55, 0x63));
+        var badge = new Border
+        {
+            Background = bg,
+            CornerRadius = new CornerRadius(4),
+            Padding = new Thickness(5, 1, 5, 1),
+            Margin = new Thickness(4, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = Loc.F(charging ? "BatteryChargingTip" : "BatteryLevelTip", b.Percent),
+        };
+        badge.Child = new TextBlock
+        {
+            Text = BatteryMonitor.FormatBadge(b),
+            Foreground = Brushes.White,
+            FontSize = 10,
+            FontWeight = FontWeights.Bold,
+        };
+        return badge;
     }
 
     private void WireTile(PhoneTile t)
@@ -560,15 +719,13 @@ public partial class MainWindow : Window
         {
             if (tile.DeviceId.Length == 0 || !IsControlActive) return;
             var targets = ResolveActionTargets(tile.DeviceId);
-            if (targets.Count == 1) SendKeyboardDirect(targets[0], text);
-            else _syncDispatch.Broadcast(targets, id => SendKeyboardDirect(id, text));
+            DispatchKeyboardText(tile.DeviceId, text);
         };
         t.KeyUsage += (tile, usage, mods) =>
         {
             if (tile.DeviceId.Length == 0 || !IsControlActive) return;
             var targets = ResolveActionTargets(tile.DeviceId);
-            if (targets.Count == 1) SendKeyUsageDirect(targets[0], usage, mods);
-            else _syncDispatch.Broadcast(targets, id => SendKeyUsageDirect(id, usage, mods));
+            DispatchKeyUsage(tile.DeviceId, usage, mods, false);
         };
         t.Wheel += (tile, delta) =>
         {
@@ -583,6 +740,19 @@ public partial class MainWindow : Window
             _syncCtrl.SetChecked(tile.DeviceId, on);
             Refresh();
         };
+        // v2.1.2 fix: header double-click, the ↗ button, and the placeholder buttons all raise these events.
+        // They were never subscribed, so only the phone-card right-click menu opened a pop-out window.
+        t.PopoutRequested += tile => { if (!string.IsNullOrEmpty(tile.DeviceId)) OpenPopout(tile.DeviceId); };
+        t.ReconnectRequested += tile => { if (!string.IsNullOrEmpty(tile.DeviceId)) ReconnectPhone(tile.DeviceId); };
+        t.ScreenContextMenuRequested += tile =>
+        {
+            if (string.IsNullOrEmpty(tile.DeviceId)) return;
+            var menu = BuildPhoneMenu(tile.DeviceId);
+            menu.PlacementTarget = tile;
+            menu.IsOpen = true;
+        };
+        t.PopoutFocusRequested += tile => { if (!string.IsNullOrEmpty(tile.DeviceId)) FocusPopout(tile.DeviceId); };
+        t.PopoutReturnRequested += tile => { if (!string.IsNullOrEmpty(tile.DeviceId)) ClosePopout(tile.DeviceId); };
     }
 
     private static void SetDevice(PhoneTile t, string id)
@@ -701,7 +871,7 @@ public partial class MainWindow : Window
                 bool popped = _popoutTracker.IsPoppedOut(p.Id);
                 t.SetPoppedOut(popped);
                 var (label, _) = StateLabel(p);
-                t.SetLabel(p.Index + ". " + p.Name + " · " + label);
+                t.SetLabel(p.Index + ". " + p.Name + " · " + label + BatterySuffix(p.Id));
                 if (!popped)
                 {
                     _frames.TryGetValue(p.Id, out var f);
@@ -932,6 +1102,44 @@ public partial class MainWindow : Window
     }
 
     // ---------- v2.1.2: Pop-out Individual Phone Windows ----------
+    private void ReconnectPhone(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id) || _remoteMode) return;
+        _tap.ReconnectPhone(id);
+    }
+
+    private ContextMenu BuildPhoneMenu(string id)
+    {
+        var menu = new ContextMenu();
+        var popoutItem = new MenuItem { Header = Loc.T("PopoutMenu") };
+        popoutItem.Click += (_, _) => OpenPopout(id);
+        var reconnect = new MenuItem { Header = Loc.T("ReconnectMenu") };
+        reconnect.Click += (_, _) => ReconnectPhone(id);
+        menu.Items.Add(popoutItem);
+        menu.Items.Add(reconnect);
+        var info = _phones.FirstOrDefault(p => p.Id == id);
+        if (info != null)
+        {
+            var rename = new MenuItem { Header = Loc.T("RenameMenu") };
+            rename.Click += (_, _) => RenamePhone(info);
+            var unpair = new MenuItem { Header = Loc.T("UnpairMenu") };
+            unpair.Click += (_, _) =>
+            {
+                if (MessageBox.Show(this, Loc.F("UnpairConfirm", info.Name), "iToriBridge", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                ClosePopout(info.Id);
+                _tap.Unpair(info.Id);
+                _frames.Remove(info.Id);
+                _videoSlots.TryRemove(info.Id, out _);
+                if (_selected == info.Id) _selected = null;
+                _sync.Kick();
+                Refresh();
+            };
+            menu.Items.Add(rename);
+            menu.Items.Add(unpair);
+        }
+        return menu;
+    }
+
     private void OpenPopout(string id)
     {
         if (string.IsNullOrWhiteSpace(id)) return;
@@ -950,13 +1158,25 @@ public partial class MainWindow : Window
         if (_frames.TryGetValue(id, out var f)) tile.SetFrame(f);
 
         var pw = new PopoutWindow(id, name, tile);
+        pw.UpdateTitle(name + BatterySuffix(id));
         pw.HardwareButtonClicked += (devId, btn) => SendHardwareButtonDirect(devId, btn);
+        pw.ReconnectClicked += devId => ReconnectPhone(devId);
         pw.RotateClicked += devId =>
         {
             int next = Core.ScreenRotation.NextManualDegrees(ManualRotationOf(devId));
             ApplyRotationToTargets(new[] { devId }, next);
             UpdateRotateLabel();
         };
+        pw.ForwardKey += e => ForwardPhysicalKey(pw.DeviceId, e);
+        pw.ForwardKeyUp += e =>
+        {
+            var key = e.Key == System.Windows.Input.Key.ImeProcessed ? e.ImeProcessedKey : e.Key;
+            if (key == System.Windows.Input.Key.System) key = e.SystemKey;
+            ushort usage = Core.PhoneKeyMap.UsageOf((int)key);
+            if (Core.PhoneKeyMap.IsLanguageKey((int)key)) usage = Core.PhoneKeyMap.HidSpace;
+            if (usage != 0 && ReleaseHeldKey(usage)) e.Handled = true;
+        };
+        pw.ReleaseHeldKeys += ReleaseAllHeldKeys;
         pw.Closed += (_, _) =>
         {
             _popouts.Remove(id);

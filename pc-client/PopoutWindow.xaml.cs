@@ -13,6 +13,10 @@ public partial class PopoutWindow : Window
     public event Action<string, string>? HardwareButtonClicked;
     public event Action<string>? RotateClicked;
     public event Action<string>? ReturnRequested;
+    public event Action<string>? ReconnectClicked;
+    public event Action<KeyEventArgs>? ForwardKey;
+    public event Action<KeyEventArgs>? ForwardKeyUp;
+    public event Action? ReleaseHeldKeys;
 
     private bool _fullscreen;
     private WindowStyle _savedStyle = WindowStyle.SingleBorderWindow;
@@ -29,6 +33,9 @@ public partial class PopoutWindow : Window
         UpdateTitle(phoneName);
         RefreshLanguage();
         PreviewKeyDown += OnPopoutKeyDown;
+        PreviewKeyUp += OnPopoutKeyUp;
+        Deactivated += (_, _) => ReleaseHeldKeys?.Invoke();
+        Closed += (_, _) => ReleaseHeldKeys?.Invoke();
     }
 
     public void UpdateTitle(string phoneName)
@@ -42,6 +49,7 @@ public partial class PopoutWindow : Window
         VolUpBtn.ToolTip = Loc.T("VolUp");
         VolDownBtn.ToolTip = Loc.T("VolDown");
         RotateBtn.ToolTip = Loc.T("RotateLandscape");
+        ReconnectBtn.ToolTip = Loc.T("ReconnectTip");
         FullscreenBtn.Content = Loc.T(_fullscreen ? "PopoutExitFullscreen" : "PopoutFullscreen");
         ReturnBtn.Content = Loc.T("PopoutReturn");
         Tile.RefreshLanguage();
@@ -61,6 +69,16 @@ public partial class PopoutWindow : Window
             SetFullscreen(false);
             e.Handled = true;
         }
+        else
+        {
+            ForwardKey?.Invoke(e);
+        }
+    }
+
+    private void OnPopoutKeyUp(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.F11 || e.Key == Key.Escape) return;
+        ForwardKeyUp?.Invoke(e);
     }
 
     public void ToggleFullscreen() => SetFullscreen(!_fullscreen);
@@ -98,6 +116,7 @@ public partial class PopoutWindow : Window
 
     private void OnVolUp(object sender, RoutedEventArgs e) => HardwareButtonClicked?.Invoke(DeviceId, "volUp");
     private void OnVolDown(object sender, RoutedEventArgs e) => HardwareButtonClicked?.Invoke(DeviceId, "volDown");
+    private void OnReconnect(object sender, RoutedEventArgs e) => ReconnectClicked?.Invoke(DeviceId);
     private void OnRotate(object sender, RoutedEventArgs e) => RotateClicked?.Invoke(DeviceId);
     private void OnToggleFullscreen(object sender, RoutedEventArgs e) => ToggleFullscreen();
     private void OnReturnToBoard(object sender, RoutedEventArgs e)

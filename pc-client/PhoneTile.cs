@@ -21,6 +21,8 @@ public sealed class PhoneTile : Border
     private readonly CheckBox _syncCheck = new() { Foreground = Brushes.White, Focusable = false, VerticalContentAlignment = VerticalAlignment.Center, Cursor = Cursors.Hand };
     private readonly Border _syncBack = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(7, 3, 8, 3), Cursor = Cursors.Hand };
     private readonly Border _popoutBtn = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(7, 3, 7, 3), Cursor = Cursors.Hand, ToolTip = Core.Loc.T("PopoutButtonTip") };
+    private readonly Border _reconnectBtn = new() { Background = new SolidColorBrush(Color.FromArgb(0xD9, 0x11, 0x18, 0x27)), BorderBrush = new SolidColorBrush(Color.FromArgb(0x88, 0xFF, 0xFF, 0xFF)), BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(10), VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(7, 3, 7, 3), Margin = new Thickness(0, 0, 4, 0), Cursor = Cursors.Hand, ToolTip = Core.Loc.T("ReconnectTip") };
+    private readonly TextBlock _reconnectIcon = new() { Text = "↻", Foreground = Brushes.White, FontSize = 12, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _popoutIcon = new() { Text = "↗", Foreground = Brushes.White, FontSize = 11, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
     private readonly TextBlock _overlay = new() { Foreground = new SolidColorBrush(Color.FromRgb(0xC8, 0xC8, 0xC8)), FontSize = 13, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16) };
     private readonly StackPanel _popoutOverlay = new() { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Collapsed, Margin = new Thickness(12) };
@@ -56,6 +58,8 @@ public sealed class PhoneTile : Border
     /// <summary>(tile, isChecked) fired when the user toggles the Multi-Sync checkbox on this tile.</summary>
     public event Action<PhoneTile, bool>? SyncToggled;
     public event Action<PhoneTile>? PopoutRequested;
+    public event Action<PhoneTile>? ReconnectRequested;
+    public event Action<PhoneTile>? ScreenContextMenuRequested;
     public event Action<PhoneTile>? PopoutFocusRequested;
     public event Action<PhoneTile>? PopoutReturnRequested;
 
@@ -97,9 +101,14 @@ public sealed class PhoneTile : Border
         topBar.Children.Add(_labelBack);
 
         var rightPills = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-        _syncCheck.Content = _syncLabel;
+        _syncCheck.Content = null;
+        _syncCheck.ToolTip = Core.Loc.T("TileSync");
+        _syncBack.ToolTip = Core.Loc.T("TileSync");
+        _syncBack.Padding = new Thickness(6, 3, 4, 3);
         _syncBack.Child = _syncCheck;
         rightPills.Children.Add(_syncBack);
+        _reconnectBtn.Child = _reconnectIcon;
+        rightPills.Children.Add(_reconnectBtn);
         _popoutBtn.Child = _popoutIcon;
         rightPills.Children.Add(_popoutBtn);
         Grid.SetColumn(rightPills, 1);
@@ -110,16 +119,29 @@ public sealed class PhoneTile : Border
         _labelBack.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
         _syncBack.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
         _popoutBtn.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
+        _reconnectBtn.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
         if (compact) MinHeight = 120;
 
         _syncCheck.Checked += (_, _) => { if (!_settingSync) SyncToggled?.Invoke(this, true); };
         _syncCheck.Unchecked += (_, _) => { if (!_settingSync) SyncToggled?.Invoke(this, false); };
         _syncBack.MouseLeftButtonDown += (_, e) => { e.Handled = true; };
-        _popoutBtn.MouseLeftButtonDown += (_, e) => { e.Handled = true; PopoutRequested?.Invoke(this); };
+        _popoutBtn.MouseLeftButtonDown += (_, e) => { e.Handled = true; };
+        _reconnectBtn.MouseLeftButtonDown += (_, e) => { e.Handled = true; };
+        _reconnectBtn.MouseLeftButtonUp += (_, e) => { e.Handled = true; ReconnectRequested?.Invoke(this); };
+        PreviewMouseRightButtonUp += (_, e) =>
+        {
+            ScreenContextMenuRequested?.Invoke(this);
+            e.Handled = true;
+        };
+        _popoutBtn.MouseLeftButtonUp += (_, e) => { e.Handled = true; PopoutRequested?.Invoke(this); };
         _labelBack.MouseLeftButtonDown += (_, e) =>
         {
             e.Handled = true;
             Picked?.Invoke(this);
+        };
+        _labelBack.MouseLeftButtonUp += (_, e) =>
+        {
+            e.Handled = true;
             if (e.ClickCount >= 2) PopoutRequested?.Invoke(this);
         };
         _popoutFocusBtn.Click += (_, _) => PopoutFocusRequested?.Invoke(this);
@@ -229,7 +251,8 @@ public sealed class PhoneTile : Border
     public void SetLabel(string text) => _label.Text = text;
     public void RefreshLanguage()
     {
-        _syncLabel.Text = Core.Loc.T("TileSync");
+        _syncCheck.ToolTip = Core.Loc.T("TileSync");
+        _syncBack.ToolTip = Core.Loc.T("TileSync");
         _popoutBtn.ToolTip = Core.Loc.T("PopoutButtonTip");
         _popoutText.Text = Core.Loc.T("PopoutPlaceholder");
         _popoutFocusBtn.Content = Core.Loc.T("PopoutFocus");
