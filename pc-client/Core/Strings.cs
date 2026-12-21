@@ -326,7 +326,11 @@ public static class Strings
         ["CheckNotFound"] = new[] { "Sub-iPhone not found on USB or Wi-Fi", "USB/와이파이에서 서브 아이폰을 찾지 못함", "USBまたはWi-FiでサブiPhoneが見つかりません", "未在 USB 或 Wi-Fi 中找到副 iPhone", "未在 USB 或 Wi-Fi 中找到副 iPhone" },
 
         // v2.1.2: Per-phone USB/Wi-Fi badge, transport preference & performance mode
+        ["ReconnectMenu"] = new[] { "Reconnect", "재연결", "再接続", "重新连接", "重新連接" },
+        ["ReconnectTip"] = new[] { "Reconnect this phone", "이 폰 다시 연결", "この端末を再接続", "重新连接这台手机", "重新連接這支手機" },
         ["BadgeUsb"] = new[] { "USB", "USB", "USB", "USB", "USB" },
+        ["BatteryChargingTip"] = new[] { "Battery {0}% · charging", "배터리 {0}% · 충전 중", "バッテリー {0}% · 充電中", "电池 {0}% · 正在充电", "電池 {0}% · 充電中" },
+        ["BatteryLevelTip"] = new[] { "Battery {0}%", "배터리 {0}%", "バッテリー {0}%", "电池 {0}%", "電池 {0}%" },
         ["BadgeWifi"] = new[] { "Wi-Fi", "Wi-Fi", "Wi-Fi", "Wi-Fi", "Wi-Fi" },
         ["TransportAuto"] = new[] { "Auto (USB first)", "자동 (USB 우선)", "自動 (USB優先)", "自动 (USB优先)", "自動 (USB優先)" },
         ["TransportUsbOnly"] = new[] { "USB only", "USB 전용", "USB専用", "仅 USB", "僅 USB" },
@@ -337,6 +341,7 @@ public static class Strings
         ["TransportTip"] = new[] { "Connection transport for this iPhone (USB / Wi-Fi)", "이 아이폰의 연결 방식 선택 (USB / Wi-Fi)", "このiPhoneの接続方式を選択 (USB / Wi-Fi)", "选择此 iPhone 的连接方式（USB / Wi-Fi）", "選擇此 iPhone 的連線方式（USB / Wi-Fi）" },
         ["ModeTip"] = new[] { "Performance: max quality · Speed: lowest latency · Stability: multi-phone reliability", "성능: 최고 화질 · 속도: 터치 반응 최우선 · 안정성: 다대 동시 연결 끊김 방지", "画質優先: 高画質 · 速度優先: 低遅延 · 安定: 複数台接続の安定性重視", "性能：最高画质 · 速度：最低延迟 · 稳定：多台同时连接防断流", "效能：最高畫質 · 速度：最低延遲 · 穩定：多台同時連線防斷流" },
         ["DetailWaitingUsb"] = new[] { "Waiting for USB connection...", "USB 연결 대기 중...", "USB接続を待機中...", "等待 USB 连接...", "等待 USB 連線..." },
+        ["DetailUsbNoNetwork"] = new[] { "USB is plugged in, but the iPhone USB network (Apple Mobile Device Ethernet) is not available on this PC.", "USB는 꽂혀 있지만 이 PC에 아이폰 USB 네트워크(Apple Mobile Device Ethernet)가 없습니다.", "USB接続されていますが、このPCではiPhoneのUSBネットワーク（Apple Mobile Device Ethernet）が利用できません。", "USB 已连接，但这台电脑上没有可用的 iPhone USB 网络（Apple Mobile Device Ethernet）。", "USB 已連接，但這台電腦上沒有可用的 iPhone USB 網路（Apple Mobile Device Ethernet）。" },
         ["DetailWaitingWifi"] = new[] { "Waiting for Wi-Fi connection...", "Wi-Fi 연결 대기 중...", "Wi-Fi接続を待機中...", "等待 Wi-Fi 连接...", "等待 Wi-Fi 連線..." },
         ["DetailSwitchingTransport"] = new[] { "Switching connection...", "연결 방식 전환 중...", "接続方式を切替中...", "正在切换连接方式...", "正在切換連線方式..." },
 

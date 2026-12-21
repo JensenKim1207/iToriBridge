@@ -202,6 +202,14 @@ public sealed class RemoteBridgeClient : IDisposable
         return s?.EnqueueCommand(Itb3.EncodeJsonFrame(Itb3.Keyboard, new Itb3.KeyboardCommand { Usage = usage, Mods = mods })) ?? false;
     }
 
+    public bool SendKeyPhase(string id, uint phase, ushort usage, byte mods)
+    {
+        if (phase != 3 && usage == 0) return false;
+        RemoteDeviceSession? s;
+        lock (_lock) _sessions.TryGetValue(id, out s);
+        return s?.EnqueueCommand(Itb3.EncodeJsonFrame(Itb3.Keyboard, new Itb3.KeyboardCommand { Usage = usage, Mods = mods, Phase = phase })) ?? false;
+    }
+
     public bool SendWheel(string id, int delta, int rotationDegrees)
     {
         if (delta == 0) return false;

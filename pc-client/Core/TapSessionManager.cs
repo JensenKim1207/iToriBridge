@@ -370,6 +370,7 @@ public sealed class TapSessionManager : IDisposable
     public void RequestScreenshot(string id) => Link(id)?.KickScreenshot();
     public bool CopyPreviewFrame(string id, Action<byte[], int, int, int> copy) => Link(id)?.CopyPreviewFrame(copy) ?? false;
     public void Resync(string id, string reason) => Link(id)?.Resync(reason);
+    public void ReconnectPhone(string id) => Link(id)?.ReconnectNow();
 
     /// <summary>
     /// fix13: a main-iPhone viewer is about to touch this phone (viewer attached, or sent a touch/tap/swipe).
@@ -566,12 +567,15 @@ public sealed class TapSessionManager : IDisposable
         return n;
     }
 
-    public bool SendKeyUsage(string id, ushort usage, byte mods = 0)
+    public bool SendKeyUsage(string id, ushort usage, byte mods = 0) => SendKeyPhase(id, KeyTap, usage, mods);
+
+    /// <summary>Sends one keyboard phase: KeyDown=1, KeyUp=2, KeyCancelAll=3, KeyTap=4. KeyDown stays held until KeyUp.</summary>
+    public bool SendKeyPhase(string id, uint phase, ushort usage, byte mods = 0)
     {
         var l = Link(id);
-        l?.NoteKeyboardInput();
-        bool ok = l?.Control?.Key(KeyTap, usage, mods) ?? false;
-        if (!ok) NoteInputFailure(l, id, $"key 0x{usage:X2}+0x{mods:X2}");
+        if (phase != KeyCancelAll) l?.NoteKeyboardInput();
+        bool ok = l?.Control?.Key(phase, phase == KeyCancelAll ? (ushort)0 : usage, phase == KeyCancelAll ? (byte)0 : mods) ?? false;
+        if (!ok) NoteInputFailure(l, id, $"key phase {phase} 0x{usage:X2}+0x{mods:X2}");
         return ok;
     }
 

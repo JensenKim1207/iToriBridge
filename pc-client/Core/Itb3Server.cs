@@ -205,7 +205,8 @@ public sealed class Itb3Server
                 case Itb3.Keyboard:
                 {
                     var k = Parse<Itb3.KeyboardCommand>(payload);
-                    if (k?.Usage is ushort usage && usage != 0) _tap.SendKeyUsage(id, usage, k.Mods ?? 0);
+                    if (k?.Phase == 3) _tap.SendKeyPhase(id, 3, 0, 0);
+                    else if (k?.Usage is ushort usage && usage != 0) _tap.SendKeyPhase(id, k.Phase is 1 or 2 or 4 ? k.Phase.Value : 4, usage, k.Mods ?? 0);
                     else if (!string.IsNullOrEmpty(k?.Text)) _tap.SendKeyboard(id, k.Text.Length > 512 ? k.Text[..512] : k.Text);
                     break;
                 }

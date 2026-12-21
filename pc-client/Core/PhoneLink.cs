@@ -41,8 +41,12 @@ internal sealed class PhoneLink
     private readonly List<byte[]> _gop = new();
     private long _gopBytes;
     private bool _gopValid;
+    /// <summary>True after this live session has delivered an IDR. Until then a preview keyframe request must not cancel the session that is about to produce that IDR.</summary>
+    private bool _syncSeenThisSession;
     private byte[]? _still;
     private DateTime? _lastFrameAt;
+    private long _lastHevcTick;
+    private readonly VideoStallWatchdog _stallWatch = new();
     // The sub-iPhone encoder sends an IDR only when the stream starts (measured on Tori: idr=0 for minutes afterwards),
     // so a late viewer can decode only from a replay of the GOP since that IDR. Keep it while a replay is still cheap on
     // LTE; past that, restart the stream (Resync) to get a fresh IDR instead of flooding the viewer.
@@ -116,7 +120,7 @@ internal sealed class PhoneLink
             if (_hevc && (!prev.IsActive || prev.NeedsSync))
                 needResync = prev.Activate(_gopValid ? _gop : null);
         }
-        if (needResync) Resync("pc preview needs keyframe");
+        if (needResync) RequestPreviewKeyframe();
     }
 
     public void Start(CancellationToken parent)
@@ -126,6 +130,7 @@ internal sealed class PhoneLink
         _ = Task.Run(() => ConnectLoopAsync(ct));
         _ = Task.Run(() => ScreenshotLoopAsync(ct));
         _ = Task.Run(() => StatsLoopAsync(ct));
+        _ = Task.Run(() => StallLoopAsync(ct));
     }
 
     public void Stop()
@@ -244,7 +249,7 @@ internal sealed class PhoneLink
                 var pref = _m.GetPhonePrefs(Id).Transport;
                 string waitMsg = pref switch
                 {
-                    PhoneTransportPref.UsbOnly => Loc.T("DetailWaitingUsb"),
+                    PhoneTransportPref.UsbOnly => AppleUsbNet.Find().Count == 0 ? Loc.T("DetailUsbNoNetwork") : Loc.T("DetailWaitingUsb"),
                     PhoneTransportPref.WifiOnly => Loc.T("DetailWaitingWifi"),
                     _ => Loc.T("DetailSearchingHint"),
                 };
@@ -265,7 +270,7 @@ internal sealed class PhoneLink
             try
             {
                 s = CreateControl(t, reached);
-                lock (_state) _live = s;
+                lock (_state) { _live = s; _syncSeenThisSession = false; _lastHevcTick = Environment.TickCount64; }
                 s.Start();
             }
             catch (Exception ex)
@@ -306,14 +311,38 @@ internal sealed class PhoneLink
         }
     }
 
+    /// <summary>
+    /// Preview lost sync. Restart only if this session already produced an IDR and later lost it.
+    /// A session that has not delivered its startup IDR yet is left alone: cancelling it restarts the stream,
+    /// which again has no IDR, and the preview asks again — the reconnect/shake loop seen when keyboard taps stall video.
+    /// </summary>
+    private void RequestPreviewKeyframe()
+    {
+        lock (_state)
+        {
+            if (!_syncSeenThisSession) return;
+            if (State != PhoneState.Streaming) return;
+        }
+        Resync("pc preview needs keyframe");
+    }
+
     /// <summary>Restarts the live stream to get a fresh IDR (the only way this engine yields one). Rate-limited; safe from any thread.</summary>
     public void Resync(string reason) => Resync(reason, deferred: false);
+
+    /// <summary>User asked to reconnect this phone. Restarts the live session if one is open; otherwise wakes the connect loop. Pairing is kept.</summary>
+    public void ReconnectNow()
+    {
+        EngineSession? live;
+        lock (_state) live = _live;
+        if (live != null) Resync("manual reconnect");
+        else StatsNote("manual reconnect: no live session, connect loop will retry");
+    }
 
     private void Resync(string reason, bool deferred)
     {
         var now = Environment.TickCount64;
         long since = now - Interlocked.Read(ref _lastResyncAt);
-        int minResyncMs = _profile.ResyncMinIntervalMs;
+        int minResyncMs = reason.StartsWith("manual reconnect", StringComparison.Ordinal) ? 0 : _profile.ResyncMinIntervalMs;
         if (since < minResyncMs)
         {
             // Rate-limited. A viewer waiting for an IDR must not be forgotten: retry once the window ends.
@@ -444,8 +473,10 @@ internal sealed class PhoneLink
                         if (_gop.Count > GopMaxFrames || _gopBytes > GopMaxBytes) { _gop.Clear(); _gopBytes = 0; _gopValid = false; }
                     }
                     _lastFrameAt = DateTime.Now;
+                    _lastHevcTick = Environment.TickCount64;
+                    _stallWatch.NoteFrame();
                     _stHevc++; _stHevcBytes += annexB.Length; if (annexB.Length > _stMaxAu) _stMaxAu = annexB.Length;
-                    if (sync) { _stSync++; _lastSyncAt = DateTime.Now; }
+                    if (sync) { _stSync++; _lastSyncAt = DateTime.Now; _syncSeenThisSession = true; }
                     foreach (var s in _sinks) { try { s.Post(Itb3.HevcAccessUnit, annexB, sync); } catch { } }
                     if (_preview != null)
                     {
@@ -462,7 +493,7 @@ internal sealed class PhoneLink
                         }
                     }
                 }
-                if (needPreviewResync) Resync("pc preview needs keyframe");
+                if (needPreviewResync) RequestPreviewKeyframe();
                 var g = au->Geometry;
                 if (g.PixelWidth > 0) Geometry(g.PixelWidth, g.PixelHeight, g.Orientation);
                 break;
@@ -604,6 +635,24 @@ internal sealed class PhoneLink
     }
     internal static readonly object LogLock = new();
     public static string StatsPath => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "iToriBridge", "stream_stats.log");
+
+    private async Task StallLoopAsync(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            if (!await Delay(1000, ct)) return;
+            try
+            {
+                bool streaming, hevc;
+                long last;
+                lock (_state) { streaming = State == PhoneState.Streaming; hevc = _hevc; last = _lastHevcTick; }
+                if (last == 0) continue;
+                if (_stallWatch.ShouldRecover(Environment.TickCount64, last, streaming, hevc, _profile.ResyncMinIntervalMs))
+                    Resync("video stall recovery");
+            }
+            catch { }
+        }
+    }
 
     private async Task StatsLoopAsync(CancellationToken ct)
     {

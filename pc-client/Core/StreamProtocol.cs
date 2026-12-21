@@ -83,6 +83,7 @@ public static class Itb3
         [JsonPropertyName("text")] public string? Text { get; set; }
         [JsonPropertyName("usage")] public ushort? Usage { get; set; }
         [JsonPropertyName("mods")] public byte? Mods { get; set; }
+        [JsonPropertyName("phase")] public uint? Phase { get; set; }
     }
 
     // ---------- handshake ----------
