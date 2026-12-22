@@ -14,10 +14,29 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><img src="https://img.shields.io/badge/Windows%20PC%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%20%28.exe%29%20--%20%E3%83%AF%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Windows PC版 iToriBridge-v2.1.2.exe を直接ダウンロード (ワンクリック)" height="44"></a><br><br>
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><b>⬇️ iToriBridge-v2.1.2.exe を直接ダウンロード（Windows PC版、約67MB）— ここをクリック</b></a><br>
-  <sub>オプション：メインiPhone用アプリ <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; すべてのファイル：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.2">Releases v2.1.2</a> &nbsp;·&nbsp; オプション（外部接続用）：<a href="https://tailscale.com/download">Tailscale ダウンロード</a></sub>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><img src="https://img.shields.io/badge/Windows%20PC%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%20%28.exe%29%20--%20%E3%83%AF%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Windows PC版 iToriBridge-v2.1.3.exe を直接ダウンロード (ワンクリック)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><b>⬇️ iToriBridge-v2.1.3.exe を直接ダウンロード（Windows PC版、約67MB）— ここをクリック</b></a><br>
+  <sub>オプション：メインiPhone用アプリ <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; すべてのファイル：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; オプション（外部接続用）：<a href="https://tailscale.com/download">Tailscale ダウンロード</a></sub>
 </p>
+
+> [!TIP]
+> ### 🎥 初回接続ガイド動画：デベロッパモードをオン＋プライバシーとセキュリティでペアリング
+> 初回接続がうまくいかない原因のほとんどは、**デベロッパモード**または**プライバシーとセキュリティでのペアリング**手順です。まず1分動画をご覧ください！
+>
+> <p align="center">
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20%E6%8E%A5%E7%B6%9A%E3%82%AC%E3%82%A4%E3%83%89%E5%8B%95%E7%94%BB%E3%82%92%E8%A6%8B%E3%82%8B%20%28%E3%83%87%E3%83%99%E3%83%AD%E3%83%83%E3%83%91%E3%83%A2%E3%83%BC%E3%83%89%2B%E3%83%9A%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone デベロッパモード＆ペアリング動画 (日本語)" height="42"></a><br>
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4"><b>🎬 日本語ペアリングガイド動画を見る (pairing-guide-ja.mp4)</b></a><br>
+>   <sub>他の言語：<a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4">🇺🇸 English</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4">🇰🇷 한국어</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4">🇨🇳 简体中文</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4">🇹🇼 繁體中文</a></sub>
+> </p>
+>
+> 1. **デベロッパモードをオン：** iPhone の **設定 → プライバシーとセキュリティ → デベロッパモード** をオンにして再起動します。
+> 2. **PC のペアリング画面を開いたまま：** PC アプリの **新しいサブ iPhone ペアリング** ウィンドウを **開いたまま** にします。
+> 3. **プライバシーとセキュリティでペアリング：** iPhone の **設定 → プライバシーとセキュリティ → デベロッパモード**（「その他のデバイス」）で **`Pair with iToriBridge`** をタップして信頼・PIN 入力します。
+
+> [!NOTE]
+> ### 🌍 v2.1.3 の新機能 — 9言語に対応！
+> - **4言語を新規追加：** **ベトナム語 (Tiếng Việt)**・**エストニア語 (Eesti)**・**ミャンマー語 (မြန်မာ)**・**スワヒリ語 (Kiswahili)** を追加し、合計 **9言語** と Windows 言語の自動検出に対応しました。
+> - **ワンクリック自動更新：** 既存の `v2.1.2` ユーザーは起動時のアップデートポップアップからすぐに更新できます。
 
 > [!NOTE]
 > ### ✨ v2.1.2 の新機能
@@ -66,8 +85,8 @@
 
 | 区分 | できること | インストールするもの | Tailscale |
 | --- | --- | --- | --- |
-| **メイン：Windows PC フォンボード** | PC でサブ iPhone をリアルタイム監視、個別操作、**同時操作**、**別の PC からリモート操作** | PC に **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** | **不要**（別の PC が外部ネットワークにあるときだけ必要） |
-| **オプション機能 1：iPhone ↔ iPhone** | 同じ Wi-Fi で**メイン iPhone** からサブ iPhone を操作 | メイン iPhone に **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa)** | **不要** |
+| **メイン：Windows PC フォンボード** | PC でサブ iPhone をリアルタイム監視、個別操作、**同時操作**、**別の PC からリモート操作** | PC に **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** | **不要**（別の PC が外部ネットワークにあるときだけ必要） |
+| **オプション機能 1：iPhone ↔ iPhone** | 同じ Wi-Fi で**メイン iPhone** からサブ iPhone を操作 | メイン iPhone に **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa)** | **不要** |
 | **オプション機能 2：外部の iPhone ↔ 内部の iPhone** | 外出先（LTE / 5G、別の Wi-Fi）から**メイン iPhone** で自宅・オフィスのサブ iPhone を操作 | メイン iPhone に **`.ipa`** + PC とメイン iPhone に **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **必要** |
 
 - **PC だけで使うなら EXE 1 つで十分です。** `.ipa` や Tailscale はインストールしなくてかまいません。
@@ -105,7 +124,7 @@
   <img src="docs/images/03-quick-setup-developer-mode.png" alt="3 ステップのセットアップとデベロッパモードの順番" width="100%">
 </p>
 
-1. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) ページから **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** をダウンロードします。
+1. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) ページから **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** をダウンロードします。
 2. ダブルクリックして起動します。インストール作業はありません。（Windows 10 / 11、64 ビット）
 3. iToriBridge アカウントで**ログイン**するか、**かんたん登録**します。
 
@@ -141,7 +160,7 @@
 
 #### ✅ インストールから初回接続まで一目で（6 ステップ）
 
-1. **インストール:** 上のダウンロードボタンで **`iToriBridge-v2.1.2.exe`** をダウンロードして実行します（セットアップ不要）。
+1. **インストール:** 上のダウンロードボタンで **`iToriBridge-v2.1.3.exe`** をダウンロードして実行します（セットアップ不要）。
 2. **ログイン:** iToriBridge アカウントで**ログイン**するか、かんたん登録をします。
 3. **新しい iPhone のペアリング（開いたまま）:** サブ iPhone を **USB** で接続し、**接続**タブで **[+ 새 폰 페어링]（新しい iPhone のペアリング）** を押し、画面を**閉じずに開いたまま**にします。← この画面が開いている間だけ iPhone に接続項目が表示されます。
 4. **iPhone のデベロッパモード:** iPhone の **設定 → プライバシーとセキュリティ → 一番下 → デベロッパモード**をオンにします（下の 4.2）。
@@ -258,7 +277,7 @@ PC のショートカットは、iPhone の同じ機能の `Command` ショー�
 サブ iPhone がつながっている**メイン PC** の電源が入っていて iToriBridge が起動していれば、**別の PC** でも同じアカウントにログインしてサブ iPhone を見たり操作したりできます。
 
 1. **メイン PC**（サブ iPhone がつながっている PC）の電源を入れたまま、iToriBridge を起動してログインしておきます。最小化やトレイに置いた状態でも大丈夫です。
-2. **別の PC** に [`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe) をダウンロードして起動します。
+2. **別の PC** に [`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe) をダウンロードして起動します。
 3. メイン PC と**同じ iToriBridge アカウント**でログインします。
 4. メイン PC につながっているサブ iPhone が自動で表示されます。IP アドレスを手で入力する必要はありません。
 5. 別の PC でもマウスとキーボードで操作でき、同時操作も使えます。
@@ -273,14 +292,14 @@ PC のショートカットは、iPhone の同じ機能の `Command` ショー�
 **メイン iPhone** でサブ iPhone を見たり操作したりしたいときだけ使います。PC フォンボードだけを使うなら必要ありません。
 
 > **ご注意**
-> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) は**署名されていないアプリ**なので、App Store からは直接インストールできません。**Feather、AltStore、SideStore** などのサイドロードアプリでインストールしてください。
+> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) は**署名されていないアプリ**なので、App Store からは直接インストールできません。**Feather、AltStore、SideStore** などのサイドロードアプリでインストールしてください。
 > - この `.ipa` は **iOS 27.0 以降**の iPhone にだけインストールできます。iOS 26 以前にはインストールできません。
 > - メイン PC の電源が入っていて、iToriBridge が起動している必要があります。
 
 ### 8.1 .ipa をインストールする（サイドロード）
 
 1. **メイン iPhone** にサイドロードアプリ（例：**Feather**、**AltStore**、**SideStore**）を入れます。
-2. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) ページから [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) をメイン iPhone にダウンロードします（Safari または「ファイル」アプリ）。
+2. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) ページから [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) をメイン iPhone にダウンロードします（Safari または「ファイル」アプリ）。
 3. サイドロードアプリで `.ipa` を開いて **インストール** を押します。サイドロードアプリごとに画面は少し違います。そのアプリの案内に従って署名・インストールしてください。
 4. インストールしたアプリが開かない場合は、サイドロードアプリの案内に従って**デベロッパの信頼**設定を確認してください。
 5. iToriBridge を初めて開いたときに**ローカルネットワーク**の使用を聞かれたら、**許可**します。

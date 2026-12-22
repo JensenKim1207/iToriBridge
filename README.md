@@ -14,10 +14,29 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%20PC%20%28.exe%29%20--%20One%20Click-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Download iToriBridge-v2.1.2.exe for Windows PC (one click)" height="44"></a><br><br>
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><b>⬇️ Click here to download iToriBridge-v2.1.2.exe directly (Windows PC, ~67 MB)</b></a><br>
-  <sub>Optional: main-iPhone app <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; All files: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.2">Releases v2.1.2</a> &nbsp;·&nbsp; Optional external access: <a href="https://tailscale.com/download">Download Tailscale</a></sub>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%20PC%20%28.exe%29%20--%20One%20Click-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Download iToriBridge-v2.1.3.exe for Windows PC (one click)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><b>⬇️ Click here to download iToriBridge-v2.1.3.exe directly (Windows PC, ~67 MB)</b></a><br>
+  <sub>Optional: main-iPhone app <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; All files: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; Optional external access: <a href="https://tailscale.com/download">Download Tailscale</a></sub>
 </p>
+
+> [!TIP]
+> ### 🎥 First-Time Setup Video: Turn On Developer Mode + Pairing (Privacy & Security)
+> Most first-time connection issues happen during iPhone **Developer Mode** or **Privacy & Security** pairing. Watch this 1-minute guide first!
+>
+> <p align="center">
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Watch%20Setup%20Video%20%28Developer%20Mode%20%2B%20Pairing%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="Watch iPhone Developer Mode & Pairing Guide Video (English)" height="42"></a><br>
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4"><b>🎬 Watch English Pairing Guide Video (pairing-guide-en.mp4)</b></a><br>
+>   <sub>Other languages: <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4">🇰🇷 한국어</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4">🇯🇵 日本語</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4">🇨🇳 简体中文</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4">🇹🇼 繁體中文</a></sub>
+> </p>
+>
+> 1. **Enable Developer Mode:** On your iPhone, go to **Settings → Privacy & Security → Developer Mode** → Turn **ON** and restart.
+> 2. **Keep PC Pairing Window OPEN:** In iToriBridge on PC, click **New Sub iPhone Pairing** and **leave that window open**.
+> 3. **Pair in Privacy & Security:** On iPhone, open **Settings → Privacy & Security → Developer Mode** (or **Other Devices**), tap **`Pair with iToriBridge`**, and trust/enter the PIN.
+
+> [!NOTE]
+> ### 🌍 What's new in v2.1.3 — Now in 9 Languages!
+> - **4 new UI languages added:** **Tiếng Việt** (Vietnamese), **Eesti** (Estonian), **မြန်မာ** (Burmese), and **Kiswahili** (Swahili) — now **9 languages total** (English · 한국어 · 日本語 · 简体中文 · 繁體中文 · Tiếng Việt · Eesti · မြန်မာ · Kiswahili) with automatic Windows OS language detection.
+> - **1-click automatic update:** existing `v2.1.2` users will automatically see the update popup on launch (or click **Check for Updates**).
 
 > [!NOTE]
 > ### ✨ What's new in v2.1.2
@@ -66,8 +85,8 @@
 
 | Part | What it does | What to install | Tailscale |
 | --- | --- | --- | --- |
-| **Main: Windows PC Phone Board** | Live monitoring, individual control, **Multi-Sync Control** and **remote control from another PC** | **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** on the PC | **Not needed** (only if the other PC is outside your network) |
-| **Optional add-on 1: iPhone ↔ iPhone** | Control a sub-iPhone from your **main iPhone** on the same Wi-Fi | **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa)** on your main iPhone | **Not needed** |
+| **Main: Windows PC Phone Board** | Live monitoring, individual control, **Multi-Sync Control** and **remote control from another PC** | **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** on the PC | **Not needed** (only if the other PC is outside your network) |
+| **Optional add-on 1: iPhone ↔ iPhone** | Control a sub-iPhone from your **main iPhone** on the same Wi-Fi | **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa)** on your main iPhone | **Not needed** |
 | **Optional add-on 2: external iPhone ↔ home/office iPhone** | Control a sub-iPhone at home or the office from your **main iPhone** outside (LTE / 5G, another Wi-Fi) | **`.ipa`** on your main iPhone + **<a href="https://tailscale.com/download">Tailscale</a>** on the PC and main iPhone (<https://tailscale.com/download>) | **Needed** |
 
 - **If you only use the PC, the EXE is all you need.** You do not have to install the `.ipa` or Tailscale.
@@ -105,7 +124,7 @@
   <img src="docs/images/03-quick-setup-developer-mode.png" alt="3-step setup and the Developer Mode order" width="100%">
 </p>
 
-1. Download **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page.
+1. Download **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page.
 2. Double-click it to run. There is no installer. (Windows 10 / 11, 64-bit)
 3. **Sign in** with your iToriBridge account or use **quick sign-up**.
 
@@ -141,7 +160,7 @@ Pairing is needed **only once**. After that, the PC finds the phone again automa
 
 #### ✅ From Install to First Connection at a Glance (6 Steps)
 
-1. **Install:** Download **`iToriBridge-v2.1.2.exe`** with the download button above and run it (no setup needed).
+1. **Install:** Download **`iToriBridge-v2.1.3.exe`** with the download button above and run it (no setup needed).
 2. **Sign in:** **Sign in** with your iToriBridge account or use quick sign-up.
 3. **New Phone Pairing (keep it open):** Connect the sub-iPhone by **USB**, click **[+ 새 폰 페어링] (New Phone Pairing)** in the **연결 (Connection)** tab, and **leave that window open.** ← The pairing entry appears on the iPhone only while this window is open.
 4. **iPhone Developer Mode:** On the iPhone, turn on **Settings → Privacy & Security → bottom → Developer Mode** (see 4.2).
@@ -258,7 +277,7 @@ When **Multi-Sync Control** is on, a click, swipe or key press on one checked iP
 If your **Main PC** (the PC connected to your sub-iPhones) is on and running iToriBridge, you can sign in with the same account on **another PC** and see and control your sub-iPhones from there.
 
 1. Keep the **Main PC** on, with iToriBridge running and signed in. It can be minimized or in the tray.
-2. On the **other PC**, download and run [`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe).
+2. On the **other PC**, download and run [`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe).
 3. Sign in with the **same iToriBridge account** as on the Main PC.
 4. The sub-iPhones connected to the Main PC appear automatically. You don't need to type an IP address.
 5. Control them with the mouse and keyboard on the other PC, and use Multi-Sync Control there too.
@@ -273,14 +292,14 @@ If your **Main PC** (the PC connected to your sub-iPhones) is on and running iTo
 Use this only if you want to see and control sub-iPhones from your **main iPhone**. It is not needed if you only use the PC Phone Board.
 
 > **Please note**
-> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) is an **unsigned app**, so it cannot be installed directly from the App Store. Install it with a sideloading app such as **Feather, AltStore or SideStore**.
+> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) is an **unsigned app**, so it cannot be installed directly from the App Store. Install it with a sideloading app such as **Feather, AltStore or SideStore**.
 > - This `.ipa` installs only on iPhones with **iOS 27.0 or later**. It will not install on iOS 26 or earlier.
 > - The Main PC must be on and running iToriBridge.
 
 ### 8.1 Install the .ipa (sideloading)
 
 1. Install a sideloading app (for example **Feather**, **AltStore** or **SideStore**) on your **main iPhone**.
-2. Download [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page onto your main iPhone (Safari or the Files app).
+2. Download [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) from the [Releases](https://github.com/JensenKim1207/iToriBridge/releases) page onto your main iPhone (Safari or the Files app).
 3. Open the `.ipa` in the sideloading app and tap **Install**. Screens differ between sideloading apps; follow that app's instructions for signing and installing.
 4. If the installed app does not open, check the **developer trust** setting as described by your sideloading app.
 5. When iToriBridge first asks to use the **Local Network**, tap **Allow**.

@@ -14,10 +14,29 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20Windows%20%E9%9B%BB%E8%85%A6%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%8D%B5%E4%B8%8B%E8%BC%89-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一鍵直接下載 Windows 電腦版 iToriBridge-v2.1.2.exe" height="44"></a><br><br>
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><b>⬇️ 直接下載 iToriBridge-v2.1.2.exe（Windows 電腦版，約 67MB）— 點擊這裡</b></a><br>
-  <sub>可選：主 iPhone 應用程式 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部檔案：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.2">Releases v2.1.2</a> &nbsp;·&nbsp; 可選（外部連線用）：<a href="https://tailscale.com/download">下載 Tailscale</a></sub>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20Windows%20%E9%9B%BB%E8%85%A6%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%8D%B5%E4%B8%8B%E8%BC%89-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一鍵直接下載 Windows 電腦版 iToriBridge-v2.1.3.exe" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><b>⬇️ 直接下載 iToriBridge-v2.1.3.exe（Windows 電腦版，約 67MB）— 點擊這裡</b></a><br>
+  <sub>可選：主 iPhone 應用程式 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部檔案：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; 可選（外部連線用）：<a href="https://tailscale.com/download">下載 Tailscale</a></sub>
 </p>
+
+> [!TIP]
+> ### 🎥 首次連線必看影片：開啟開發者模式 + 在「隱私權與安全性」中配對
+> 大多數首次連線失敗都是因為漏掉了 **開發者模式** 或 **隱私權與安全性配對** 步驟。請先觀看 1 分鐘教學影片！
+>
+> <p align="center">
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20%E8%A7%80%E7%9C%8B%E9%85%8D%E5%B0%8D%E6%95%99%E5%AD%B8%E5%BD%B1%E7%89%87%20%28%E9%96%8B%E7%99%BC%E8%80%85%E6%A8%A1%E5%BC%8F%2B%E9%85%8D%E5%B0%8D%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="觀看 iPhone 開發者模式與配對影片 (繁體中文)" height="42"></a><br>
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4"><b>🎬 觀看繁體中文配對教學影片 (pairing-guide-zh-TW.mp4)</b></a><br>
+>   <sub>其他語言：<a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4">🇺🇸 English</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4">🇰🇷 한국어</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4">🇯🇵 日本語</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4">🇨🇳 简体中文</a></sub>
+> </p>
+>
+> 1. **開啟開發者模式：** 在 iPhone 開啟 **設定 → 隱私權與安全性 → 開發者模式** → 開啟並重新啟動。
+> 2. **保持電腦配對視窗開啟：** 在電腦端點擊 **新副機配對**，並**保持該視窗開啟**（關閉則 iPhone 不會顯示）。
+> 3. **在隱私權與安全性中配對：** 在 iPhone **設定 → 隱私權與安全性 → 開發者模式**（其他裝置）點擊 **`Pair with iToriBridge`** 並信任/輸入 PIN。
+
+> [!NOTE]
+> ### 🌍 v2.1.3 新功能 — 現已支援 9 種語言！
+> - **新增 4 種介面語言：** **越南語 (Tiếng Việt)**、**愛沙尼亞語 (Eesti)**、**緬甸語 (မြန်မာ)**、**史瓦希里語 (Kiswahili)**，現共支援 **9 種語言**並自動偵測 Windows 系統語言。
+> - **一鍵自動更新：** 現有 `v2.1.2` 使用者啟動程式後即可透過更新彈窗一鍵升級。
 
 > [!NOTE]
 > ### ✨ v2.1.2 更新內容
@@ -66,8 +85,8 @@
 
 | 部分 | 功能 | 需要安裝 | Tailscale |
 | --- | --- | --- | --- |
-| **主功能：Windows 電腦手機牆** | 在電腦上即時監控副 iPhone、單獨控制、**同步控制**、**從另一台電腦遠端控制** | 電腦上安裝 **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** | **不需要**（另一台電腦在外部網路時才需要） |
-| **可選附加功能 1：iPhone ↔ iPhone** | 在同一 Wi-Fi 下用**主 iPhone** 控制副 iPhone | 主 iPhone 安裝 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa)** | **不需要** |
+| **主功能：Windows 電腦手機牆** | 在電腦上即時監控副 iPhone、單獨控制、**同步控制**、**從另一台電腦遠端控制** | 電腦上安裝 **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** | **不需要**（另一台電腦在外部網路時才需要） |
+| **可選附加功能 1：iPhone ↔ iPhone** | 在同一 Wi-Fi 下用**主 iPhone** 控制副 iPhone | 主 iPhone 安裝 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa)** | **不需要** |
 | **可選附加功能 2：外部 iPhone ↔ 家中/辦公室 iPhone** | 在外面（LTE / 5G、其他 Wi-Fi）用**主 iPhone** 控制家中或辦公室的副 iPhone | 主 iPhone 安裝 **`.ipa`** + 電腦和主 iPhone 安裝 **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **需要** |
 
 - **只在電腦上使用時，一個 EXE 就夠了。** 不必安裝 `.ipa` 或 Tailscale。
@@ -105,7 +124,7 @@
   <img src="docs/images/03-quick-setup-developer-mode.png" alt="3 步安裝與開發者模式順序說明" width="100%">
 </p>
 
-1. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 頁面下載 **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)**。
+1. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 頁面下載 **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)**。
 2. 雙擊執行，無需安裝過程。（Windows 10 / 11，64 位）
 3. 用 iToriBridge 帳戶**登入**或**快速註冊**。
 
@@ -141,7 +160,7 @@
 
 #### ✅ 從安裝到首次連線一覽（6 步驟）
 
-1. **安裝：** 用上方的下載按鈕下載 **`iToriBridge-v2.1.2.exe`** 並執行（不需安裝程序）。
+1. **安裝：** 用上方的下載按鈕下載 **`iToriBridge-v2.1.3.exe`** 並執行（不需安裝程序）。
 2. **登入：** 用 iToriBridge 帳戶**登入**或快速註冊。
 3. **新 iPhone 配對（保持開啟）：** 用 **USB** 連接副 iPhone，在**連線**分頁點擊 **[+ 새 폰 페어링]（新 iPhone 配對）**，並**保持視窗開啟，不要關閉。** ← 只有此視窗開啟時，iPhone 上才會顯示配對項目。
 4. **iPhone 開發者模式：** 在 iPhone 上開啟 **設定 → 隱私權與安全性 → 最底部 → 開發者模式**（見下方 4.2）。
@@ -258,7 +277,7 @@
 如果連線副 iPhone 的**主電腦**處於開機狀態並執行著 iToriBridge，您可以在**另一台電腦**上用同一帳戶登入，查看並控制副 iPhone。
 
 1. 保持**主電腦**（連線副 iPhone 的電腦）開機，執行 iToriBridge 並登入。最小化或放到系統匣也可以。
-2. 在**另一台電腦**上下載並執行 [`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)。
+2. 在**另一台電腦**上下載並執行 [`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)。
 3. 用與主電腦**相同的 iToriBridge 帳戶**登入。
 4. 連線到主電腦的副 iPhone 會自動出現，不需要手動輸入 IP 地址。
 5. 在另一台電腦上也可以用滑鼠和鍵盤控制，並使用同步控制。
@@ -273,14 +292,14 @@
 只有想用**主 iPhone** 查看和控制副 iPhone 時才需要。只使用電腦手機牆時不需要。
 
 > **請注意**
-> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) 是**未簽名的應用**，無法直接從 App Store 安裝。需要用 **Feather、AltStore、SideStore** 等側載應用安裝。
+> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) 是**未簽名的應用**，無法直接從 App Store 安裝。需要用 **Feather、AltStore、SideStore** 等側載應用安裝。
 > - 此 `.ipa` 只能安裝在 **iOS 27.0 或更高版本**的 iPhone 上。iOS 26 及以下無法安裝。
 > - 主電腦必須開機並執行 iToriBridge。
 
 ### 8.1 安裝 .ipa（側載）
 
 1. 在**主 iPhone** 上安裝側載應用（例如 **Feather**、**AltStore** 或 **SideStore**）。
-2. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 頁面將 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) 下載到主 iPhone（Safari 或“檔案”應用）。
+2. 在 [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 頁面將 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) 下載到主 iPhone（Safari 或“檔案”應用）。
 3. 在側載應用中開啟 `.ipa` 並點按**安裝**。各側載應用的介面略有不同，請按該應用的說明完成簽名和安裝。
 4. 如果安裝後的應用無法開啟，請按側載應用的說明檢查**開發者信任**設定。
 5. 首次開啟 iToriBridge 時如果詢問是否允許使用**區域網路**，請點按**允許**。

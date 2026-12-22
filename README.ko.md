@@ -14,10 +14,29 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><img src="https://img.shields.io/badge/%EC%9C%88%EB%8F%84%EC%9A%B0%20PC%EC%9A%A9%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20%28.exe%29%20--%20%ED%81%B4%EB%A6%AD%20%ED%95%9C%20%EB%B2%88-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="윈도우 PC용 iToriBridge-v2.1.2.exe 바로 다운로드 (클릭 한 번)" height="44"></a><br><br>
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe"><b>⬇️ iToriBridge-v2.1.2.exe 바로 다운로드 (윈도우 PC용, 약 67MB) — 여기를 누르세요</b></a><br>
-  <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.2">Releases v2.1.2</a> &nbsp;·&nbsp; 선택(외부 접속용): <a href="https://tailscale.com/download">Tailscale 다운로드</a></sub>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><img src="https://img.shields.io/badge/%EC%9C%88%EB%8F%84%EC%9A%B0%20PC%EC%9A%A9%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20%28.exe%29%20--%20%ED%81%B4%EB%A6%AD%20%ED%95%9C%20%EB%B2%88-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="윈도우 PC용 iToriBridge-v2.1.3.exe 바로 다운로드 (클릭 한 번)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe"><b>⬇️ iToriBridge-v2.1.3.exe 바로 다운로드 (윈도우 PC용, 약 67MB) — 여기를 누르세요</b></a><br>
+  <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; 선택(외부 접속용): <a href="https://tailscale.com/download">Tailscale 다운로드</a></sub>
 </p>
+
+> [!TIP]
+> ### 🎥 처음 연결 필수 영상: 개발자 모드 켜기 + 개인정보 보호 및 보안에서 페어링
+> 처음 연결이 안 되는 경우 대부분 **개발자 모드** 또는 **개인정보 보호 및 보안 → 페어링** 단계를 놓친 경우입니다. 아래 1분 영상을 먼저 보고 따라 해 주세요!
+>
+> <p align="center">
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20%EC%B2%98%EC%9D%8C%20%EC%97%B0%EA%B2%B0%20%EC%98%81%EC%83%81%20%EB%B3%B4%EA%B8%B0%20%28%EA%B0%9C%EB%B0%9C%EC%9E%90%20%EB%AA%A8%EB%93%9C%20%2B%20%ED%8E%98%EC%96%B4%EB%A7%81%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="아이폰 개발자 모드 켜기 및 페어링 가이드 영상 보기 (한국어)" height="42"></a><br>
+>   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4"><b>🎬 한국어 연결·페어링 가이드 영상 바로 보기 (pairing-guide-ko.mp4)</b></a><br>
+>   <sub>다른 언어 영상: <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4">🇺🇸 English</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4">🇯🇵 日本語</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4">🇨🇳 简体中文</a> · <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4">🇹🇼 繁體中文</a></sub>
+> </p>
+>
+> 1. **개발자 모드 켜기:** 아이폰 **설정 → 개인정보 보호 및 보안 → 개발자 모드** 켜기 후 재시동
+> 2. **PC 페어링 창 열어 두기:** PC 앱에서 **새 폰 페어링** 창을 **열어 둔 상태** 유지 (닫으면 아이폰에 안 뜸!)
+> 3. **개인정보 보호 및 보안에서 페어링:** 아이폰 **설정 → 개인정보 보호 및 보안 → 개발자 모드**(또는 **기타 기기**)에서 **`Pair with iToriBridge`** 눌러 신뢰·PIN 입력
+
+> [!NOTE]
+> ### 🌍 v2.1.3 주요 업데이트 — 9개 언어 지원!
+> - **4개 언어 신규 추가:** **베트남어(Tiếng Việt)** · **에스토니아어(Eesti)** · **미얀마어(မြန်မာ)** · **스와힐리어(Kiswahili)** 추가 — 총 **9개 언어**(English · 한국어 · 日本語 · 简体中文 · 繁體中文 · Tiếng Việt · Eesti · မြန်မာ · Kiswahili) 및 Windows 언어 자동 감지 지원.
+> - **원클릭 자동 업데이트:** 기존 `v2.1.2` 사용자는 프로그램 실행 시 패치 팝업으로 바로 업데이트할 수 있습니다.
 
 > [!NOTE]
 > ### ✨ v2.1.2 새로운 점
@@ -66,8 +85,8 @@
 
 | 구분 | 무엇을 하나요? | 설치할 것 | Tailscale |
 | --- | --- | --- | --- |
-| **메인: 윈도우 PC 폰보드** | PC에서 서브 아이폰 실시간 모니터링, 개별 제어, **동시 제어**, **다른 PC에서 원격 제어** | PC에 **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** | **필요 없음** (다른 PC가 외부에 있을 때만 필요) |
-| **선택 기능 1: 아이폰 ↔ 아이폰** | 같은 와이파이에서 **메인 아이폰**으로 서브 아이폰 제어 | 메인 아이폰에 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa)** | **필요 없음** |
+| **메인: 윈도우 PC 폰보드** | PC에서 서브 아이폰 실시간 모니터링, 개별 제어, **동시 제어**, **다른 PC에서 원격 제어** | PC에 **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** | **필요 없음** (다른 PC가 외부에 있을 때만 필요) |
+| **선택 기능 1: 아이폰 ↔ 아이폰** | 같은 와이파이에서 **메인 아이폰**으로 서브 아이폰 제어 | 메인 아이폰에 **[`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa)** | **필요 없음** |
 | **선택 기능 2: 외부 아이폰 ↔ 내부 아이폰** | 밖(LTE / 5G, 다른 와이파이)에서 **메인 아이폰**으로 집·사무실 서브 아이폰 제어 | 메인 아이폰에 **`.ipa`** + PC와 메인 아이폰에 **<a href="https://tailscale.com/download">Tailscale</a>** (<https://tailscale.com/download>) | **필요** |
 
 - **PC에서만 쓴다면 EXE 하나면 충분합니다.** `.ipa`나 Tailscale은 설치하지 않아도 됩니다.
@@ -105,7 +124,7 @@
   <img src="docs/images/03-quick-setup-developer-mode.png" alt="3단계 설치와 개발자 모드 순서 안내" width="100%">
 </p>
 
-1. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 **[`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe)** 를 내려받습니다.
+1. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 **[`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe)** 를 내려받습니다.
 2. 두 번 클릭해서 실행합니다. 설치 과정은 없습니다. (Windows 10 / 11, 64비트)
 3. iToriBridge 계정으로 **로그인**하거나 **간편가입**합니다.
 
@@ -141,7 +160,7 @@
 
 #### ✅ 설치부터 첫 연결까지 한눈에 (6단계)
 
-1. **설치:** 위의 다운로드 버튼으로 **`iToriBridge-v2.1.2.exe`** 를 받아 실행합니다(설치 과정 없음).
+1. **설치:** 위의 다운로드 버튼으로 **`iToriBridge-v2.1.3.exe`** 를 받아 실행합니다(설치 과정 없음).
 2. **로그인:** iToriBridge 계정으로 **로그인**하거나 **간편가입**합니다.
 3. **새 폰 페어링 (열어 두기):** 서브 아이폰을 **USB**로 연결하고, **연결** 탭에서 **[+ 새 폰 페어링]** 을 누른 뒤 창을 **닫지 말고 열어 둡니다.** ← 이 창이 열려 있어야 아이폰에 연결 항목이 보입니다.
 4. **아이폰 개발자 모드:** 아이폰 **설정 → 개인정보 보호 및 보안 → 맨 아래 → 개발자 모드**를 켭니다(아래 4.2).
@@ -258,7 +277,7 @@ PC 단축키는 아이폰의 같은 기능인 `Command` 단축키로 전달됩�
 서브 아이폰이 연결된 **메인 PC**가 켜져 있고 iToriBridge가 실행 중이면, **다른 PC**에서도 같은 계정으로 로그인해 서브 아이폰을 보고 조작할 수 있습니다.
 
 1. **메인 PC**(서브 아이폰이 연결된 PC)를 켜 두고 iToriBridge를 실행한 채 로그인합니다. 최소화하거나 트레이에 두어도 됩니다.
-2. **다른 PC**에 [`iToriBridge-v2.1.2.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.1.2.exe) 를 내려받아 실행합니다.
+2. **다른 PC**에 [`iToriBridge-v2.1.3.exe`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.1.3.exe) 를 내려받아 실행합니다.
 3. 메인 PC와 **같은 iToriBridge 계정**으로 로그인합니다.
 4. 메인 PC에 연결된 서브 아이폰이 자동으로 나타납니다. IP 주소를 직접 입력할 필요가 없습니다.
 5. 다른 PC에서도 마우스·키보드로 조작하고, 동시 제어도 쓸 수 있습니다.
@@ -273,14 +292,14 @@ PC 단축키는 아이폰의 같은 기능인 `Command` 단축키로 전달됩�
 **메인 아이폰**으로 서브 아이폰을 보고 조작하고 싶을 때만 쓰면 됩니다. PC 폰보드만 쓴다면 필요 없습니다.
 
 > **알아 두세요**
-> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) 는 **서명되지 않은 앱**이라 App Store에서 바로 설치되지 않습니다. **Feather, AltStore, SideStore** 같은 사이드로드 앱으로 설치해야 합니다.
+> - [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) 는 **서명되지 않은 앱**이라 App Store에서 바로 설치되지 않습니다. **Feather, AltStore, SideStore** 같은 사이드로드 앱으로 설치해야 합니다.
 > - 이 `.ipa` 는 **iOS 27.0 이상** 아이폰에만 설치됩니다. iOS 26 이하에서는 설치되지 않습니다.
 > - 메인 PC는 켜져 있고 iToriBridge가 실행 중이어야 합니다.
 
 ### 8.1 .ipa 설치하기 (사이드로드)
 
 1. **메인 아이폰**에 사이드로드 앱(예: **Feather**, **AltStore**, **SideStore**)을 설치합니다.
-2. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/iToriBridge-v2.0.0.ipa) 를 메인 아이폰으로 내려받습니다(Safari 또는 파일 앱).
+2. [Releases](https://github.com/JensenKim1207/iToriBridge/releases) 페이지에서 [`iToriBridge-v2.0.0.ipa`](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa) 를 메인 아이폰으로 내려받습니다(Safari 또는 파일 앱).
 3. 사이드로드 앱에서 `.ipa` 파일을 열고 **설치**를 누릅니다. 사이드로드 앱마다 화면은 조금씩 다르며, 해당 앱의 안내에 따라 서명·설치를 진행하세요.
 4. 설치한 앱이 열리지 않으면, 사이드로드 앱 안내에 따라 **개발자 신뢰** 설정을 확인하세요.
 5. iToriBridge를 처음 열 때 **로컬 네트워크** 사용을 물으면 **허용**합니다.
