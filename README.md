@@ -19,9 +19,22 @@
   <sub>Optional: main-iPhone app <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; All files: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; Optional external access: <a href="https://tailscale.com/download">Download Tailscale</a></sub>
 </p>
 
-> [!TIP]
-> ### 🎥 First-Time Setup Video: Turn On Developer Mode + Pairing (Privacy & Security)
-> Most first-time connection issues happen during iPhone **Developer Mode** or **Privacy & Security** pairing. Watch this 1-minute guide first!
+> [!CAUTION]
+> <a id="required-2-steps"></a>
+> ### 🚨 Required 2 Steps Before Connecting
+> **If you skip either step, your iPhone will not connect. Please do these first, before connecting!**
+>
+> ### ✅ Step 1 — Install the Apple USB Driver on your Windows PC (Required)
+> Windows does not include Apple's USB driver by default, so without it iToriBridge cannot detect an iPhone plugged in over USB.
+>
+> Install **either one** of the following:
+> - **[Apple Devices app (Microsoft Store)](https://apps.microsoft.com/detail/9NP83LWLPZ9K)**
+> - **[iTunes 64-bit direct download (official Apple)](https://www.apple.com/itunes/download/win64)** &nbsp;·&nbsp; [iTunes page (official Apple)](https://www.apple.com/itunes/)
+>
+> After installing, **reconnect the USB cable** and tap **Trust** on the iPhone when asked "Trust This Computer?".
+>
+> ### ✅ Step 2 — Turn on iPhone Developer Mode + Pair in Privacy & Security (Required)
+> On the iPhone, turn on **Settings → Privacy & Security → Developer Mode**, then pair in **Privacy & Security** when prompted.
 >
 > <p align="center">
 >   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20Watch%20Setup%20Video%20%28Developer%20Mode%20%2B%20Pairing%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="Watch iPhone Developer Mode & Pairing Guide Video (English)" height="42"></a><br>
@@ -171,8 +184,7 @@ Pairing is needed **only once**. After that, the PC finds the phone again automa
 > **`Pair with iToriBridge`** only appears under iPhone **Settings → Privacy & Security → Developer Mode → Other Devices** **while the PC "New Sub iPhone Pairing" window is open**.
 > If you close the PC pairing window, **`Pair with iToriBridge` disappears immediately** — re-opening the window makes it appear again.
 
-- **🎥 Watch English Pairing Video:** [pairing-guide-en.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4)
-- **Other languages:** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+- 🎥 **The pairing guide video is at the top of this page: [Required 2 Steps Before Connecting](#required-2-steps).**
 
 **Step-by-step (prerequisites: iOS Developer Mode ON & same Wi-Fi or USB connected):**
 1. **Open the PC pairing window first:** In iToriBridge on Windows, click **[+ New Phone Pairing]** and **keep this window open**.

@@ -19,9 +19,22 @@
   <sub>オプション：メインiPhone用アプリ <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; すべてのファイル：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; オプション（外部接続用）：<a href="https://tailscale.com/download">Tailscale ダウンロード</a></sub>
 </p>
 
-> [!TIP]
-> ### 🎥 初回接続ガイド動画：デベロッパモードをオン＋プライバシーとセキュリティでペアリング
-> 初回接続がうまくいかない原因のほとんどは、**デベロッパモード**または**プライバシーとセキュリティでのペアリング**手順です。まず1分動画をご覧ください！
+> [!CAUTION]
+> <a id="required-2-steps"></a>
+> ### 🚨 接続前の必須 2 ステップ
+> **どちらか一方でも行わないと iPhone は接続できません。接続する前に必ず先に行ってください！**
+>
+> ### ✅ ステップ 1 — Windows PC に Apple USB ドライバーをインストール（必須）
+> Windows には Apple の USB ドライバーが標準で入っていないため、インストールしないと iToriBridge は USB で接続した iPhone を検出できません。
+>
+> 次のどちらか **1 つ** をインストールしてください。
+> - **[Apple デバイス アプリ（Microsoft Store）](https://apps.microsoft.com/detail/9NP83LWLPZ9K)**
+> - **[iTunes 64 ビット直接ダウンロード（Apple 公式）](https://www.apple.com/itunes/download/win64)** &nbsp;·&nbsp; [iTunes ページ（Apple 公式）](https://www.apple.com/itunes/)
+>
+> インストール後、**USB ケーブルを差し直し**、iPhone に「このコンピュータを信頼しますか？」と表示されたら **信頼** をタップしてください。
+>
+> ### ✅ ステップ 2 — iPhone のデベロッパモードをオン＋「プライバシーとセキュリティ」でペアリング（必須）
+> iPhone で **設定 → プライバシーとセキュリティ → デベロッパモード** をオンにし、案内に従って **プライバシーとセキュリティ** でペアリングしてください。
 >
 > <p align="center">
 >   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20%E6%8E%A5%E7%B6%9A%E3%82%AC%E3%82%A4%E3%83%89%E5%8B%95%E7%94%BB%E3%82%92%E8%A6%8B%E3%82%8B%20%28%E3%83%87%E3%83%99%E3%83%AD%E3%83%83%E3%83%91%E3%83%A2%E3%83%BC%E3%83%89%2B%E3%83%9A%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="iPhone デベロッパモード＆ペアリング動画 (日本語)" height="42"></a><br>
@@ -171,8 +184,7 @@
 > iPhone の **設定 → プライバシーとセキュリティ → デベロッパモード → その他のデバイス** に表示される **`Pair with iToriBridge`** は、**PC 側でペアリング画面が開いている間だけ**表示されます。
 > PC のペアリング画面を閉じると iPhone 側から**すぐに消えます**。再度開くと再び表示されます。
 
-- **🎥 日本語ペアリング動画を見る：** [pairing-guide-ja.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4)
-- **他言語の動画：** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+- 🎥 **ペアリング動画はこのページ上部の [接続前の必須 2 ステップ](#required-2-steps) にあります。**
 
 **詳細手順（事前準備：デベロッパモード ON・PC と同じ Wi-Fi または USB 接続）：**
 1. **PC のペアリング画面を開く：** Windows PC の iToriBridge で **[+ 新しい端末のペアリング]** をクリックし、**画面を開いたまま**にします。

@@ -19,9 +19,22 @@
   <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; 선택(외부 접속용): <a href="https://tailscale.com/download">Tailscale 다운로드</a></sub>
 </p>
 
-> [!TIP]
-> ### 🎥 처음 연결 필수 영상: 개발자 모드 켜기 + 개인정보 보호 및 보안에서 페어링
-> 처음 연결이 안 되는 경우 대부분 **개발자 모드** 또는 **개인정보 보호 및 보안 → 페어링** 단계를 놓친 경우입니다. 아래 1분 영상을 먼저 보고 따라 해 주세요!
+> [!CAUTION]
+> <a id="required-2-steps"></a>
+> ### 🚨 연결 전 필수 2단계
+> **아래 2가지를 하지 않으면 아이폰이 연결되지 않습니다. 연결하기 전에 꼭 먼저 해 주세요!**
+>
+> ### ✅ 1단계 — PC(윈도우)에 애플 USB 드라이버 설치 (필수)
+> 윈도우에는 애플 USB 드라이버가 기본으로 들어 있지 않아서, 설치하지 않으면 iToriBridge가 USB로 꽂은 아이폰을 찾지 못합니다.
+>
+> 아래 둘 중 **하나만** 설치하면 됩니다.
+> - **[Apple 기기 앱 (Microsoft Store)](https://apps.microsoft.com/detail/9NP83LWLPZ9K)**
+> - **[iTunes 64비트 바로 설치 (Apple 공식)](https://www.apple.com/itunes/download/win64)** &nbsp;·&nbsp; [iTunes 안내 페이지 (Apple 공식)](https://www.apple.com/itunes/)
+>
+> 설치한 뒤 **USB 케이블을 다시 꽂고**, 아이폰에 「이 컴퓨터를 신뢰하시겠습니까?」가 뜨면 **신뢰**를 누르세요.
+>
+> ### ✅ 2단계 — 아이폰 개발자 모드 켜기 + 개인정보 보호 및 보안에서 페어링 (필수)
+> 아이폰 **설정 → 개인정보 보호 및 보안 → 개발자 모드**를 켜고, 안내에 따라 **개인정보 보호 및 보안**에서 페어링하세요.
 >
 > <p align="center">
 >   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20%EC%B2%98%EC%9D%8C%20%EC%97%B0%EA%B2%B0%20%EC%98%81%EC%83%81%20%EB%B3%B4%EA%B8%B0%20%28%EA%B0%9C%EB%B0%9C%EC%9E%90%20%EB%AA%A8%EB%93%9C%20%2B%20%ED%8E%98%EC%96%B4%EB%A7%81%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="아이폰 개발자 모드 켜기 및 페어링 가이드 영상 보기 (한국어)" height="42"></a><br>
@@ -171,8 +184,7 @@
 > 아이폰 **설정 → 개인정보 보호 및 보안 → 개발자 모드 → 다른 기기** 아래의 **`Pair with iToriBridge`** 항목은 **PC에서 「새 서브 아이폰 페어링」 창이 열려 있는 동안에만** 나타납니다.
 > PC 페어링 창을 닫으면 아이폰 목록에서 **즉시 사라지며**, 창을 다시 열면 바로 다시 나타납니다.
 
-- **🎥 한국어 페어링 안내 영상 보기:** [pairing-guide-ko.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4)
-- **다른 언어 영상:** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+- 🎥 **페어링 안내 영상은 이 페이지 맨 위의 [연결 전 필수 2단계](#required-2-steps)에 있습니다.**
 
 **단계별 상세 방법 (사전 준비: 아이폰 개발자 모드 켬 · PC와 같은 와이파이 또는 USB 연결):**
 1. **PC 페어링 창 먼저 켜기:** 윈도우 PC iToriBridge에서 **[+ 새 폰 페어링]**을 눌러 창을 열고 **절대 닫지 말고 그대로 둡니다.**

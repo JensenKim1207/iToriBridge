@@ -19,9 +19,22 @@
   <sub>可選：主 iPhone 應用程式 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.3/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部檔案：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.3">Releases v2.1.3</a> &nbsp;·&nbsp; 可選（外部連線用）：<a href="https://tailscale.com/download">下載 Tailscale</a></sub>
 </p>
 
-> [!TIP]
-> ### 🎥 首次連線必看影片：開啟開發者模式 + 在「隱私權與安全性」中配對
-> 大多數首次連線失敗都是因為漏掉了 **開發者模式** 或 **隱私權與安全性配對** 步驟。請先觀看 1 分鐘教學影片！
+> [!CAUTION]
+> <a id="required-2-steps"></a>
+> ### 🚨 連線前必做的 2 個步驟
+> **只要漏掉其中一步，iPhone 就無法連線。請在連線前務必先完成！**
+>
+> ### ✅ 第 1 步 — 在 Windows 電腦上安裝 Apple USB 驅動程式（必做）
+> Windows 預設不包含 Apple 的 USB 驅動程式，若未安裝，iToriBridge 無法偵測透過 USB 連接的 iPhone。
+>
+> 以下兩者**任選其一**安裝即可：
+> - **[Apple 裝置 App（Microsoft Store）](https://apps.microsoft.com/detail/9NP83LWLPZ9K)**
+> - **[iTunes 64 位元直接下載（Apple 官方）](https://www.apple.com/itunes/download/win64)** &nbsp;·&nbsp; [iTunes 頁面（Apple 官方）](https://www.apple.com/itunes/)
+>
+> 安裝後請**重新插拔 USB 傳輸線**，iPhone 上出現「要信任這部電腦嗎？」時點 **信任**。
+>
+> ### ✅ 第 2 步 — 開啟 iPhone 開發者模式 + 在「隱私權與安全性」中配對（必做）
+> 在 iPhone 上開啟 **設定 → 隱私權與安全性 → 開發者模式**，然後依照提示在 **隱私權與安全性** 中配對。
 >
 > <p align="center">
 >   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F%20%E8%A7%80%E7%9C%8B%E9%85%8D%E5%B0%8D%E6%95%99%E5%AD%B8%E5%BD%B1%E7%89%87%20%28%E9%96%8B%E7%99%BC%E8%80%85%E6%A8%A1%E5%BC%8F%2B%E9%85%8D%E5%B0%8D%29-e11d48?style=for-the-badge&logo=apple&logoColor=white" alt="觀看 iPhone 開發者模式與配對影片 (繁體中文)" height="42"></a><br>
@@ -171,8 +184,7 @@
 > iPhone 的 **設定 → 隱私權與安全性 → 開發者模式 → 其他裝置** 中的 **`Pair with iToriBridge`** 項目，**只有在 PC 端配對視窗保持開啟時才會顯示**。
 > 若關閉 PC 端的配對視窗，該連線項目會**立即消失**；重新開啟視窗即可再次出現。
 
-- **🎥 觀看繁體中文配對影片：** [pairing-guide-zh-TW.mp4](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
-- **其他語言影片：** [한국어](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ko.mp4) · [English](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-en.mp4) · [日本語](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-ja.mp4) · [简体中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-CN.mp4) · [繁體中文](https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.2/pairing-guide-zh-TW.mp4)
+- 🎥 **配對教學影片在本頁頂端的 [連線前必做的 2 個步驟](#required-2-steps) 中。**
 
 **詳細步驟（前提：已開啟 iOS 開發者模式，且連線至同一 Wi-Fi 或 USB）：**
 1. **先開啟 PC 配對視窗：** 在 Windows PC 版 iToriBridge 中點擊 **[+ 配對新手機]**，並**保持視窗開啟不要關閉**。
