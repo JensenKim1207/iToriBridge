@@ -19,6 +19,7 @@ public partial class UpdateWindow : Window
         _release = release;
         _onBeforeRestart = onBeforeRestart;
         RefreshTexts();
+        if (StoreBuild.IsStore) OpenReleasesButton.Visibility = Visibility.Collapsed;
         Loc.I.LanguageChanged += RefreshTexts;
         Closed += (_, _) =>
         {
@@ -66,6 +67,7 @@ public partial class UpdateWindow : Window
     private async void OnUpdateNow(object sender, RoutedEventArgs e)
     {
         if (_busy) return;
+        if (!AutoUpdater.SelfUpdateEnabled) { Close(); return; } // Store build: updates come from the Microsoft Store
         _busy = true;
         _cts = new CancellationTokenSource();
         UpdateNowButton.IsEnabled = false;

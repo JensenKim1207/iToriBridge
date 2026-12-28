@@ -1,6 +1,6 @@
 <Window x:Class="IToriBridge.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:IToriBridge.Core"
-        Title="iToriBridge v2.1.2" Width="1100" Height="680" MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Title="iToriBridge v2.1.4" Width="1100" Height="680" MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
         Background="{StaticResource Mica}" Icon="Assets/iToriBridge.ico" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
   <Window.Resources>
     <Style x:Key="Card" TargetType="Border">

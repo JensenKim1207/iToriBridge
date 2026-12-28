@@ -1,7 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <!-- Microsoft Store (MSIX) build: -p:STORE_BUILD=true. Uses the Windows 10 SDK projections (StartupTask) and defines STORE_BUILD.
+         The normal GitHub .exe build is unaffected. -->
+    <DefineConstants Condition="'$(STORE_BUILD)' == 'true'">$(DefineConstants);STORE_BUILD</DefineConstants>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(STORE_BUILD)' == 'true'">net8.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -11,9 +15,9 @@
     <RootNamespace>IToriBridge</RootNamespace>
     <ApplicationIcon>Assets\iToriBridge.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.1.2</Version>
-    <FileVersion>2.1.2.0</FileVersion>
-    <AssemblyVersion>2.1.2.0</AssemblyVersion>
+    <Version>2.1.4</Version>
+    <FileVersion>2.1.4.0</FileVersion>
+    <AssemblyVersion>2.1.4.0</AssemblyVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Product>iToriBridge</Product>
     <Company>Jensen Kim</Company>

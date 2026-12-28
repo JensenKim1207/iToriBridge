@@ -54,6 +54,19 @@ public partial class MainWindow : Window
     private readonly RemoteBridgeClient _remote = new();
     private List<RemoteBridgeInfo> _remoteBridges = new();
     private bool _remoteMode;
+
+    /// <summary>Telemetry view of the phones: link up (Streaming/Preview) and whether a frame has arrived. Runs off the UI thread.</summary>
+    private List<(bool Connected, bool HasFrame)> TelemetryPhones()
+    {
+        var list = _remoteMode ? _remote.Snapshot() : _tap.Snapshot();
+        var o = new List<(bool, bool)>(list.Count);
+        foreach (var p in list)
+        {
+            bool up = p.IsConnected || p.State is PhoneState.Streaming or PhoneState.Preview;
+            o.Add((up, up && p.LastFrameAt != null));
+        }
+        return o;
+    }
     private bool _remoteAutoTried;
     private readonly System.Windows.Threading.DispatcherTimer _remoteTimer = new() { Interval = TimeSpan.FromSeconds(15) };
     private bool IsControlActive => _remoteMode ? _remote.Connected : _relay.Running;
@@ -66,6 +79,8 @@ public partial class MainWindow : Window
         foreach (var c in Loc.Choices) LanguageBox.Items.Add(c.Name);
         LanguageBox.SelectedIndex = Array.FindIndex(Loc.Choices, c => c.Lang == Loc.I.Language);
         _heartbeat = new HeartbeatService(App.Api, () => App.Session?.Token);
+        // Silent usage info for the admin page: read phone snapshots on the heartbeat thread (both snapshots are lock-protected).
+        App.Api.TelemetrySource = () => HeartbeatTelemetry.Safe(TelemetryPhones);
         _heartbeat.Blocked += () => Dispatcher.BeginInvoke(OnBlocked);
         _heartbeat.SignedOut += () => Dispatcher.BeginInvoke(() => OnSignOut(this, new RoutedEventArgs()));
         _sync = new BridgeSyncService(App.Api, () => App.Session?.Token, () => Dispatcher.Invoke(SyncSnapshot));
@@ -114,7 +129,13 @@ public partial class MainWindow : Window
         _remoteTimer.Start();
         SizeChanged += (_, _) => ApplyLayout();
         Loc.I.LanguageChanged += OnLanguageChanged;
-        ContentRendered += (_, _) => { _ = StartupAsync(); _ = CheckForUpdatesBackgroundAsync(); };
+        ContentRendered += (_, _) =>
+        {
+            _ = StartupAsync();
+            // Store (MSIX) build: the Microsoft Store handles updates; never check GitHub Releases.
+            if (AutoUpdater.SelfUpdateEnabled) _ = CheckForUpdatesBackgroundAsync();
+            if (StoreBuild.IsStore) _ = InitStoreStartupAsync();
+        };
         Refresh();
     }
 
@@ -236,7 +257,7 @@ public partial class MainWindow : Window
         if (VersionText != null) VersionText.Text = Loc.F("CurrentVersionLabel", BridgeDefaults.AppVersion);
         if (_tray != null)
         {
-            _tray.Text = "iToriBridge v2.1.2 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
+            _tray.Text = "iToriBridge v2.1.4 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
             _tray.ContextMenuStrip!.Items[0].Text = Loc.T("TrayOpen");
             _tray.ContextMenuStrip!.Items[1].Text = Loc.T(on ? "Stop" : "Start");
             _tray.ContextMenuStrip!.Items[2].Text = Loc.T("Exit");
@@ -1501,6 +1522,7 @@ public partial class MainWindow : Window
 
     private async Task CheckForUpdatesBackgroundAsync()
     {
+        if (!AutoUpdater.SelfUpdateEnabled) return;
         try
         {
             await Task.Delay(3500);
@@ -1514,6 +1536,13 @@ public partial class MainWindow : Window
     private async void OnCheckUpdates(object sender, RoutedEventArgs e)
     {
         if (CheckUpdateButton == null) return;
+        if (!AutoUpdater.SelfUpdateEnabled)
+        {
+            UpdateStatusText.Foreground = (Brush)FindResource("InkSecondary");
+            UpdateStatusText.Text = Loc.T("StoreUpdatesManaged");
+            UpdateStatusText.Visibility = Visibility.Visible;
+            return;
+        }
         CheckUpdateButton.IsEnabled = false;
         UpdateStatusText.Foreground = (Brush)FindResource("InkSecondary");
         UpdateStatusText.Text = Loc.T("CheckingUpdates");
@@ -1550,6 +1579,7 @@ public partial class MainWindow : Window
 
     private void ShowUpdatePopup(ReleaseInfo release)
     {
+        if (!AutoUpdater.SelfUpdateEnabled) return;
         if (_updatePopupOpen) return;
         _updatePopupOpen = true;
         try
@@ -1561,6 +1591,44 @@ public partial class MainWindow : Window
         {
             _updatePopupOpen = false;
         }
+    }
+
+    // ---------- Store (MSIX) build: "Start with Windows" via the manifest StartupTask ----------
+    private bool _storeAutoStartSyncing;
+
+    private async Task InitStoreStartupAsync()
+    {
+        try
+        {
+            if (!AutoStart.CanToggleInApp) { AutoStartBox.IsEnabled = false; return; }
+            var on = await AutoStart.GetStoreEnabledAsync();
+            if (on is bool b)
+            {
+                _storeAutoStartSyncing = true;
+                AutoStartBox.IsChecked = b;
+                S.AutoStart = b;
+                _storeAutoStartSyncing = false;
+            }
+        }
+        catch { }
+    }
+
+    private async Task ApplyStoreAutoStartAsync(bool enabled)
+    {
+        if (_storeAutoStartSyncing) return;
+        try
+        {
+            bool actual = await AutoStart.ApplyAsync(enabled);
+            if (actual != enabled)
+            {
+                _storeAutoStartSyncing = true;
+                AutoStartBox.IsChecked = actual;
+                _storeAutoStartSyncing = false;
+            }
+            S.AutoStart = actual;
+            S.Save();
+        }
+        catch { }
     }
 
     // ---------- Settings ----------
@@ -1605,6 +1673,11 @@ public partial class MainWindow : Window
         S.AutoStart = AutoStartBox.IsChecked == true;
         S.StartMinimized = StartMinBox.IsChecked == true;
         S.CloseToTray = CloseToTrayBox.IsChecked == true;
+        if (StoreBuild.IsStore)
+        {
+            _ = ApplyStoreAutoStartAsync(S.AutoStart);
+            return;
+        }
         try { AutoStart.Apply(S.AutoStart); } catch { }
         S.Save();
     }
