@@ -93,7 +93,7 @@ public static class BridgeDefaults
 {
     public const int Port = 49152;
     public const int MaxConnections = 32;
-    public const string AppVersion = "2.1.2";
+    public const string AppVersion = "2.1.4";
     /// <summary>Production iToriBridge server (Vercel, deployed 2026-12-17).</summary>
     public const string ServerUrl = "https://itoribridge.vercel.app";
 }

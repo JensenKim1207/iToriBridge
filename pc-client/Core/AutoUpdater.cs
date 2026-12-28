@@ -32,6 +32,14 @@ public static class AutoUpdater
     public const string ReleasesPageUrl = "https://github.com/JensenKim1207/iToriBridge/releases";
     public const long MinValidExeBytes = 10L * 1024 * 1024; // 10 MB
 
+    /// <summary>
+    /// The GitHub Releases self-updater is only for the standalone GitHub .exe.
+    /// In the Microsoft Store (MSIX) build the install folder is read-only and the Store delivers updates, so it is off.
+    /// </summary>
+    public static bool SelfUpdateEnabled => IsSelfUpdateEnabledFor(StoreBuild.IsStore);
+
+    public static bool IsSelfUpdateEnabledFor(bool isStoreBuild) => !isStoreBuild;
+
     public static string NormalizeVersionTag(string? tagOrVersion)
     {
         var s = (tagOrVersion ?? "").Trim();
@@ -185,6 +193,7 @@ public static class AutoUpdater
 
     public static async Task<ReleaseInfo?> CheckLatestReleaseAsync(string currentVersion, CancellationToken ct = default)
     {
+        if (!SelfUpdateEnabled) return null; // Store build: never contact GitHub Releases
         try
         {
             using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
@@ -208,6 +217,7 @@ public static class AutoUpdater
         IProgress<(long Received, long Total, int Percent, bool Verifying)>? progress = null,
         CancellationToken ct = default)
     {
+        if (!SelfUpdateEnabled) throw new InvalidOperationException("Updates are delivered by the Microsoft Store.");
         var updateDir = Path.Combine(Path.GetTempPath(), "iToriBridge-update");
         Directory.CreateDirectory(updateDir);
         var safeName = Path.GetFileName(release.ExeAssetName);
@@ -330,6 +340,7 @@ public static class AutoUpdater
 
     public static void LaunchPatchScript(PatchScriptPlan plan)
     {
+        if (!SelfUpdateEnabled) return; // Store build: never replace the installed exe
         var dir = Path.GetDirectoryName(plan.ScriptPath);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
         File.WriteAllText(plan.ScriptPath, plan.ScriptContent, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));

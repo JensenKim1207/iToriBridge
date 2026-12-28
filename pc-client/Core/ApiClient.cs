@@ -163,12 +163,24 @@ public sealed class ApiClient
         catch { return new ApiResult { Error = ApiError.Network }; }
     }
 
+    /// <summary>Supplies the optional telemetry (language, connected/streaming phone counts). Null = report language only with 0 phones.</summary>
+    public Func<HeartbeatTelemetry>? TelemetrySource { get; set; }
+
+    /// <summary>Builds the heartbeat body. Telemetry failures never prevent the heartbeat itself.</summary>
+    public object BuildHeartbeatBody()
+    {
+        HeartbeatTelemetry t;
+        try { t = TelemetrySource?.Invoke() ?? HeartbeatTelemetry.Safe(null); }
+        catch { t = HeartbeatTelemetry.Safe(null); }
+        return t.ToBody();
+    }
+
     public async Task<ApiResult> HeartbeatAsync(string token)
     {
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Post, "api/session/heartbeat")
-            { Content = JsonContent.Create(new { platform = "pc", app_version = BridgeDefaults.AppVersion }) };
+            { Content = JsonContent.Create(BuildHeartbeatBody()) };
             req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
             using var res = await _http.SendAsync(req);
             if (res.IsSuccessStatusCode)
