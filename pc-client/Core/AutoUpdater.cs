@@ -179,16 +179,101 @@ public static class AutoUpdater
     }
 
     public static string SummarizeReleaseNotes(string? body, int maxLines = 12, int maxChars = 1200)
+        => SummarizeReleaseNotes(body, HeartbeatTelemetry.CurrentLang(), maxLines, maxChars);
+
+    public static string SummarizeReleaseNotes(string? body, string? lang, int maxLines = 12, int maxChars = 1200)
     {
         if (string.IsNullOrWhiteSpace(body)) return "";
-        var lines = body.Replace("\r\n", "\n").Split('\n')
+        var normalized = body.Replace("\r\n", "\n").Replace('\r', '\n');
+
+        // 1. Prefer localized <!-- lang:xx --> ... <!-- /lang:xx --> block when present
+        var localized = ExtractLocalizedReleaseBlock(normalized, lang);
+        var source = localized ?? StripHtmlAndMarkdown(normalized);
+
+        var lines = source.Split('\n')
             .Select(l => l.Trim())
-            .Where(l => l.Length > 0 && !l.StartsWith("[![") && !l.StartsWith("<p ") && !l.StartsWith("</p>"))
+            .Where(l => l.Length > 0)
             .Take(maxLines)
             .ToList();
         var joined = string.Join("\n", lines);
         if (joined.Length > maxChars) joined = joined[..maxChars].TrimEnd() + "…";
         return joined;
+    }
+
+    private static string? ExtractLocalizedReleaseBlock(string body, string? lang)
+    {
+        var matches = System.Text.RegularExpressions.Regex.Matches(
+            body,
+            @"<!--\s*lang:([a-zA-Z0-9-]+)(?:\s*-->([\s\S]*?)<!--\s*/lang:\1\s*-->|\s+([\s\S]*?)/lang:\1\s*-->)",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        if (matches.Count == 0) return null;
+
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (System.Text.RegularExpressions.Match m in matches)
+        {
+            var code = m.Groups[1].Value.Trim();
+            var content = (m.Groups[2].Success ? m.Groups[2].Value : m.Groups[3].Value).Trim();
+            if (code.Length > 0 && content.Length > 0 && !map.ContainsKey(code))
+                map[code] = content;
+        }
+        if (map.Count == 0) return null;
+
+        var target = (lang ?? "").Trim();
+        if (target.Length > 0 && map.TryGetValue(target, out var exact))
+            return StripHtmlAndMarkdown(exact);
+
+        var dash = target.IndexOf('-');
+        if (dash > 0 && map.TryGetValue(target[..dash], out var prefix))
+            return StripHtmlAndMarkdown(prefix);
+
+        if (map.TryGetValue("en", out var en))
+            return StripHtmlAndMarkdown(en);
+
+        return StripHtmlAndMarkdown(map.Values.First());
+    }
+
+    private static string StripHtmlAndMarkdown(string input)
+    {
+        var s = input;
+        // Remove HTML comments
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<!--[\s\S]*?-->", "");
+        // Remove download badge/button HTML blocks (<p> or <div> containing shields.io or releases/download)
+        s = System.Text.RegularExpressions.Regex.Replace(
+            s,
+            @"<(p|div)\b[^>]*>[\s\S]*?(?:img\.shields\.io|releases/download)[\s\S]*?</\1>",
+            "",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        // Remove linked badge images <a ...><img ...></a>
+        s = System.Text.RegularExpressions.Regex.Replace(
+            s,
+            @"<a\b[^>]*>\s*<img\b[^>]*>\s*</a>",
+            "",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        // Remove standalone <img> tags
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<img\b[^>]*>", "", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        // Convert block/break HTML tags to newlines or bullets
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<br\s*/?>", "\n", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<li\b[^>]*>", "\n• ", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"</(?:p|div|li|h[1-6]|tr)>", "\n", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        // Strip all remaining HTML tags
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"<[^>]+>", "");
+        // Decode HTML entities (&amp;, &lt;, &gt;, &nbsp;, etc.)
+        s = System.Net.WebUtility.HtmlDecode(s).Replace('\u00A0', ' ');
+
+        // Remove Markdown badge/image links [![alt](img)](url) and ![alt](img)
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"\[!\[[^\]]*\]\([^\)]*\)\]\([^\)]*\)", "");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"!\[[^\]]*\]\([^\)]*\)", "");
+        // Convert Markdown links [text](url) -> text
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"\[([^\]]+)\]\([^\)]+\)", "$1");
+        // Strip Markdown headings, horizontal rules, blockquotes, emphasis, inline code
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"(?m)^\s*#{1,6}\s+", "");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"(?m)^\s*[-*_]{3,}\s*$", "");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"(?m)^\s*>\s?", "");
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"(?m)^\s*[-*]\s+", "• ");
+        s = s.Replace("**", "").Replace("__", "").Replace("`", "");
+        // Collapse extra spaces on each line
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"[ \t]{2,}", " ");
+        return s.Trim();
     }
 
     public static async Task<ReleaseInfo?> CheckLatestReleaseAsync(string currentVersion, CancellationToken ct = default)
