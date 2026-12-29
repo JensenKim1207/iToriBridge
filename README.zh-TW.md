@@ -2,7 +2,7 @@
   <img src="docs/images/icon.png" width="112" alt="iToriBridge 圖示">
 </p>
 
-<h1 align="center">iToriBridge v2.1 · iPhone 手機牆（폰보드）</h1>
+<h1 align="center">iToriBridge v2.1.5 · iPhone 手機牆（폰보드）</h1>
 
 <p align="center">
   在 Windows 電腦上<b>只安裝 EXE</b>，即可把它變成 <b>iPhone 手機牆</b>：<br>
@@ -14,7 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20Windows%20%E9%9B%BB%E8%85%A6%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%8D%B5%E4%B8%8B%E8%BC%89-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一鍵直接下載 Windows 電腦版 iToriBridge-v2.1.5.exe" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20Windows%20%E9%9B%BB%E8%85%A6%E7%89%88%20%28.exe%29%20--%20%E4%B8%80%E9%8D%B5%E4%B8%8B%E8%BC%89-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="一鍵直接下載 Windows 電腦版 iToriBridge-v2.1.5.exe" height="44"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9MZNRDLFQ97M"><img src="https://img.shields.io/badge/Get%20it%20from-Microsoft%20Store-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Get it from Microsoft Store" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><b>⬇️ 直接下載 iToriBridge-v2.1.5.exe（Windows 電腦版，約 67MB）— 點擊這裡</b></a><br>
   <sub>可選：主 iPhone 應用程式 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 全部檔案：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.5">Releases v2.1.5</a> &nbsp;·&nbsp; 可選（外部連線用）：<a href="https://tailscale.com/download">下載 Tailscale</a></sub>
 </p>

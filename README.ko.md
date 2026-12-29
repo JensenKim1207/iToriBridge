@@ -2,7 +2,7 @@
   <img src="docs/images/icon.png" width="112" alt="iToriBridge 아이콘">
 </p>
 
-<h1 align="center">iToriBridge v2.1 · 아이폰 폰보드</h1>
+<h1 align="center">iToriBridge v2.1.5 · 아이폰 폰보드</h1>
 
 <p align="center">
   윈도우 PC에 <b>EXE 하나만 설치</b>하면 여러 서브 아이폰을 한 화면에서<br>
@@ -14,7 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/%EC%9C%88%EB%8F%84%EC%9A%B0%20PC%EC%9A%A9%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20%28.exe%29%20--%20%ED%81%B4%EB%A6%AD%20%ED%95%9C%20%EB%B2%88-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="윈도우 PC용 iToriBridge-v2.1.5.exe 바로 다운로드 (클릭 한 번)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/%EC%9C%88%EB%8F%84%EC%9A%B0%20PC%EC%9A%A9%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20%28.exe%29%20--%20%ED%81%B4%EB%A6%AD%20%ED%95%9C%20%EB%B2%88-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="윈도우 PC용 iToriBridge-v2.1.5.exe 바로 다운로드 (클릭 한 번)" height="44"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9MZNRDLFQ97M"><img src="https://img.shields.io/badge/Get%20it%20from-Microsoft%20Store-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Get it from Microsoft Store" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><b>⬇️ iToriBridge-v2.1.5.exe 바로 다운로드 (윈도우 PC용, 약 67MB) — 여기를 누르세요</b></a><br>
   <sub>선택 사항: 메인 아이폰용 앱 <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; 전체 파일: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.5">Releases v2.1.5</a> &nbsp;·&nbsp; 선택(외부 접속용): <a href="https://tailscale.com/download">Tailscale 다운로드</a></sub>
 </p>

@@ -2,7 +2,7 @@
   <img src="docs/images/icon.png" width="112" alt="iToriBridge icon">
 </p>
 
-<h1 align="center">iToriBridge v2.1 · iPhone Phone Board</h1>
+<h1 align="center">iToriBridge v2.1.5 · iPhone Phone Board</h1>
 
 <p align="center">
   Install <b>only the EXE</b> on your Windows PC and turn it into an <b>iPhone Phone Board</b>:<br>
@@ -14,7 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%20PC%20%28.exe%29%20--%20One%20Click-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Download iToriBridge-v2.1.5.exe for Windows PC (one click)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/Download%20for%20Windows%20PC%20%28.exe%29%20--%20One%20Click-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Download iToriBridge-v2.1.5.exe for Windows PC (one click)" height="44"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9MZNRDLFQ97M"><img src="https://img.shields.io/badge/Get%20it%20from-Microsoft%20Store-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Get it from Microsoft Store" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><b>⬇️ Click here to download iToriBridge-v2.1.5.exe directly (Windows PC, ~67 MB)</b></a><br>
   <sub>Optional: main-iPhone app <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; All files: <a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.5">Releases v2.1.5</a> &nbsp;·&nbsp; Optional external access: <a href="https://tailscale.com/download">Download Tailscale</a></sub>
 </p>

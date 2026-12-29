@@ -2,7 +2,7 @@
   <img src="docs/images/icon.png" width="112" alt="iToriBridge アイコン">
 </p>
 
-<h1 align="center">iToriBridge v2.1 · iPhone フォンボード（폰보드）</h1>
+<h1 align="center">iToriBridge v2.1.5 · iPhone フォンボード（폰보드）</h1>
 
 <p align="center">
   Windows PC に <b>EXE を 1 つインストールするだけ</b>で、複数のサブ iPhone を 1 つの画面で<br>
@@ -14,7 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/Windows%20PC%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%20%28.exe%29%20--%20%E3%83%AF%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Windows PC版 iToriBridge-v2.1.5.exe を直接ダウンロード (ワンクリック)" height="44"></a><br><br>
+  <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><img src="https://img.shields.io/badge/Windows%20PC%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%20%28.exe%29%20--%20%E3%83%AF%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%83%E3%82%AF-2ea44f?style=for-the-badge&logo=windows&logoColor=white" alt="Windows PC版 iToriBridge-v2.1.5.exe を直接ダウンロード (ワンクリック)" height="44"></a>
+  &nbsp;
+  <a href="https://apps.microsoft.com/detail/9MZNRDLFQ97M"><img src="https://img.shields.io/badge/Get%20it%20from-Microsoft%20Store-0078D4?style=for-the-badge&logo=microsoft&logoColor=white" alt="Get it from Microsoft Store" height="44"></a><br><br>
   <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.1.5.exe"><b>⬇️ iToriBridge-v2.1.5.exe を直接ダウンロード（Windows PC版、約67MB）— ここをクリック</b></a><br>
   <sub>オプション：メインiPhone用アプリ <a href="https://github.com/JensenKim1207/iToriBridge/releases/download/v2.1.5/iToriBridge-v2.0.0.ipa">iToriBridge-v2.0.0.ipa</a> &nbsp;·&nbsp; すべてのファイル：<a href="https://github.com/JensenKim1207/iToriBridge/releases/tag/v2.1.5">Releases v2.1.5</a> &nbsp;·&nbsp; オプション（外部接続用）：<a href="https://tailscale.com/download">Tailscale ダウンロード</a></sub>
 </p>
