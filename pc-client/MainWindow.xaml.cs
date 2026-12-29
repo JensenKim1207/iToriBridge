@@ -257,7 +257,7 @@ public partial class MainWindow : Window
         if (VersionText != null) VersionText.Text = Loc.F("CurrentVersionLabel", BridgeDefaults.AppVersion);
         if (_tray != null)
         {
-            _tray.Text = "iToriBridge v2.1.4 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
+            _tray.Text = "iToriBridge v2.1.5 · " + Loc.T(_remoteMode ? "RemoteControlling" : on ? "Running" : "Stopped");
             _tray.ContextMenuStrip!.Items[0].Text = Loc.T("TrayOpen");
             _tray.ContextMenuStrip!.Items[1].Text = Loc.T(on ? "Stop" : "Start");
             _tray.ContextMenuStrip!.Items[2].Text = Loc.T("Exit");

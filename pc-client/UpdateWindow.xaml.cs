@@ -32,7 +32,7 @@ public partial class UpdateWindow : Window
     private void RefreshTexts()
     {
         VersionText.Text = Loc.F("UpdateVersionCompare", BridgeDefaults.AppVersion, _release.Version);
-        var summary = AutoUpdater.SummarizeReleaseNotes(_release.ReleaseNotes);
+        var summary = AutoUpdater.SummarizeReleaseNotes(_release.ReleaseNotes, Loc.CurrentLang);
         NotesText.Text = string.IsNullOrWhiteSpace(summary) ? Loc.T("UpdateNoNotes") : summary;
     }
 

@@ -67,6 +67,7 @@ public sealed class PhoneTile : Border
     {
         DeviceId = deviceId;
         _compact = compact;
+        FlowDirection = FlowDirection.LeftToRight;
         Background = new SolidColorBrush(Color.FromRgb(0x1C, 0x1C, 0x1E));
         CornerRadius = new CornerRadius(compact ? 10 : 18);
         BorderThickness = new Thickness(compact ? 2 : 0);

@@ -1,6 +1,6 @@
 <Window x:Class="IToriBridge.LoginWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:IToriBridge.Core"
-        Title="iToriBridge" Width="400" Height="420" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Title="iToriBridge" FlowDirection="{Binding FlowDirection, Source={x:Static core:Loc.I}}" Width="400" Height="420" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
         Background="{StaticResource Mica}" Icon="Assets/iToriBridge.ico" UseLayoutRounding="True">
   <Grid Margin="32,24,32,24">
     <StackPanel>
@@ -19,6 +19,6 @@
         <TextBlock x:Name="SwitchText" Foreground="{StaticResource Accent}" FontSize="12"/>
       </Button>
     </StackPanel>
-    <ComboBox x:Name="LanguageBox" VerticalAlignment="Bottom" HorizontalAlignment="Left" MinWidth="140" SelectionChanged="OnLanguage"/>
+    <ComboBox x:Name="LanguageBox" VerticalAlignment="Bottom" HorizontalAlignment="Left" MinWidth="140" MaxDropDownHeight="360" SelectionChanged="OnLanguage"/>
   </Grid>
 </Window>

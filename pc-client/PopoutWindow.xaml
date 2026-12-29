@@ -1,7 +1,8 @@
 <Window x:Class="IToriBridge.PopoutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="iToriBridge" Width="440" Height="780" MinWidth="260" MinHeight="360"
+        xmlns:core="clr-namespace:IToriBridge.Core"
+        Title="iToriBridge" FlowDirection="{Binding FlowDirection, Source={x:Static core:Loc.I}}" Width="440" Height="780" MinWidth="260" MinHeight="360"
         ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
         Background="#141416" Icon="Assets/iToriBridge.ico"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
@@ -31,6 +32,6 @@
       </Grid>
     </Border>
 
-    <Border x:Name="TileHost" Grid.Row="1" Background="#141416" Padding="4"/>
+    <Border x:Name="TileHost" FlowDirection="LeftToRight" Grid.Row="1" Background="#141416" Padding="4"/>
   </Grid>
 </Window>

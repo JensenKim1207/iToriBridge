@@ -15,9 +15,9 @@
     <RootNamespace>IToriBridge</RootNamespace>
     <ApplicationIcon>Assets\iToriBridge.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.1.4</Version>
-    <FileVersion>2.1.4.0</FileVersion>
-    <AssemblyVersion>2.1.4.0</AssemblyVersion>
+    <Version>2.1.5</Version>
+    <FileVersion>2.1.5.0</FileVersion>
+    <AssemblyVersion>2.1.5.0</AssemblyVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Product>iToriBridge</Product>
     <Company>Jensen Kim</Company>

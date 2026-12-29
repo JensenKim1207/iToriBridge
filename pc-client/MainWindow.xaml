@@ -1,6 +1,6 @@
 <Window x:Class="IToriBridge.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:core="clr-namespace:IToriBridge.Core"
-        Title="iToriBridge v2.1.4" Width="1100" Height="680" MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Title="iToriBridge v2.1.5" FlowDirection="{Binding FlowDirection, Source={x:Static core:Loc.I}}" Width="1100" Height="680" MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
         Background="{StaticResource Mica}" Icon="Assets/iToriBridge.ico" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
   <Window.Resources>
     <Style x:Key="Card" TargetType="Border">
@@ -23,7 +23,7 @@
 
     <!-- Left navigation + account -->
     <DockPanel Grid.Column="0" Margin="0,6,0,8">
-      <ComboBox x:Name="LanguageBox" DockPanel.Dock="Bottom" Margin="8,0" MinWidth="0" SelectionChanged="OnLanguage"/>
+      <ComboBox x:Name="LanguageBox" DockPanel.Dock="Bottom" Margin="8,0" MinWidth="0" MaxDropDownHeight="360" SelectionChanged="OnLanguage"/>
       <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="8,0,8,8" Padding="10,8">
         <StackPanel>
           <TextBlock Text="{core:T MyAccount}" FontWeight="SemiBold" FontSize="12"/>
